@@ -20,7 +20,7 @@ v1.4 擅长工程防错；2.0 将设计决策、视觉表达、任务体验、�
 - [Design Languages](references/design-languages.md)、[UI/UX/Motion Practice](references/design-practice.md)。
 - [Visual Knowledge](references/visual-knowledge.md) 与 [原创可运行样本图谱](kits/visual-patterns/atlas.html)（[真实全页渲染预览](kits/visual-patterns/atlas-preview.png)）。
 - 既有 `references/core/`, `profiles/`, `kits/apple-precision/`, `kits/fonts/`, `know-how/` 均保留。
-- [Benchmark](evaluation/BENCHMARK.md) 与六个固定场景 [tasks.json](evaluation/tasks.json)。
+- [Benchmark](evaluation/BENCHMARK.md) 与六个固定场景 [tasks.json](evaluation/tasks.json)；[一次真实前向试验及证据](evaluation/FORWARD-TEST.md)。
 
 ## 使用
 

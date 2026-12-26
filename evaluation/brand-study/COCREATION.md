@@ -15,4 +15,15 @@ Prompt delta:
 
 Read [shared brief](brief.md). Two independent attempts use identical brief and same original generated photograph; one is guided by the revised skill and one is not. Neither sees the other's design. The artifact labels are anonymized until the owner judges; source reasoning may be inspected later. Both render at 1440×900 desktop and 390×844 mobile, with same engine. Assess actual first fold, full journey, and brightness control state (including keyboard/reduced-motion when testable). Maintain intended labels, record failures openly. This is a formative matched comparison, not a statistically powered study; run budgets and agent execution may differ.
 
-Before revealing the condition, ask the owner: which candidate better expresses its own product, and which specific aspect feels human-directed rather than AI-generated? The owner may reject both. Record evidence, revision and whether the observed effect transfers. Human feedback is pending, no accepted design or claim of performance lift.
+Before revealing the condition, ask the owner: which candidate better expresses its own product, and which specific aspect feels human-directed rather than AI-generated? The owner may reject both. Record evidence, revision and whether the observed effect transfers. The owner has now provided a relative choice and rejection of both artifacts. See the verdict below; causal details remain pending.
+
+
+## Human verdict (2026-12-26)
+
+The owner rejected both designs as below the expected quality bar. If forced to choose one, the owner preferred B. This is a relative preference, **not an acceptance**.
+
+Condition revealed after the review: A was the revised-skill-guided candidate; B was the independent baseline with the same brief and image. In this one trial the skill-guided output did not outperform the baseline on the owner's disclosed preference. Technical passes do not overturn that aesthetic verdict. Uncontrolled run effort and one example preclude generalizing the outcome or claiming a causal effect.
+
+The owner has not yet specified why B is preferred or the dominant reason both fail. Do not attribute the result to any particular typeface, layout, image, or motion mechanism before further feedback. No skill knowledge promotion or artifact approval.
+
+Next: obtain one discriminating critique, derive a targeted mechanism with alternatives, run a new comparison, and re-review.

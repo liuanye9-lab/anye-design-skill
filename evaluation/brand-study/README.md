@@ -1,6 +1,6 @@
 # Brand study 01 — blind formative review
 
-**Status: owner direction settled; owner aesthetic judgment pending.** This is a small experiment, not a claim of Apple-level design or a measured skill improvement. Both candidates follow the [same brief](brief.md), use the [same original generated concept image](assets/hero.jpg), and were independently implemented. One uses the revised skill; one does not. We show labels A/B before disclosing condition; this is not a full double-blind experiment. Differences in run effort and execution are not controlled.
+**Status: owner rejected both candidates; relative preference B. Neither is approved.** This is a small experiment, not a claim of Apple-level design or a measured skill improvement. Both candidates follow the [same brief](brief.md), use the [same original generated concept image](assets/hero.jpg), and were independently implemented. One uses the revised skill; one does not. We show labels A/B before disclosing condition; this is not a full double-blind experiment. Differences in run effort and execution are not controlled.
 
 ## Review A
 
@@ -35,7 +35,17 @@ Both actual designs were rendered using Microsoft Edge headless CDP at the exact
 
 ## Human review
 
-Start with the first viewport, then full pages and mobile. Which better honors the direction: **industrial design/material details are primary, the scene assists**? Ask if your first gaze, interaction, narrative hierarchy, content economy, mobile crop, and sense of craft form a whole. Neither technically passing nor a pleasing generated photo establishes design excellence. Both prototype concepts reuse one image (crops are not new physical macro photography); brightness demonstrations are illustrative, not measured. Full motion pacing was not subject to human evaluation yet. Owner may prefer A, B, or reject both. Record one discriminating reason and what to change before revealing condition. See [co-creation decision record](COCREATION.md). Keep detailed implementer notes and condition mapping until after owner judgment.
+Start with the first viewport, then full pages and mobile. Which better honors the direction: **industrial design/material details are primary, the scene assists**? Ask if your first gaze, interaction, narrative hierarchy, content economy, mobile crop, and sense of craft form a whole. Neither technically passing nor a pleasing generated photo establishes design excellence. Both prototype concepts reuse one image (crops are not new physical macro photography); brightness demonstrations are illustrative, not measured. Full motion pacing was not subject to human evaluation yet. See [co-creation decision record](COCREATION.md) for the initial direction and actual review outcome.
+
+## Human verdict (2026-12-26)
+
+The owner rejected both designs as below the expected quality bar. If forced to choose one, the owner preferred B. This is a relative preference, **not an acceptance**.
+
+Condition revealed after the review: A was the revised-skill-guided candidate; B was the independent baseline with the same brief and image. In this one trial the skill-guided output did not outperform the baseline on the owner's disclosed preference. Technical passes do not overturn that aesthetic verdict. Uncontrolled run effort and one example preclude generalizing the outcome or claiming a causal effect.
+
+The owner has not yet specified why B is preferred or the dominant reason both fail. Do not attribute the result to any particular typeface, layout, image, or motion mechanism before further feedback. No skill knowledge promotion or artifact approval.
+
+Next: obtain one discriminating critique, derive a targeted mechanism with alternatives, run a new comparison, and re-review.
 
 ## Next
 

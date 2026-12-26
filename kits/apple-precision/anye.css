@@ -426,3 +426,13 @@ body {
     transform: none !important;
   }
 }
+
+/* 2.0 responsive content stress: preserve usable touch targets and essential text. */
+@media (max-width: 760px) {
+  .anye-nav { flex-wrap: wrap; min-width: 0; border-radius: var(--anye-radius-lg); }
+  .anye-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; flex-shrink: 1; line-height: 1.25; padding-block: 8px; }
+  .anye-card, .anye-card-surface, .anye-card-body, .anye-card-stage, .anye-field, .anye-list, .anye-list-item, .anye-empty, .anye-table-wrap { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .anye-list-item { flex-wrap: wrap; }
+  .anye-list-item > *, .anye-pill { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .anye-input { min-width: 0; max-width: 100%; }
+}

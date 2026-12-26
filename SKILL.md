@@ -1,66 +1,49 @@
 ---
 name: anye-design
 description: >-
-  First-principles UI, UX, and Motion design specification, copy-ready Apple Precision CSS/Tailwind
-  component kit, layout archetype library, 18-code Bad-Case pathology taxonomy (BC-01..BC-18),
-  self-evolving Know-How engine, and zero-dependency Chrome CDP audit/stress/pairwise-compare suite
-  (Anye Design Skill v1.4). Use when designing, building, refactoring, polishing, or auditing web
-  apps, landing pages, dashboards, mobile UIs, components, or interaction animations. Not for
-  backend-only work or trivial copy/logic tweaks that do not affect UI, UX, or motion.
-license: MIT
-metadata:
-  version: "1.4.0"
-  author: "Anye"
-  compatibility: >-
-    Host-neutral Markdown skill for Antigravity, Claude Code, Cursor, Codex, Windsurf, and Cline.
-    Zero-dependency Gate 1 audit, stress-test, compare, calibration, and Know-How CLIs require
-    Node.js 22+ and a local Chrome, Chromium, or Edge browser.
+  Improve original visual design, product UI/UX, motion, brand/promotion design, digital
+  experiences, design systems and critique by retrieving relevant craftsmanship,
+  first-principles knowledge, technical options and visual evidence. Use when
+  design quality, clarity, implementation fidelity or creative direction matters.
+  Not for backend-only work without an experience change.
 ---
 
-# Anye Design Skill (`anye-design` · v1.4)
+# Anye Design — Design Intelligence System
 
-> **可复制零件打底 · 第一性原理为骨 · Apple Precision 为默认预设（不写死） · 客观设计熵 + 压力测试 + 独立两两盲审为门禁 · Know-How 自动治理进化。**
+**Augment judgment; do not replace it with a template.** Aim for deliberate, exceptional craftsmanship appropriate to this project, not an Apple imitation, a house style, or compliance with a fixed design recipe. The user's intent, content, brand and meaningful constraints outrank our aesthetic defaults.
 
----
+## 1. Give the Agent leverage, not a mandatory ritual
 
-## 一、开工极速加载路由（低上下文损耗 · 防止长对话遗忘）
+Understand the task, real content, user goal and what's worth seeing, doing or feeling. Decide what knowledge the current job actually needs. Don't load the entire skill, force two compositions, create session files, follow a standard layout or run unrelated checklists merely because this skill is active. Use the model's creative ability and appropriate tools freely. Preserve what already works.
 
-不要一口气通读所有厚重手册。常规任务只需按以下顺序读取极少文件：
+If a difficult choice arises:
+- Retrieve only the relevant [first-principles knowledge](references/foundations/INDEX.md), authentic examples, or technical options. Use the mechanism and where it breaks, not a fixed style/value.
+- For aesthetic direction or costly technical choices not settled by the brief, use [Design Coach](references/co-creation/COACH.md): surface a useful term, explain materially distinct approaches and tradeoffs, ask one discriminating question when it changes the outcome. Execute confidently on the approved direction. For reversible or settled choices, act.
+- If a known pattern doesn't fit, invent a better solution. Document the important departure only where useful. No prohibition on cards, serif type, gradients, symmetry, dense tables or other valid visual strategies; justify them by what they communicate.
 
-| 任务类型 | 必读（轻量极速） | 按需深入 |
-| --- | --- | --- |
-| **0→1 设计 / 实现新界面** | 1. [20 条决策卡](references/DECISION-CARD.md)<br/>2. [Know-How 速读](know-how/DIGEST.md)<br/>3. [可复制零件库](kits/apple-precision/anye.css)（或项目本地 `DESIGN.md`）<br/>4. 从 [构图原型库](references/compositions/layout-archetypes.md) 选 1 个骨架 | 需特定平台参数 → `references/profiles/*.md`<br/>需个人风格微调 → `know-how/taste-profile.md`<br/>需图片/图标细则 → `references/core/06-imagery-and-icon-system.md`<br/>需深挖原理 → `references/core/01–05` |
-| **体检 / 重构已有界面** | 1. 运行 `scripts/anye-audit.mjs --stress`<br/>2. [18 大负面病理词典](references/audit/bad-case-taxonomy.md)<br/>3. [三层验收协议](references/audit/verification-protocol.md) | 独立两两对比 → [独立盲审协议](references/audit/pairwise-review.md) + `scripts/anye-compare.mjs` |
-| **沉淀新教训 / 用户指出不好** | [自动沉淀与治理协议](references/audit/know-how-evolution.md) | `scripts/anye-learn.mjs`（查重 / 写档 / 冲突检测 / 180 天降权 / 双端同步） |
+## 2. Knowledge, on demand
 
----
+For a source-led learning map and targeted reasoning, consult the [minimum design knowledge set (candidate)](references/knowledge-core/README.md): UI, UX, Motion and Promotion, drawn from textbooks/courses with scope, mechanisms, boundaries and evidence. Retrieve only what changes the current decision; do not treat the map as a checklist.
 
-## 二、标准执行工作流（4 步出稳定高质感）
+Choose only what improves THIS work. These are mechanisms and lenses, not a baseline style to imitate.
 
-### Step 1：选零件 + 定骨架（不从零发明像素）
-1. **复用代码零件**：优先直接引入或复制 `kits/apple-precision/anye.css`（含 8 大参考原语与双模暗色）、`kits/fonts/fonts.css`（自托管 `InterVariable.woff2` + 无 CLS 度量回退，彻底解决 Windows 微软雅黑回退问题），Tailwind/shadcn 项目复用 `tailwind.preset.js` / `shadcn-theme.css`。
-2. **锁定场景模式与构图原型**：判定 `Operate / Read / Persuade`，从 `references/compositions/layout-archetypes.md` 挑定明确栅格原型（拒绝万事套三栏等大图标卡）。
-3. **重磅页面先发散择优**：0→1 重要页面可先做 2 个差异化方向，用 `scripts/anye-compare.mjs` 同屏两两对比选优后再深挖。
+| Challenge | Relevant knowledge |
+|---|---|
+| Product story / art direction | [Narrative](references/foundations/narrative.md), [Apple case](references/foundations/apple-study.md), [Apple/Flos comparison](references/research/BRAND-NARRATIVE-CASE.md) |
+| Layout / typography / grouping | [Perception](references/foundations/perception.md) |
+| Curves / capsules / optical alignment | [Geometry](references/foundations/geometry.md), [runnable specimens](kits/craft-studies/continuous-corners.html) |
+| UX / feedback / motion | [Interaction](references/foundations/interaction.md) |
+| Imagery / 3D / fidelity | [Visual evidence and representation](references/foundations/visual-evidence.md), [technology choices](references/co-creation/tech-vocabulary.md) |
+| Critique / visual verification | [Studio](references/foundations/studio.md), [audit protocol](references/audit/verification-protocol.md) |
 
-### Step 2：严守 20 条决策卡落地
-严格对照 `references/DECISION-CARD.md` 执行：Base-4 模数与单一 `gap` 归属、同心圆 $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{Padding})$、双模 APCA（兼容 `prefers-color-scheme` 与 `.dark / [data-theme="dark"]`）、收束设计熵（字号 ≤ 7、非胶囊圆角 ≤ 4、阴影 ≤ 3）、44px 触控与 16px 输入下限、静止外热区 + 内部子层微浮、合成层零空转动效、单一图标库与固定图片比例。
+Use [prompt refinement](references/co-creation/prompt-refinement.md) to turn vague intent and feedback into concrete, testable directions. The human judges consequential choices; the Agent discovers, explains and implements opportunities beyond their current vocabulary.
 
-### Step 3：客观体检 + 压力测试 + 独立两两盲审
-可运行页面交付前必须跑通三层验证：
+## 3. Deliver actual evidence
 
-```bash
-node <skill-dir>/scripts/anye-audit.mjs <url-or-html> --viewports desktop,mobile --stress --out .anye-audit
-```
+Inspect the real artifact at relevant sizes and states, including content beyond the first fold. Ask whether the visible result communicates its claim: the intended subject and supporting evidence must be legible, correctly framed and faithful; do not treat a loaded image, an SVG, CSS shapes or working interaction as proof of quality. A stylized schematic may be excellent when the task requires abstraction; never pass it off as photorealistic product evidence.
 
-1. **Gate 1（客观硬红线 + 设计熵 + 4 场景自动压测）**：
-   - 自动检测几何/同心圆/叠距、官方校准版 APCA-W3（明+暗双机制）、6 维设计熵、44px/16px/焦点环、CDP 动效/CLS/长帧/悬停逃逸/60ms 连点滚锁、以及 **1.4× 伪本地化 / 50 字长名 / 200% 缩放 / 字体回退** 4 场景压力测试；
-   - 按 P0 / P1 / P2 分层加权给出 **Health Score（`0–100`）**，清零所有 P0 与不合理的 P1 后放行。
-2. **Gate 2（UX 认知与真实数据核查）**：终点闭环、认知负荷 8 项计分（失败 ≤ 1）、六态完备、零假文案假数据。
-3. **Gate 3（独立盲审 + 两两对比）**：
-   - 优先按 `references/audit/pairwise-review.md` 派发**无代码上下文的独立评审子 Agent**（或用 `scripts/anye-compare.mjs` 生成 Before/After 或 A/B 同屏对比页），基于真实截图做 5 维两两裁决、强制 2–3 处视觉减法并锁定 Preserve 亮点。
+Check the meaningful user path, responsive behavior, accessibility, accurate content and visual fidelity; test motion in actual states where relevant. Prioritize fixing concrete problems in the rendering over documenting compliance. Use the audit/session tools optionally for substantial or repeated work where they provide leverage. Do not substitute scores, asset load checks or technical verification for visual judgment. Report limitations and keep approval independent: unreviewed, provisional, rejected or human-approved for this exact artifact.
 
-### Step 4：第一性原理自动沉淀与治理（Self-Evolving Loop）
-当用户指出界面/体验/动效“不好看/太挤/生硬”或验收暴露出新规律时：
-1. **先修当前界面**。
-2. **严格分流“原理”与“品味”**：跨人恒成立的光学/认知/物理规律 → 按 `references/audit/know-how-evolution.md` 走 `anye-learn.mjs search` → `add` / `reinforce`（可附 `--before-img` / `--after-img` 截图证据，自动触发冲突检测与 180 天降权治理）；个人审美偏好 → 记入 `know-how/taste-profile.md`，不污染第一性原理底座。
-3. 同类 `KH-xxx` 复现 `×2` 自动标记 `ready-for-promotion`，提醒升级进 `Core` 或 `Gate 1` 自动拦截脚本（升级规则前须跑 `scripts/anye-calibrate.mjs` 防误报）。
+## 4. Evolve by measured advantage
+
+Follow [research program](references/research/RESEARCH-PROGRAM.md), [know-how governance](references/audit/know-how-evolution.md) and [benchmark](evaluation/BENCHMARK.md). Save reusable insight only with scope, mechanism, counterexamples and actual evidence. Keep creative suggestions provisional until tested. Compare against no-skill baseline; if an intervention offers no value or reduces quality, weaken or remove it rather than pile on further restrictions. A single review excludes causal conclusions. Adversarial critique and human decisions matter more than the number of rules.

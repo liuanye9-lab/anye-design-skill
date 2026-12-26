@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { fileURLToPath } from 'node:url';
 /**
- * Anye Design Skill — Gate 1 Zero-Dependency CDP Audit CLI (v1.4, Node 22+).
+ * Anye Design Skill — Gate 1 Zero-Dependency CDP Audit CLI (v2.0, Node 22+).
  *
  * Usage:
  *   node scripts/anye-audit.mjs <url-or-html-file> [options]
@@ -80,6 +80,7 @@ export async function runAudit(opts) {
   const screenshots = {};
   let motionTelemetry = null;
   let stressSummary = null;
+  const coverage = { dom: [], liveSample: [], stressViewport: null, darkProbe: "not-run", squint: "not-run" };
 
   try {
     for (const vpName of opts.viewports) {
@@ -94,6 +95,12 @@ export async function runAudit(opts) {
           const lightShot = join(evidenceDir, `${vpName}-light.png`);
           await page.screenshot(lightShot, { fullPage: false });
           screenshots[`${vpName}-light`] = lightShot;
+          if (vpName === "desktop") {
+            const squintShot = join(evidenceDir, "squint-480.png");
+            await page.screenshot(squintShot, { fullPage: false, scale: 480 / vp.width });
+            screenshots["squint-480"] = squintShot;
+            coverage.squint = "same desktop viewport scaled to 480px";
+          }
         }
 
         const lightCanvasBg = await page.evalJS(`getComputedStyle(document.body).backgroundColor`);
@@ -106,6 +113,7 @@ export async function runAudit(opts) {
           scopes: opts.scopes,
         });
         findings.push(...domRes.findings);
+        coverage.dom.push(vpName);
         entropy[vpName] = domRes.entropy;
 
         // Run Live Interaction & Motion probes on primary desktop viewport
@@ -116,6 +124,7 @@ export async function runAudit(opts) {
             scopes: opts.scopes,
           });
           findings.push(...liveRes.findings);
+          coverage.liveSample.push(vpName);
           if (opts.scopes.includes("motion")) motionTelemetry = liveRes.telemetry;
         }
 
@@ -146,6 +155,7 @@ export async function runAudit(opts) {
             darkCanvasBg = await page.evalJS(`getComputedStyle(document.body).backgroundColor`);
           }
 
+          coverage.darkProbe = darkCanvasBg !== lightCanvasBg ? "body-background-changed" : "body-background-unchanged; theme support not established";
           if (opts.screenshots) {
             const darkShot = join(evidenceDir, "desktop-dark.png");
             await page.screenshot(darkShot, { fullPage: false });
@@ -171,6 +181,7 @@ export async function runAudit(opts) {
     // Optional 4-scenario stress test (1.4x l10n, 50ch, 200% zoom, font fallback)
     if (opts.stress) {
       const stressVpName = opts.viewports.includes("mobile") ? "mobile" : opts.viewports[0];
+      coverage.stressViewport = stressVpName;
       const stressRes = await runStressChecks(browser, {
         resolvedUrl,
         viewport: VIEWPORT_PRESETS[stressVpName],
@@ -180,18 +191,6 @@ export async function runAudit(opts) {
       stressSummary = stressRes.summary;
     }
 
-    // 480px Squint-Test screenshot for Gate 3 focal check
-    if (opts.screenshots && opts.viewports.includes("desktop")) {
-      const squintPage = await browser.openPage({ width: 480, height: 640, deviceScaleFactor: 1, mobile: false });
-      try {
-        await squintPage.navigate(resolvedUrl);
-        const squintShot = join(evidenceDir, "squint-480.png");
-        await squintPage.screenshot(squintShot, { fullPage: false });
-        screenshots["squint-480"] = squintShot;
-      } finally {
-        await squintPage.close();
-      }
-    }
   } finally {
     await browser.close();
   }
@@ -205,6 +204,7 @@ export async function runAudit(opts) {
     entropy,
     motionTelemetry,
     stressSummary,
+    coverage,
     screenshots,
     durationMs: Date.now() - startTime,
   });
@@ -224,7 +224,7 @@ if (isMain) {
   try {
     const opts = parseArgs(process.argv.slice(2));
     if (opts.help || !opts.target) {
-      console.log(`Anye Design Skill — Gate 1 CDP Audit CLI (v1.4)
+      console.log(`Anye Design Skill — Gate 1 CDP Audit CLI (v2.0)
 
 Usage:
   node scripts/anye-audit.mjs <url-or-html-file> [options]

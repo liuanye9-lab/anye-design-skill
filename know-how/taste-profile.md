@@ -1,21 +1,12 @@
-# Anye Personal Taste Profile（个人品味档案 · 与第一性原理底座解耦）
+# Anye personal taste — optional, contextual
 
-> **治理铁律**：
-> - `references/core/` 与 `know-how/entries/` **只存放跨人、跨风格恒成立的第一性原理**（光学、认知、物理、能效）。
-> - 本文件独立存放 **Anye 的个人审美偏好（Taste）**——当项目未指定其他品牌风格时，用于把“合格的 8 分界面”推向“最对 Anye 胃口的 9.5 分界面”；当项目有独立品牌规范时，可整体关闭本文件而完全不污染底座。
+This file is the user's taste preference, not a universal design law. Do not load it as a default style without checking the intended product identity and user constraints. Existing projects may override it entirely. Preserve its contextual meaning during learning.
 
----
+- Preferred overall ethos when appropriate: precise, restrained, humane, low-noise, with strong optical finish. Apple Precision is one reference, not a universal visual destination.
+- Neutral palette taste: cool light gray / white and deep soft black; avoid mud-yellow or unintentionally purple neutrals.
+- Accent preference: restrained cool blue when compatible with product semantic palette; not mandatory across brands.
+- Control taste: capsule controls and concentric rounded containers can be appropriate for a precision/product tool. Do not impose them on editorial or high-density business products.
+- Content preference: structured conclusions, actual information and evidence, fewer redundant labels, no decorative badges or empty marketing statements.
+- Brand expression should derive from cultural/product identity; explore other visual languages as appropriate.
 
-## 当前个人审美坐标
-
-- **整体气质**：Apple Precision（精密、通透、克制、低噪音、有硬件般的物理完成度）。
-- **中性色倾向**：偏好微冷中性白/灰画布（`#F5F5F7` + `#FFFFFF`）与深邃柔黑（`#09090B` + `#161618`），避免发黄泥褐或泛紫暗底。
-- **交互主色倾向**：克制的 Apple 钴蓝（浅 `#0066CC` / 暗 `#1E7AE6`），全屏面积严格控制在 `≤ 8%`。
-- **控件形态偏好**：主按钮与悬浮导航偏爱胶囊（Capsule `9999px`），内容容器偏爱大曲率同心圆（`20px / 12px`）。
-- **信息表达偏好**：先给结构化结论与核心数值，废话越少越好；排斥夸张营销口号与多余徽章。
-
----
-
-## 演进记录（由个人明确偏好触发追加）
-
-- **2026-12-26**：确立 Apple Precision 为默认美学方向，强调“以通用第一性原理做底座，不写死风格”。
+Keep explicit, user-approved preference changes here, tagged with applicability and date. A taste preference does not become an automation redline because it repeats.

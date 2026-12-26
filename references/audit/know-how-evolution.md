@@ -1,8 +1,12 @@
 # Anye Know-How 自动沉淀与第一性原理进化协议
 
-> **核心目标**：让每一次“我觉得这里不好”的真实反馈，不再只是一次性修补，而是自动被拆解成**第一性原理规律**，写入 `know-how/entries/KH-xxx.md`、浓缩进 `know-how/DIGEST.md`，并在同类问题复现 `≥ 2` 次后升级为 `Core` 规范或 `Gate 1` 自动检测红线。
+> **核心目标**：让每一次“我觉得这里不好”的真实反馈，不再只是一次性修补，而是自动被拆解成**第一性原理规律**，写入 `know-how/entries/KH-xxx.md`、浓缩进 `know-how/DIGEST.md`，并在同类问题复现 `≥ 2` 次后提名复核候选。复现次数本身不证明通用性，更不能自动升级为硬红线。
 
 ---
+
+## 2.0 治理补充（优先于下方旧版操作描述）
+
+先区分三类资产：L1 工程不变量（必须有可重复的故障证据）、L2 场景化设计启发（列出适用条件、取舍、至少一种反例）、L3 用户审美偏好（仅写 taste-profile）。不能因为一个用户不喜欢某类视觉就将其定义为普遍错误。对现有 CLI 的 note/generalizationRule 附上观察与推断、证据路径、场景与反例；工具的 ready-for-promotion 只表示候选。新增强制检测前必须做正负例规则级校准，依据验证结果人工确认；不把未经独立评估的规则自动写入 Gate 1。过期降权是复核信号，而不是证明原理失效。没有证据就保留为候选观察，不声称已学会。
 
 ## 一、自动触发信号（何时启动自动沉淀）
 
@@ -59,10 +63,10 @@ node <skill-dir>/scripts/anye-learn.mjs search "<关键词或 BC 编号>"
   3. 重新生成极精简的 `know-how/DIGEST.md`（每条仅 1 行，后续每次设计开工低 Token 自动加载）；
   4. 自动刷新 `know-how/README.md` 索引表，并通过 `.anye-sync.json` 把改动镜像同步到本机 Git 源码仓库（若用户明确授权自动推 GitHub，可附加 `--push`）。
 
-### Step 4：满 2 次自动触发升级（Promotion）
+### Step 4：满 2 次提名复核候选（Promotion）
 当某条 `KH-xxx` 的复现次数达到 **`occurrences >= 2`** 时，脚本会自动把状态标记为 `ready-for-promotion`：
 - 若为**定性规律**：建议合并进 `references/core/01–05` 或对应 `references/profiles/`，并将 `KH-xxx` 标为 `promoted`；
-- 若为**可客观测量红线（`automatable: true`）**：建议固化为 `scripts/anye-audit.mjs` 的新一条 Gate 1 自动检测探针，从此永久由机器拦截！
+- 若为**可客观测量红线（`automatable: true`）**：仅在具备规则级正负例校准、误报处理和人工确认之后，才建议纳入 Gate 1；否则保持启发式或候选状态。
 
 ### Step 5：两句话透明告知用户
 沉淀完成后，只在回复末尾用 1–2 句话简洁告知，不打断主线节奏：

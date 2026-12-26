@@ -412,7 +412,7 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
       }
     } else if (
       (el.tagName === "DIV" || el.tagName === "SPAN") &&
-      (el.hasAttribute("onclick") || (getComputedStyle(el).cursor === "pointer" && !el.closest("button, a, label"))) &&
+      (el.hasAttribute("onclick") || (getComputedStyle(el).cursor === "pointer" && !el.closest("button, a, label, summary, [role='button'], [role='tab'], [role='link']"))) &&
       !el.hasAttribute("role")
     ) {
       divClickHandlers.push({ selector: cssPath(el), text: (el.textContent || "").trim().slice(0, 30) });

@@ -1,0 +1,174 @@
+{
+  "status": "owner-rejected-both",
+  "engine": "Microsoft Edge headless",
+  "observations": [
+    {
+      "label": "a",
+      "device": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.52",
+          "transition": "0s"
+        },
+        {
+          "opacity": "0.62",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "0.79",
+          "transition": "0s"
+        },
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "label": "a",
+      "device": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.52",
+          "transition": "0s"
+        },
+        {
+          "opacity": "0.62",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "0.79",
+          "transition": "0s"
+        },
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "label": "b",
+      "device": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.58",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "label": "b",
+      "device": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.58",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    }
+  ],
+  "ownerReview": {
+    "date": "2026-12-26",
+    "candidateA": "rejected",
+    "candidateB": "rejected",
+    "relativePreference": "b",
+    "condition": {
+      "a": "skill-guided",
+      "b": "baseline"
+    },
+    "reason": "Not yet specified",
+    "claimOfPerformanceLift": false
+  },
+  "followupOwnerReview": {
+    "date": "2026-12-26",
+    "stage": "after condition disclosure",
+    "relativePreference": "a",
+    "acceptance": false,
+    "observations": [
+      "context photo omits intended lamp subject",
+      "light demonstration CSS drawing does not meet intended product fidelity",
+      "skill must add value rather than constrain creative ability"
+    ],
+    "chosenComparison": "photographic fixed view and interactive true 3D"
+  }
+}

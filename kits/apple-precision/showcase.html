@@ -21,11 +21,11 @@
       gap: var(--anye-space-5);
     }
     @media (max-width: 760px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
       .anye-nav-wrap { padding: var(--anye-space-3) var(--anye-space-4) 0; }
       .anye-nav { padding: var(--anye-space-2) var(--anye-space-3); gap: var(--anye-space-2); }
-      .anye-nav .row { flex-wrap: nowrap; gap: var(--anye-space-1); }
-      .anye-nav .anye-btn { padding: 0 var(--anye-space-3); font-size: var(--anye-text-sm); }
+      .anye-nav .row { flex-wrap: wrap; gap: var(--anye-space-1); min-width: 0; }
+      .anye-nav .anye-btn { padding: 8px var(--anye-space-3); font-size: var(--anye-text-sm); }
       .section-head h1 { font-size: 26px; }
     }
     .section-head {
@@ -65,8 +65,12 @@
       text-decoration: none;
       min-height: 44px;
       padding: 0 var(--anye-space-2);
-      white-space: nowrap;
+      white-space: normal;
+      flex-shrink: 1;
+      overflow-wrap: anywhere;
+      min-width: 0;
     }
+    .shell, .section-head, .grid-2 > *, .row { min-width: 0; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -90,7 +94,7 @@
   <main id="top" class="shell">
     <section class="section-head">
       <h1>直接拼装的高质感零件库。</h1>
-      <p>8 个基于第一性原理的参考原语（按钮、同心圆卡片、输入框、悬浮玻璃导航、可打断弹窗、发丝线列表、等宽数据表、空状态），同时兼容系统暗色与手动切换。</p>
+      <p>8 个基于第一性原理的参考原语（按钮、同心圆卡片、输入框、悬浮玻璃导航、可打断弹窗、发丝线列表、等宽数据表、空状态），同时兼容系统暗色与手动切换。此页展示组件示例，表格数据和未连接的操作为演示。</p>
       <!-- Primitive 1: Buttons -->
       <div class="row" style="padding-top: 8px;">
         <button class="anye-btn anye-btn-primary" type="button">主操作按钮</button>
@@ -183,7 +187,7 @@
     <!-- Primitive 8: Empty State -->
     <section class="anye-empty" aria-label="空状态原语">
       <h2 style="margin: 0; font-size: 20px;">还没有自定义的风格预设</h2>
-      <p>当前正使用 Apple Precision 默认预设。你可以随时导入项目的 DESIGN.md 或新建专属 Token 主题。</p>
+      <p>此示例使用可选的 Apple Precision 预设。实际项目依据设计意图选择自己的视觉语言。</p>
       <button class="anye-btn anye-btn-subtle" type="button">创建风格预设</button>
     </section>
   </main>

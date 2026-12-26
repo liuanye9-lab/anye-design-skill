@@ -1,12 +1,76 @@
 {
-  "$description": "External & Local Calibration Suite to measure False Positive Rate (FPR) on world-class reference sites and Recall on known bad cases.",
+  "$description": "Observational external site diagnostics and labeled local rule assertions. Public benchmark sites are not ground truth; no aesthetic/FPR claim.",
   "benchmarks": [
-    { "name": "Apple", "url": "https://www.apple.com", "expectedQuality": "gold", "viewports": ["desktop"] },
-    { "name": "Linear", "url": "https://linear.app", "expectedQuality": "gold", "viewports": ["desktop"] },
-    { "name": "Stripe", "url": "https://stripe.com", "expectedQuality": "gold", "viewports": ["desktop"] },
-    { "name": "Vercel", "url": "https://vercel.com", "expectedQuality": "gold", "viewports": ["desktop"] },
-    { "name": "Anye Kit Showcase", "url": "kits/apple-precision/showcase.html", "expectedQuality": "gold", "viewports": ["desktop", "mobile"] },
-    { "name": "Anye Good Fixture", "url": "fixtures/good-apple-precision.html", "expectedQuality": "gold", "viewports": ["desktop", "mobile"] },
-    { "name": "Anye Bad AI Slop", "url": "fixtures/bad-ai-slop.html", "expectedQuality": "bad", "viewports": ["desktop", "mobile"] }
+    {
+      "name": "Apple",
+      "url": "https://www.apple.com",
+      "expectedQuality": "gold",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "name": "Linear",
+      "url": "https://linear.app",
+      "expectedQuality": "gold",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "name": "Stripe",
+      "url": "https://stripe.com",
+      "expectedQuality": "gold",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "name": "Vercel",
+      "url": "https://vercel.com",
+      "expectedQuality": "gold",
+      "viewports": [
+        "desktop"
+      ]
+    },
+    {
+      "name": "Anye Kit Showcase",
+      "url": "kits/apple-precision/showcase.html",
+      "expectedQuality": "gold",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    {
+      "name": "Anye Good Fixture",
+      "url": "fixtures/good-apple-precision.html",
+      "expectedQuality": "gold",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "assertAbsentErrors": [
+        "horizontal-overflow",
+        "text-clipped",
+        "apca-contrast-fail",
+        "scroll-lock-leak"
+      ]
+    },
+    {
+      "name": "Anye Bad AI Slop",
+      "url": "fixtures/bad-ai-slop.html",
+      "expectedQuality": "bad",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "assertPresentErrors": [
+        "horizontal-overflow",
+        "text-clipped",
+        "apca-contrast-fail",
+        "scroll-lock-leak"
+      ]
+    }
   ]
 }

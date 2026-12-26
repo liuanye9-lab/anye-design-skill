@@ -1,7 +1,7 @@
 {
   "name": "anye-design-skill",
-  "version": "1.4.0",
-  "description": "First-principles UI, UX, and Motion design specification and zero-dependency Chrome CDP verification skill with Apple Precision default preset.",
+  "version": "2.0.0-rc.1",
+  "description": "Intent-led UI, UX and motion Design Harness with visual knowledge, design evidence contracts, blind benchmarks and zero-dependency browser audit.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -10,7 +10,9 @@
   "bin": {
     "anye-audit": "./scripts/anye-audit.mjs",
     "anye-learn": "./scripts/anye-learn.mjs",
-    "anye-compare": "./scripts/anye-compare.mjs"
+    "anye-compare": "./scripts/anye-compare.mjs",
+    "anye-session": "./scripts/anye-session.mjs",
+    "anye-benchmark": "./scripts/anye-benchmark.mjs"
   },
   "scripts": {
     "audit": "node scripts/anye-audit.mjs",
@@ -21,7 +23,10 @@
     "test": "node --test tests/*.test.mjs",
     "benchmark:bad": "node scripts/anye-audit.mjs fixtures/bad-ai-slop.html --stress --out .anye-audit/bad",
     "benchmark:good": "node scripts/anye-audit.mjs fixtures/good-apple-precision.html --stress --out .anye-audit/good",
-    "benchmark:kit": "node scripts/anye-audit.mjs kits/apple-precision/showcase.html --stress --out .anye-audit/kit"
+    "benchmark:kit": "node scripts/anye-audit.mjs kits/apple-precision/showcase.html --stress --out .anye-audit/kit",
+    "session": "node scripts/anye-session.mjs",
+    "benchmark:plan": "node scripts/anye-benchmark.mjs init",
+    "benchmark:report": "node scripts/anye-benchmark.mjs report"
   },
   "keywords": [
     "design-system",
@@ -32,6 +37,9 @@
     "apple-hig",
     "apca",
     "design-audit",
-    "first-principles"
+    "first-principles",
+    "design-harness",
+    "visual-knowledge",
+    "design-evaluation"
   ]
 }

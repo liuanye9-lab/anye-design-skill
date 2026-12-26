@@ -1,0 +1,48 @@
+# Source ledger · 教材先行的研究路径（2026-12-26）
+
+研究范围：UI、UX、Motion、Promotion / 品牌传播与推广。以下是本轮实际可访问的来源及阅读程度，不是 AI 自行虚构的书单。引用只建立概念方向和章/节依据；知识单元是基于其结构的独立综合与场景推演，不复制教材正文或目录全文。
+
+**证据级别**：A = 查阅公开讲义/正文的相关部分；B = 已核实出版社/作者的目录、书籍介绍或前言（未读完整教材）；C = 权威馆藏目录核实，需进一步原书精读。若 B/C 只见到检索索引片段，也写明。A 也不代表逐页精读整门课程。尚未验证的推论保持候选。
+
+## 共同基础与 UI
+
+| ID | 教材/课程及具体位置 | 本轮证据/阅读范围 | 用途 |
+|---|---|---|---|
+| S01 | Kevin Mullet & Darrell Sano, *Designing Visual Interfaces: Communication-Oriented Techniques*, 1995；[ACM CHI'96 作者教学纲要](https://chi1996.acm.org/program/tutorials/t03.html) | B；作者公开授课纲要。另由 S02 第18讲正文确认教材是该课参考之一。 | 简洁与表达，比例与对比，组织、视觉系统、抽象与写实表达以及风格适配 |
+| S02 | Robert Miller, MIT 6.813/6.831 *User Interface Design and Implementation*, Spring 2011，[总课程大纲](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/syllabus/) / [讲义索引](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/lecture-notes/) | A；阅读课程结构，第18讲图形设计相关正文；另读第2/3/6/20/24讲相关公开片段，未逐页读完整课程。 | UI+UX+Motion 共同骨架：人的感知、可学习性、效率、错误、视觉、原型与用户测试 |
+| S03 | Ellen Lupton & Jennifer Cole Phillips, *Graphic Design: The New Basics*, 2nd ed., 2015，[Princeton Architectural Press](https://papress.com/products/graphic-design-the-new-basics-revised-second-edition-paperback) | B；出版社列出视觉语言与新增主题，非完整正文。| 视觉层级、空间系统、节奏、色彩、排版、形式感知与表现模式 |
+| S04 | Jeff Johnson, *Designing with the Mind in Mind*, 3rd ed., 2020，[ScienceDirect](https://www.sciencedirect.com/book/monograph/9780128182024/designing-with-the-mind-in-mind) | B；核实书籍介绍与目录（第1–10章等）。多个章节为摘要可见/付费全文。 | 视觉组织、颜色与周边视觉、阅读、注意和记忆限制、识别与回忆，解释界面规则为何有用 |
+| S05 | MIT 6.831 [Lecture 18: Graphic design](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/bb4015a05869c5d1838692fc018a800a_MIT6_831S11_lec18.pdf) 与 [Lecture 20: Color design and typography](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/2412b042ee46194149207e7e0b390deb_MIT6_831S11_lec20.pdf) | A；实际 PDF 可核实；查看精简、对比、视觉编码、分组、颜色对比的相关正文。部分 PDF 字体提取乱码，未假定所有图示已读。 | 把视觉规则追到人的感知关系，特别是相对间距/分组与视觉变量 |
+
+## UX
+
+| ID | 教材/课程及具体位置 | 本轮证据/阅读范围 | 用途 |
+|---|---|---|---|
+| S06 | Don Norman, *The Design of Everyday Things*, revised ed., 2013，[作者修订版前言与逐章说明](https://jnd.org/preface-design-of-everyday-things-revised-edition/) 及 [作者触屏交互文章](https://jnd.org/opportunities-and-challenges-for-touch-and-gesture-based-systems/) | A/B；实际作者文章/前言，非整本书。第1–6章：动作可能性与可识别信号、人的行为心理、知识/文化、映射约束、错误、人本迭代。 | 行为循环、心智模型、signifiers、反馈、错误与恢复 |
+| S07 | Yvonne Rogers, Helen Sharp, Jennifer Preece, *Interaction Design: Beyond Human-Computer Interaction*, 6th ed., 2023, [Wiley](https://www.wiley.com/en-sg/shop/general-introductory-computer-science/interaction-design-beyond-human-computer-interaction-6th-edition-p-9781119901112) | B；检索索引可见的出版社章节列表/介绍（第1章目标、第2章过程、第3章交互概念、第4章认知等）；直接访问部分页面失败。 | 以人为中心的互动、体验目标、概念模型、认知、包容性 |
+| S08 | MIT 6.831，[Lecture 2: Learnability](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/c74391b4bc3e58e025b317b61ef5a0ef_MIT6_831S11_lec02.pdf)、[Lecture 6: User-centered design](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/47d492649c7921fd7302e67ef6504f87_MIT6_831S11_lec06.pdf)，课程第1–8、13–15、21、23讲（见 S02 索引） | A；第2/6讲相关公开文字片段及课程索引。第6讲明确讨论规则之间的冲突及经验验证。 | 任务分析、心智模型、可学习/效率/错误控制、评价与实验设计 |
+
+## Motion
+
+| ID | 教材/课程及具体位置 | 本轮证据/阅读范围 | 用途 |
+|---|---|---|---|
+| S09 | Richard Williams, *The Animator's Survival Kit*, expanded ed., [Faber 2009](https://www.faber.co.uk/product/9780571238347-the-animators-survival-kit/)；[Indiana University 馆藏目录](https://iucat.iu.edu/iub/8759295) | B/C；出版社确认基础动画教材，馆藏目录能核实 timing/spacing 等主题。未读完整书。 | 动画运动的时间与位移基础；角色动画技巧不能无条件迁移到界面 |
+| S10 | Val Head, *Designing Interface Animation: Meaningful Motion for User Experience*, 2016，[Rosenfeld Media](https://rosenfeldmedia.com/books/designing-interface-animation/) | B；出版社完整 12 章目录、作者书籍简介；第3章交互动画原则，第4–9章动效用途，第11–12章原型和责任。 | 界面动效应传达方向、注意、因果、反馈、演示及品牌气质 |
+| S11 | MIT 6.831，[Lecture 24: Animation](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/ab3789883469066a672589ccbe359f87_MIT6_831S11_lec24.pdf) | A；查阅实际 PDF 中动画反馈、让用户保有控制、速度及实现机制相关正文。课件较早，技术例子不能当成当代平台推荐。 | 动画与动作的关系、响应与不阻塞、技术路线取舍 |
+| S12 | W3C WAI，[WCAG 2.2 Technique C39](https://www.w3.org/WAI/WCAG22/Techniques/css/C39) | A/B；公开技术说明。属满足特定成功准则的实现示例，2.3.3 为 AAA，不等于所有项目都必须用这一 CSS 技术。 | 用户控制、减少非必要交互动效，不能用动画替代必要信息 |
+
+## Promotion / 品牌传播与推广
+
+| ID | 教材/课程及具体位置 | 本轮证据/阅读范围 | 用途 |
+|---|---|---|---|
+| S13 | *Principles of Marketing*, OpenStax，2023，[1.1 营销过程](https://openstax.org/books/principles-marketing/pages/1-1-marketing-and-the-marketing-process)、[5.6 产品定位](https://openstax.org/books/principles-marketing/pages/5-6-product-positioning)、[13.2 传播过程](https://openstax.org/books/principles-marketing/pages/13-2-the-communication-process)、[13.3 整合传播](https://openstax.org/books/principles-marketing/pages/13-3-integrated-marketing-communications) | A；核实公开章节主题和相关正文片段；只链接，不转存或复制教材内容。 | 受众、定位、价值、传播媒介与反馈、跨渠道一致性 |
+| S14 | Robin Landa, *Advertising by Design: Generating and Designing Creative Ideas Across Media*, 4th ed., 2021，[Wiley](https://www.wiley.com/en-gb/shop/graphic-design/advertising-by-design-generating-and-designing-creative-ideas-across-media-4th-edition-p-9781119691495) | B；检索索引中的出版社目录与介绍（创意简报、构图、跨触点活动），直接访问受限，待合法取得原书精读。 | 传播目标转成创意概念、构图与媒介适配 |
+| S15 | Alina Wheeler & Rob Meyerson, *Designing Brand Identity*, 6th ed., 2024，[Wiley](https://www.wiley.com/en-sg/shop/graphic-design/designing-brand-identity-a-comprehensive-guide-to-the-world-of-brands-and-branding-6th-edition-p-9781119984818) | B；检索索引可见出版社详细目录部分（战略、视觉识别、价值、真实性、一致性、研究、触点），直接访问受限。 | 核心品牌含义、识别、差异化、灵活触点和品牌治理 |
+
+## 下一步精读与证据纪律
+
+- UI 优先：Mullet/Sano + Lupton/Phillips 的原书核心章节；Johnson 认知章节，阅读相关原典研究。不要仅从视觉风格手册推原理。
+- UX 优先：Norman 修订版第1–6章 + Rogers 等教材的需求、概念与评价相关章节；MIT 公开讲义配合实际小任务。
+- Motion：Williams 的 timing/spacing + Head 的原理和用途章节。以角色动画与交互状态的不同为反例；验证可中断和响应。
+- Promotion：营销与传播的基础结构 + Landa 的创意推导 + Wheeler/Meyerson 的品牌战略与触点；不能把营销指标直接等同于审美或真正价值。
+- Apple HIG、真实品牌和开源项目是后续的应用案例、可迁移手法或平台指引，并非单独的设计第一性原理。原书优先选合法渠道；只保留原著章/节、独立总结与实验，不上传受保护原书/截图。

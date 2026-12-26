@@ -2,7 +2,7 @@
  * Automated 4-Scenario UI Stress Tester (v1.3):
  * 1. Pseudo-localization 1.4x text expansion
  * 2. 50-char long-name / token stress
- * 3. WCAG 1.4.4 200% text zoom
+ * 3. 200% computed-text-size simulation (not full WCAG conformance)
  * 4. System font-fallback stress
  */
 
@@ -73,10 +73,13 @@ const STRESS_MUTATORS = [
   },
   {
     scenario: "text-zoom-200",
-    label: "200% 文本缩放 (WCAG 1.4.4)",
+    label: "200% 文本字号模拟（非完整 WCAG 认证）",
     apply: String.raw`(() => {
-      document.documentElement.style.fontSize = "200%";
-      document.body.style.fontSize = "200%";
+      // Snapshot computed sizes first: changing only root rem misses px-based text.
+      const nodes = Array.from(document.querySelectorAll("body, body *"))
+        .filter(el => el instanceof HTMLElement && !["SCRIPT","STYLE","NOSCRIPT"].includes(el.tagName))
+        .map(el => [el, parseFloat(getComputedStyle(el).fontSize)]);
+      for (const [el,size] of nodes) if (Number.isFinite(size) && size > 0) el.style.setProperty("font-size", size * 2 + "px", "important");
     })()`,
   },
   {
@@ -99,15 +102,21 @@ export async function runStressChecks(browser, { resolvedUrl, viewport, viewport
     const page = await browser.openPage({ ...viewport, darkMode: false, reducedMotion: false });
     try {
       await page.navigate(resolvedUrl);
+      const baseline = await page.evalJS(CHECK_OVERFLOW_AND_CLIP);
       await page.evalJS(mut.apply);
       await page.evalJS(`new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))`);
       const res = await page.evalJS(CHECK_OVERFLOW_AND_CLIP);
       const passed = !res.overflow && res.clippedCount === 0;
+      const overflowRegression = res.overflow && (!baseline.overflow || res.scrollWidth - baseline.scrollWidth > 2);
+      const clippingRegression = res.clippedCount > baseline.clippedCount;
       summary.push({
         scenario: mut.label,
         id: mut.scenario,
         overflow: res.overflow,
         clippedCount: res.clippedCount,
+        baselineOverflow: baseline.overflow,
+        baselineClippedCount: baseline.clippedCount,
+        regression: overflowRegression || clippingRegression,
         passed,
       });
 
@@ -115,18 +124,18 @@ export async function runStressChecks(browser, { resolvedUrl, viewport, viewport
         findings.push({
           rule: `stress-overflow-${mut.scenario}`,
           bc: "BC-10",
-          severity: "WARN",
+          severity: overflowRegression ? "ERROR" : "WARN",
           viewport: `${viewportName}/stress`,
-          message: `Stress [${mut.label}] caused horizontal overflow (${res.scrollWidth}px > ${res.viewportWidth}px).`,
+          message: `Stress [${mut.label}] ${overflowRegression ? "introduced/worsened" : "retained"} horizontal overflow (${res.scrollWidth}px > ${res.viewportWidth}px).`,
         });
       }
       if (res.clippedCount > 0) {
         findings.push({
           rule: `stress-clipped-${mut.scenario}`,
           bc: "BC-10",
-          severity: "WARN",
+          severity: clippingRegression ? "ERROR" : "WARN",
           viewport: `${viewportName}/stress`,
-          message: `Stress [${mut.label}] clipped ${res.clippedCount} text elements (${res.clippedSamples.join("; ")}).`,
+          message: `Stress [${mut.label}] ${clippingRegression ? "introduced additional" : "retained"} clipped ${res.clippedCount} text elements (${res.clippedSamples.join("; ")}).`,
         });
       }
     } finally {

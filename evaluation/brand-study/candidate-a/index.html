@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="岬光 CAPE L01 便携阅读灯设计概念。探索它的造型、材质、三档暖色光线和概念规格。">
+<title>岬光 CAPE — L01 便携阅读灯</title>
+<style>
+  :root {
+    --paper:#f3efe6; --ink:#28251f; --muted:#665e51; --line:#ccc3b4;
+    --brass:#72532f; --dark:#28231e; --light:#f8f2e9;
+    --measure: min(100% - 112px, 1440px);
+  }
+  *, *::before,*::after {box-sizing:border-box}
+  html {scroll-behavior:smooth}
+  body {margin:0; color:var(--ink); background:var(--paper); font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",Arial,sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased}
+  h1,h2,h3,p,figure,dl,dd {margin:0}
+  a {color:inherit;text-decoration:none}
+  a, label { -webkit-tap-highlight-color:transparent }
+  img {display:block;width:100%}
+  button, input {font:inherit}
+  :focus-visible {outline:2px solid #9d6d3a;outline-offset:5px}
+  .site-width {width:var(--measure);margin-inline:auto}
+  .skip {position:fixed;top:12px;left:12px;z-index:10;background:var(--paper);padding:10px 18px;transform:translateY(-150%)}
+  .skip:focus{transform:translateY(0)}
+  .masthead {height:79px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+  .brand {display:flex;align-items:baseline;gap:13px;flex:none}
+  .brand-cn {font-weight:700;letter-spacing:.08em;font-size:21px;line-height:1}
+  .brand-en {font:bold 13px/1 Arial,sans-serif;letter-spacing:.16em}
+  nav {display:flex;gap:36px}
+  nav a {min-height:44px;display:flex;align-items:center;font-size:14px;color:var(--muted);white-space:nowrap;transition:color .2s}
+  nav a:hover,nav a:focus-visible{color:var(--ink)}
+  nav a:hover span{border-bottom-color:currentColor}
+  nav a span{border-bottom:1px solid transparent}
+  .hero {
+    display:grid;grid-template-columns:minmax(270px, .45fr) minmax(0,1fr);
+    grid-template-rows:auto 1fr;column-gap:clamp(34px,4vw,76px);padding-block:34px 48px;
+  }
+  .hero-intro {grid-column:1;grid-row:1;padding-top:29px}
+  .hero-title {font-size:clamp(33px, 3.15vw, 49px);line-height:1.18;font-weight:400;letter-spacing:.04em}
+  .model {display:block;font-family:"Arial Narrow","Aptos Display",Arial,sans-serif;font-size:clamp(76px,7.8vw,121px);font-weight:400;line-height:.95;letter-spacing:-.071em;margin-left:-.05em;margin-bottom:19px}
+  .hero-intro p {font-size:17px;line-height:1.92;letter-spacing:.025em;color:var(--muted);max-width:19em;margin-top:28px}
+  .hero-action {display:inline-flex;align-items:center;gap:24px;padding:8px 0;border-bottom:1px solid #9d8b73;margin-top:25px;font-size:15px;min-height:44px;transition:gap .25s ease}
+  .hero-action:hover {gap:34px}
+  .arrow {font-family:Arial,sans-serif;font-size:21px;font-weight:400;line-height:1}
+  .hero-figure {grid-column:2;grid-row:1 / 3; min-width:0;display:flex;flex-direction:column}
+  .hero-photo {height:clamp(470px,45.5vw,680px);background:#83705a;position:relative;overflow:hidden}
+  .hero-photo img {height:100%;object-fit:cover;object-position:right 50%;transform:scale(1.22);transform-origin:100% 54%}
+  .hero-figure figcaption {display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted);letter-spacing:.045em;margin-top:10px}
+  .hero-detail {grid-row:2;grid-column:1;align-self:end;min-width:0;padding-top:36px;padding-bottom:29px}
+  .detail-label {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;font-size:13px;color:var(--muted)}
+  .detail-label a {font-size:13px;border-bottom:1px solid currentColor}
+  .detail-preview {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .macro-image {width:100%;height:clamp(76px,8.8vw,138px);background-image:url('../assets/hero.jpg');background-repeat:no-repeat;background-color:#8a7157}
+  .macro-glass {background-size:395% auto;background-position:89% 25%}
+  .macro-brass {background-size:720% auto;background-position:81% 83%}
+  .detail-preview figcaption {font-size:13px;line-height:1.5;padding-top:7px;color:var(--ink)}
+  .main {border-top:1px solid var(--line)}
+  section {scroll-margin-top:18px}
+  .design {padding-block:70px 92px}
+  .section-lead {display:flex;align-items:baseline;justify-content:space-between;gap:36px;margin-bottom:32px}
+  .section-title {font-size:clamp(28px,3vw,43px);font-weight:400;line-height:1.25;letter-spacing:.035em}
+  .section-lead p {font-size:16px;color:var(--muted);max-width:26em}
+  .materials-layout {display:grid;grid-template-columns:1.2fr .8fr;align-items:start;gap:clamp(30px,5vw,86px)}
+  .context-img {aspect-ratio:1.69;object-fit:cover;object-position:center}
+  .context-figure figcaption {margin-top:13px;color:var(--muted);font-size:14px;line-height:1.75;max-width:44em}
+  .material-list {list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+  .material-list li {display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:18px;padding-block:17px;border-bottom:1px solid var(--line)}
+  .material-list h3 {font-size:16px;font-weight:600;line-height:1.5}
+  .material-list p {color:var(--muted);font-size:14px;line-height:1.6}
+  .light-demo {color:var(--light);background:var(--dark);padding-block:76px 84px}
+  .light-layout {display:grid;grid-template-columns:minmax(0,1.07fr) minmax(280px,.93fr);align-items:center;gap:clamp(48px,8vw,132px)}
+  .light-stage {position:relative;isolation:isolate;height:clamp(330px,34vw,520px);overflow:hidden;background:linear-gradient(to bottom,#211d19 0%,#31291f 78%,#393025 78%,#2f281f);--lamp-glow:.52;--pool-glow:.62;--shade-color:#f6cf94;--book-light:.65}
+  .wall-light {position:absolute;inset:0;background:radial-gradient(ellipse at 53% 52%,#d39a59 0%,#9d673712 51%,transparent 71%);opacity:var(--lamp-glow);transition:opacity 440ms ease}
+  .desk-light {position:absolute;inset:72% 2% -8%;background:radial-gradient(ellipse at 51% 30%,#f6d497 0%,#79532d80 44%,transparent 70%);opacity:var(--pool-glow);transition:opacity 440ms ease;transform:rotate(-3deg)}
+  .lamp {position:absolute;left:50%;bottom:15%;width:56%;height:68%;transform:translateX(-50%)}
+  .shade {position:absolute;z-index:4;left:0;top:2%;width:100%;height:15%;border-radius:48% 48% 46% 46%/75% 75% 33% 33%;background:linear-gradient(to bottom,#b2a18b 2%,#e6d0b1 45%,var(--shade-color) 57%,var(--shade-color));box-shadow:0 4px 18px #f8d19933;transition:background-color 440ms ease}
+  .shade::before {content:"";position:absolute;width:13%;height:30%;left:43.5%;top:-21%;border-radius:45% 45% 0 0;background:linear-gradient(90deg,#675438,#a88a5c,#6b573b);z-index:-1}
+  .stem {position:absolute;z-index:3;width:3.4%;height:57%;top:12%;left:48.3%;background:linear-gradient(90deg,#57432d,#bea17b 45%,#806444)}
+  .base {position:absolute;z-index:5;bottom:0;left:35.8%;width:28.4%; height:39%;background:linear-gradient(108deg,#ece0c7,#a79778 93%);clip-path:polygon(18% 0,82% 0,100% 97%,94% 100%,6% 100%,0 97%);border-radius:6% 6% 10% 10%}
+  .touch {position:absolute;z-index:6;bottom:7%;left:47.9%;width:4.2%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#e2c182,#8a6637 69%,#5f482b 75%)}
+  .book {position:absolute;left:9%;bottom:5%;width:38%;height:9%;transform:rotate(-4deg)}
+  .book::before,.book::after {content:"";position:absolute;top:0;height:100%;width:50%;background:#e9d5ae;opacity:var(--book-light);transition:opacity 440ms ease;background-image:repeating-linear-gradient(0deg,transparent 0 6px,#7b6b5033 6px 7px)}
+  .book::before {left:0;transform:skewY(-6deg);border-radius:9% 34% 0 12%}
+  .book::after {left:50%;transform:skewY(6deg);border-radius:34% 9% 12% 0}
+  .state-metadata {position:absolute;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;color:#dfd4be;font-size:12px;letter-spacing:.06em}
+  .light-stage[data-level="low"] {--lamp-glow:.22;--pool-glow:.28;--shade-color:#a9916b;--book-light:.35}
+  .light-stage[data-level="medium"] {--lamp-glow:.52;--pool-glow:.62;--shade-color:#f6cf94;--book-light:.65}
+  .light-stage[data-level="high"] {--lamp-glow:.79;--pool-glow:1;--shade-color:#ffe0a6;--book-light:.95}
+  .light-figure figcaption {color:#c9bcaa;font-size:12px;line-height:1.7;margin-top:12px}
+  .light-copy h2 {margin-bottom:17px}
+  .light-copy > p {color:#d5c8b6;max-width:28em}
+  fieldset {padding:0;margin:28px 0 0;border:0;min-width:0}
+  legend {padding:0;font-size:13px;color:#d5c8b6;margin-bottom:13px}
+  .choices {display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .choice {position:relative;min-width:0}
+  .choice input {position:absolute;width:1px;height:1px;opacity:0;left:50%;top:50%}
+  .choice label {display:flex;justify-content:center;align-items:center;gap:6px;min-height:52px;padding:8px 5px;color:#dbcdb9;border:1px solid #817460;cursor:pointer;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+  .choice input:checked + label {background:#eee1c9;border-color:#eee1c9;color:#2d251a}
+  .choice input:focus-visible + label {outline:2px solid #f0ca93;outline-offset:4px}
+  .choice label:hover{border-color:#f2e4cb}
+  .choice-mark {display:flex;align-items:flex-end;gap:2px;height:13px}
+  .choice-mark i {display:block;width:2px;height:5px;background:currentColor}
+  .choice-mark i:nth-child(2){height:9px}.choice-mark i:nth-child(3){height:13px}
+  .state-copy {padding-top:22px;min-height:103px}
+  .state-copy strong {display:block;color:var(--light);font-size:19px;font-weight:500;line-height:1.4;margin-bottom:8px}
+  .state-copy span {display:block;color:#d5c8b6;font-size:15px;line-height:1.7}
+  .specs {padding-block:76px 86px;display:grid;grid-template-columns:minmax(210px,.58fr) 1fr;gap:clamp(40px,8vw,120px);align-items:start}
+  .specs h2{margin-bottom:17px}
+  .specs .spec-intro p{color:var(--muted);max-width:20em}
+  .spec-list {border-top:1px solid var(--line)}
+  .spec-list > div {display:grid;grid-template-columns:minmax(90px,.8fr) 1.2fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .spec-list dt{font-size:14px;color:var(--muted)}
+  .spec-list dd{font-size:17px;line-height:1.6}
+  .spec-list small{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin-top:4px}
+  .spec-number {font-family:Arial,sans-serif;font-size:26px;line-height:1.12;font-weight:400;letter-spacing:-.04em}
+  .footer {display:flex;align-items:center;justify-content:space-between;gap:25px;padding-block:28px;border-top:1px solid var(--line);color:var(--muted)}
+  .footer p {font-size:12px}
+  .footer .brand {color:var(--ink)}
+  @media (max-width:1000px) {
+    :root{--measure: min(100% - 72px,1440px)}
+    .hero {column-gap:25px;grid-template-columns:minmax(235px,.50fr) minmax(0,1fr)}
+    .hero-photo {height:clamp(490px,64vw,620px)}
+    .hero-intro{padding-top:18px}
+    .hero-title{font-size:33px}
+    .model{font-size:84px}
+    .hero-intro p{font-size:16px}
+    .materials-layout{grid-template-columns:1.1fr .9fr;gap:30px}
+    .material-list li {grid-template-columns:1fr;gap:5px;padding-block:14px}
+    .light-layout{gap:34px}
+  }
+  @media (max-width:650px) {
+    :root{--measure:calc(100% - 40px)}
+    .masthead {height:auto;min-height:68px;gap:6px;flex-wrap:wrap;padding:12px 0 4px;justify-content:space-between}
+    .brand{gap:7px}.brand-cn{font-size:19px}.brand-en{font-size:10px}
+    nav{gap:13px}
+    nav a{font-size:12px;min-height:44px}
+    .hero{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:0;padding-top:24px;padding-bottom:32px}
+    .hero-intro{padding-top:0;grid-row:1;grid-column:1}
+    .hero-title {font-size:30px;line-height:1.16;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+    .model{font-size:68px;margin:0;line-height:.97;margin-left:-.04em}
+    .hero-intro p{margin-top:15px;font-size:15px;line-height:1.75;max-width:none}
+    .hero-action{margin-top:13px;margin-bottom:20px;gap:18px}
+    .hero-figure{grid-column:1;grid-row:2}
+    .hero-photo{height:clamp(338px,100vw,440px)}
+    .hero-photo img {transform:scale(1.15);transform-origin:94% 52%;object-position:90% 50%}
+    .hero-figure figcaption{font-size:11px;margin-top:9px}
+    .hero-detail{grid-column:1;grid-row:3;padding:25px 0 0}
+    .detail-label{margin-bottom:10px}
+    .macro-image {height:107px}
+    .section-lead{display:block;margin-bottom:23px}
+    .section-lead p{margin-top:13px;font-size:15px}
+    .section-title{font-size:29px}
+    .design{padding-block:46px 55px}
+    .materials-layout{grid-template-columns:1fr;gap:28px}
+    .context-img{aspect-ratio:1.35;object-position:64% center}
+    .material-list li{grid-template-columns:1fr 1.25fr;gap:16px;padding-block:15px}
+    .material-list h3{font-size:15px}
+    .light-demo{padding-block:47px 52px}
+    .light-layout{grid-template-columns:1fr;gap:31px}
+    .light-stage{height:345px}
+    .light-copy h2{margin-bottom:12px}
+    .light-copy > p{font-size:15px}
+    fieldset{margin-top:23px}
+    .state-copy{min-height:0;padding-top:19px}
+    .specs{grid-template-columns:1fr;gap:24px;padding-block:48px 54px}
+    .spec-list > div{gap:14px}
+    .spec-list dd{font-size:16px}
+    .footer{flex-wrap:wrap;padding-block:24px;gap:12px}
+  }
+  @media (max-width:345px) {
+    :root{--measure:calc(100% - 28px)}
+    .masthead{justify-content:center}
+    nav{width:100%;justify-content:space-around;gap:6px}
+    .hero-title{font-size:26px;gap:10px}
+    .model{font-size:56px}
+    .light-stage{height:300px}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="masthead site-width">
+  <a href="#top" class="brand" aria-label="岬光 CAPE 首页"><span class="brand-cn">岬光</span><span class="brand-en" lang="en">CAPE</span></a>
+  <nav aria-label="页面导览">
+    <a href="#design"><span>了解设计</span></a>
+    <a href="#light"><span>体验光线</span></a>
+    <a href="#specs"><span>查看规格</span></a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero site-width" id="top" aria-labelledby="product-title">
+    <div class="hero-intro">
+      <h1 id="product-title" class="hero-title"><span class="model">L01</span>便携阅读灯</h1>
+      <p>把安静的阅读光，带到需要思考的地方。</p>
+      <a class="hero-action" href="#light">体验三档光线 <span class="arrow" aria-hidden="true">↘</span></a>
+    </div>
+    <figure class="hero-figure">
+      <div class="hero-photo"><img src="../assets/hero.jpg" alt="L01 阅读灯，乳白色扁圆灯罩、细长金属灯杆和暖白色锥形陶瓷底座，点亮于木桌上。"></div>
+      <figcaption><span>乳白玻璃 · 暖白陶瓷 · 金属</span><span>设计概念图</span></figcaption>
+    </figure>
+    <div class="hero-detail">
+      <div class="detail-label"><span>材质近观</span><a href="#design">了解设计</a></div>
+      <div class="detail-preview">
+        <figure><div class="macro-image macro-glass" role="img" aria-label="乳白玻璃扩散罩局部"></div><figcaption>乳白玻璃扩散罩</figcaption></figure>
+        <figure><div class="macro-image macro-brass" role="img" aria-label="暖白陶瓷底座上的圆形黄铜触控点局部"></div><figcaption>黄铜触控点</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <div class="main">
+    <section class="design site-width" id="design" aria-labelledby="design-title">
+      <div class="section-lead">
+        <h2 class="section-title" id="design-title">造型克制，材质有温度。</h2>
+        <p>从书桌到床边，无需固定插座也能拥有一处阅读光。</p>
+      </div>
+      <div class="materials-layout">
+        <figure class="context-figure">
+          <img class="context-img" src="../assets/hero.jpg" alt="暖色灯光落在桌面，打开的书放在灯旁，构成安静的阅读一角。" loading="lazy" width="1672" height="941">
+          <figcaption>低而宽的灯罩、细长灯杆与稳重的陶瓷底座，在桌面上留出阅读的空间。</figcaption>
+        </figure>
+        <ul class="material-list" aria-label="材料与设计意图">
+          <li><h3>暖白陶瓷底座</h3><p>温润的表面，与书桌上的物件自然相处。</p></li>
+          <li><h3>拉丝金属灯杆</h3><p>纤细的线条支撑灯罩，减少造型的视觉重量。</p></li>
+          <li><h3>乳白玻璃扩散罩</h3><p>柔化光源的轮廓，设计意图是形成均匀的暖光。</p></li>
+          <li><h3>黄铜触控点</h3><p>以一个易辨认的实体圆点标示调光位置。</p></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <section class="light-demo" id="light" aria-labelledby="light-title">
+    <div class="light-layout site-width">
+      <figure class="light-figure">
+        <div class="light-stage" id="light-stage" data-level="medium" role="img" aria-label="L01 灯具概念示意，中档暖光照亮书页和桌面">
+          <div aria-hidden="true" class="state-metadata"><span>2700K 暖光</span><span id="stage-label">中档</span></div>
+          <div aria-hidden="true" class="wall-light"></div>
+          <div aria-hidden="true" class="desk-light"></div>
+          <div aria-hidden="true" class="lamp"><div class="shade"></div><div class="stem"></div><div class="base"></div><div class="touch"></div></div>
+          <div aria-hidden="true" class="book"></div>
+        </div>
+        <figcaption>亮度与光照范围仅为概念示意，不代表实际照度或色温测量。</figcaption>
+      </figure>
+      <div class="light-copy">
+        <h2 class="section-title" id="light-title">同一种暖光，<br>三种阅读时刻。</h2>
+        <p>色温固定为 2700K，轻触黄铜触控点切换亮度，照顾不同环境与阅读习惯。</p>
+        <fieldset>
+          <legend>选择亮度，观察光线变化</legend>
+          <div class="choices">
+            <div class="choice"><input type="radio" id="low" name="brightness" value="low"><label for="low"><span class="choice-mark" aria-hidden="true"><i></i></span>低档</label></div>
+            <div class="choice"><input type="radio" id="medium" name="brightness" value="medium" checked><label for="medium"><span class="choice-mark" aria-hidden="true"><i></i><i></i></span>中档</label></div>
+            <div class="choice"><input type="radio" id="high" name="brightness" value="high"><label for="high"><span class="choice-mark" aria-hidden="true"><i></i><i></i><i></i></span>高档</label></div>
+          </div>
+        </fieldset>
+        <p class="state-copy" role="status" aria-live="polite" aria-atomic="true">
+          <strong id="level-title">中档 · 专注阅读</strong>
+          <span id="level-description">为日常阅读设想的平衡亮度，让书页和周围空间都保有暖意。</span>
+        </p>
+        <noscript><p>此页面默认展示中档光线。开启 JavaScript 可体验其他档位。</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="specs site-width" id="specs" aria-labelledby="spec-title">
+    <div class="spec-intro">
+      <h2 class="section-title" id="spec-title">概念规格</h2>
+      <p>轻巧便携，与阅读习惯一起移动。以下为 L01 的设计概念，尚非量产规格。</p>
+    </div>
+    <dl class="spec-list">
+      <div><dt>产品</dt><dd>L01 便携阅读灯</dd></div>
+      <div><dt>色温</dt><dd><span class="spec-number">2700</span> K · 固定暖光</dd></div>
+      <div><dt>调光</dt><dd>低 / 中 / 高三档</dd></div>
+      <div><dt>充电</dt><dd>USB-C</dd></div>
+      <div><dt>续航</dt><dd>中档最长 <span class="spec-number">10</span> 小时<small>设计目标，尚未进行续航测试。</small></dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="footer site-width">
+  <a href="#top" class="brand" aria-label="返回 L01 介绍"><span class="brand-cn">岬光</span><span class="brand-en" lang="en">CAPE</span></a>
+  <p>原创虚构产品设计概念 · 非在售产品</p>
+</footer>
+<script>
+(function(){
+  const states = {
+    low: {label:'低档',title:'低档 · 夜间随读', description:'设想更安静的一小片光，留给睡前的几页书。',alt:'L01 灯具概念示意，低档暖光形成较柔和的桌面光区'},
+    medium: {label:'中档',title:'中档 · 专注阅读', description:'为日常阅读设想的平衡亮度，让书页和周围空间都保有暖意。',alt:'L01 灯具概念示意，中档暖光照亮书页和桌面'},
+    high: {label:'高档',title:'高档 · 清晰细读', description:'设想更明亮的光线，适合需要辨认细节的阅读时刻。',alt:'L01 灯具概念示意，高档暖光形成更明亮的书页和桌面光区'}
+  };
+  const stage = document.getElementById('light-stage');
+  function show(value){
+    const state = states[value];
+    if(!state) return;
+    stage.dataset.level = value;
+    stage.setAttribute('aria-label',state.alt);
+    document.getElementById('stage-label').textContent = state.label;
+    document.getElementById('level-title').textContent = state.title;
+    document.getElementById('level-description').textContent = state.description;
+  }
+  document.querySelectorAll('input[name="brightness"]').forEach(input=> input.addEventListener('change', function(){ if(this.checked) show(this.value); }));
+  show(document.querySelector('input[name="brightness"]:checked').value);
+  window.addEventListener('pageshow',()=>show(document.querySelector('input[name="brightness"]:checked').value));
+})();
+</script>
+</body>
+</html>

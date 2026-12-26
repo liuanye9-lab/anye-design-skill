@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { runAudit } from "../scripts/anye-audit.mjs";
@@ -49,6 +49,7 @@ describe("End-to-End CDP Audit, Stress Test, Kit & Pairwise Compare Benchmarks",
       assert.ok(kit.summary.healthScore >= 95, `Expected Kit showcase health >= 95, got ${kit.summary.healthScore}`);
       assert.ok(kit.entropy?.desktop?.distinctFontSizes <= 7, `Expected low font size entropy, got ${kit.entropy?.desktop?.distinctFontSizes}`);
       assert.equal(kit.stressSummary?.length, 4, "Expected 4 automated stress scenarios");
+      assert.ok(kit.stressSummary.every(s => s.passed), "All kit stress scenarios must pass");
 
       // Verify pairwise comparison HTML generator works end-to-end
       const compareHtml = buildComparisonHtml([outBad, outKit], { labels: ["Bad AI Slop", "Anye Apple Kit"] });
@@ -81,6 +82,31 @@ describe("End-to-End CDP Audit, Stress Test, Kit & Pairwise Compare Benchmarks",
       assert.equal(report.summary.passed, true);
       assert.equal(report.summary.scoreCap, 10);
       assert.ok(report.summary.healthScore >= 95);
+      assert.ok(report.stressSummary.every(s => s.passed), "All good fixture stress scenarios must pass");
+    } finally {
+      rmSync(outDir, { recursive: true, force: true });
+    }
+  });
+  it("blocks newly introduced stress overflow and captures a true desktop squint", async () => {
+    const outDir = mkdtempSync(join(tmpdir(), "anye-e2e-stress-"));
+    try {
+      const { report } = await runAudit({
+        target: join(ROOT, "fixtures", "stress-regression.html"),
+        viewports: ["desktop", "mobile"], scopes: ["geometry", "optics", "ux"], stress: true,
+        outDir, screenshots: true,
+      });
+      assert.equal(report.summary.passed, false);
+      const zoom = report.stressSummary.find(s => s.id === "text-zoom-200");
+      assert.equal(zoom?.baselineOverflow, false);
+      assert.equal(zoom?.overflow, true);
+      assert.equal(zoom?.regression, true);
+      assert.ok(report.findings.some(f => f.rule === "stress-overflow-text-zoom-200" && f.severity === "ERROR"));
+      const squint = readFileSync(report.screenshots["squint-480"]);
+      assert.equal(squint.readUInt32BE(16), 480);
+      assert.equal(squint.readUInt32BE(20), 300);
+      assert.match(report.coverage.squint, /same desktop viewport/);
+      assert.ok(!report.findings.some(f => f.rule === "non-semantic-clickable" && f.selector?.includes("native-label")), "Native summary content must not be flagged");
+      assert.ok(report.findings.some(f => f.rule === "non-semantic-clickable" && f.selector === "#bad-click"), "Still catch actual nonsemantic pointer target");
     } finally {
       rmSync(outDir, { recursive: true, force: true });
     }

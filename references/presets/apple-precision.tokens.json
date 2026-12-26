@@ -1,0 +1,84 @@
+{
+  "$schema": "https://www.designtokens.org/TR/2025.10/format/",
+  "$description": "Anye Design Skill — Apple Precision Default Preset Tokens (W3C DTCG 2025.10)",
+  "primitive": {
+    "space": {
+      "$type": "dimension",
+      "0_5": { "$value": { "value": 2, "unit": "px" } },
+      "1": { "$value": { "value": 4, "unit": "px" } },
+      "1_5": { "$value": { "value": 6, "unit": "px" } },
+      "2": { "$value": { "value": 8, "unit": "px" } },
+      "3": { "$value": { "value": 12, "unit": "px" } },
+      "4": { "$value": { "value": 16, "unit": "px" } },
+      "5": { "$value": { "value": 20, "unit": "px" } },
+      "6": { "$value": { "value": 24, "unit": "px" } },
+      "8": { "$value": { "value": 32, "unit": "px" } },
+      "12": { "$value": { "value": 48, "unit": "px" } },
+      "16": { "$value": { "value": 64, "unit": "px" } }
+    },
+    "radius": {
+      "$type": "dimension",
+      "sm": { "$value": { "value": 8, "unit": "px" } },
+      "md": { "$value": { "value": 12, "unit": "px" } },
+      "lg": { "$value": { "value": 20, "unit": "px" } },
+      "capsule": { "$value": { "value": 9999, "unit": "px" } }
+    },
+    "duration": {
+      "$type": "duration",
+      "press": { "$value": { "value": 100, "unit": "ms" } },
+      "fast": { "$value": { "value": 150, "unit": "ms" } },
+      "normal": { "$value": { "value": 220, "unit": "ms" } },
+      "spatial": { "$value": { "value": 320, "unit": "ms" } }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "springOut": { "$value": [0.22, 1, 0.36, 1] },
+      "exitFast": { "$value": [0.4, 0, 1, 1] },
+      "inPlace": { "$value": [0.45, 0, 0.55, 1] }
+    }
+  },
+  "semantic": {
+    "light": {
+      "color": {
+        "$type": "color",
+        "bg-canvas": { "$value": "#F5F5F7" },
+        "bg-surface": { "$value": "#FFFFFF" },
+        "bg-subtle": { "$value": "#EFEFF2" },
+        "bg-glass": { "$value": "rgba(255, 255, 255, 0.82)" },
+        "ink-primary": { "$value": "#1D1D1F" },
+        "ink-secondary": { "$value": "#515154" },
+        "ink-tertiary": { "$value": "#6E6E73" },
+        "ink-on-accent": { "$value": "#FFFFFF" },
+        "border-hairline": { "$value": "rgba(29, 29, 31, 0.09)" },
+        "border-control": { "$value": "rgba(29, 29, 31, 0.16)" },
+        "accent-solid": { "$value": "#0071E3" },
+        "accent-hover": { "$value": "#0077ED" },
+        "accent-tint": { "$value": "rgba(0, 113, 227, 0.10)" },
+        "status-success": { "$value": "#15803D" },
+        "status-warning": { "$value": "#B45309" },
+        "status-danger": { "$value": "#C92A2A" }
+      }
+    },
+    "dark": {
+      "color": {
+        "$type": "color",
+        "bg-canvas": { "$value": "#09090B" },
+        "bg-surface": { "$value": "#161618" },
+        "bg-subtle": { "$value": "#202024" },
+        "bg-glass": { "$value": "rgba(36, 36, 40, 0.78)" },
+        "ink-primary": { "$value": "#F5F5F7" },
+        "ink-secondary": { "$value": "#BEBEC6" },
+        "ink-tertiary": { "$value": "#A6A6AE" },
+        "ink-on-accent": { "$value": "#FFFFFF" },
+        "border-hairline": { "$value": "rgba(255, 255, 255, 0.11)" },
+        "border-control": { "$value": "rgba(255, 255, 255, 0.18)" },
+        "accent-solid": { "$value": "#2997FF" },
+        "accent-hover": { "$value": "#4DA8FF" },
+        "accent-tint": { "$value": "rgba(41, 151, 255, 0.16)" },
+        "status-success": { "$value": "#30D158" },
+        "status-warning": { "$value": "#FFD60A" },
+        "status-danger": { "$value": "#FF453A" }
+      }
+    }
+  }
+}

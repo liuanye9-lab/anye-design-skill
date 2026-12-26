@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Slop Benchmark (Intentional Bad Cases)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #0f1020;
+      color: #e5e7eb;
+    }
+    /* BC-12: Removing focus outline completely */
+    *:focus { outline: none; }
+
+    /* BC-18: Forbidden transition: all + BC-14: ease-in */
+    .bad-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 17px 23px; /* BC-01: off-grid integer spacing */
+      background: linear-gradient(90deg, #4f46e5, #9333ea);
+    }
+
+    .bad-btn {
+      width: 28px; /* BC-12: < 44px mobile touch target */
+      height: 28px;
+      background: #6366f1;
+      color: #9ca3af; /* BC-06: muddy gray on chromatic blue -> APCA fail */
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.45s ease-in; /* BC-18 + BC-14 */
+    }
+
+    .hero {
+      padding: 25px; /* BC-01: off-grid */
+      width: 540px; /* BC-01: causes horizontal overflow on 390px mobile */
+    }
+
+    /* BC-05: Excessive line measure & tight line-height */
+    .wide-prose {
+      width: 1120px;
+      font-size: 14px;
+      line-height: 1.18;
+      color: #6b7280; /* BC-06: low APCA on #0f1020 */
+    }
+
+    .tiny-note {
+      font-size: 10px; /* BC-05: < 12px */
+      color: #52525b;
+    }
+
+    /* BC-01: Dual spacing ownership (parent gap + child margin) */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 24px;
+    }
+
+    /* BC-03: Outer 18px, padding 14px -> inner should be 4px, NOT 18px! */
+    /* BC-17: Hover target escape: translating outer hovered card itself! */
+    .slop-card {
+      background: #1e1b4b;
+      border: 1px solid #4338ca;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px; /* BC-01: stacked on top of parent gap: 16px */
+      transition: transform 0.2s ease-in, width 0.3s ease; /* BC-18 layout width + BC-14 ease-in */
+    }
+    .slop-card:hover {
+      transform: translateY(-8px); /* BC-17: escapes pointer at bottom edge */
+    }
+
+    .slop-card-inner {
+      background: #312e81;
+      border-radius: 18px; /* BC-03: breaks concentricity (expected ~4px, delta 14px) */
+      padding: 12px;
+    }
+
+    /* BC-01: Clipped text */
+    .clipped-box {
+      width: 140px;
+      height: 22px;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    /* BC-01: Heading closer to previous block than its own paragraph */
+    .inverted-heading {
+      margin-top: 4px;
+      margin-bottom: 28px;
+      font-size: 20px;
+    }
+
+    /* BC-12: Mobile input < 16px causes iOS zoom */
+    .small-input {
+      font-size: 13px;
+      padding: 6px;
+      color: #ffffff;
+      background: #1f2937;
+      border: 1px solid #374151;
+    }
+
+    /* BC-18 / BC-17: Endless idle pulse animation with NO prefers-reduced-motion */
+    @keyframes idlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .idle-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #7c3aed;
+      color: #c4b5fd;
+      border-radius: 999px;
+      animation: idlePulse 1.4s ease-in-out infinite;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      width: 320px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="bad-nav">
+    <span class="idle-badge">AI POWERED 2.0</span>
+    <div>
+      <!-- BC-03: Emoji as UI icon + BC-12 small target + BC-06 low contrast -->
+      <button id="open-modal" class="bad-btn" aria-haspopup="dialog" type="button">🚀</button>
+      <!-- BC-12: Unlabeled icon button -->
+      <button class="bad-btn" type="button"></button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p>前一段背景介绍内容，用来检测下方标题是否黏在了上一段。</p>
+      <h2 class="inverted-heading">归属倒挂的标题</h2>
+      <p>这段文字其实属于上面的标题，却离它远得多。</p>
+      <p class="wide-prose">
+        这是一段刻意不限制最大行宽并且行高极其拥挤的超长说明文字，用来验证第一性原理自检脚本能否精准识别超过安全阅读行宽和过紧行高的排版生理违背问题，同时在深色底面上使用低对比灰色触发 APCA 感知对比度红线拦截。
+      </p>
+      <span class="tiny-note">10px 极小伪精致注释文字</span>
+      <div class="clipped-box">这段被硬生生截断却没有任何省略号或展开入口的重要业务名称</div>
+      <!-- BC-12: Unlabeled input + font-size < 16px -->
+      <div style="margin-top: 12px;">
+        <input class="small-input" type="text" placeholder="Enter email" />
+      </div>
+    </section>
+
+    <section class="card-grid">
+      <article class="slop-card">
+        <div class="slop-card-inner">
+          <h3>非同心圆且悬停会逃跑的卡片</h3>
+          <p>外层 18px 圆角、14px 内边距，内层依然写死 18px 圆角。</p>
+        </div>
+      </article>
+      <article class="slop-card">
+        <div class="slop-card-inner">
+          <h3>双层叠距的第二张卡片</h3>
+          <p>父容器 gap 16px 叠加自身 margin-bottom 14px。</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- BC-15: Modal that forgets to release body scroll-lock on Escape -->
+  <div id="bad-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>坏弹窗</h3>
+      <p>关闭后忘记解除 body overflow:hidden 滚锁。</p>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("open-modal");
+    const modal = document.getElementById("bad-modal");
+    btn.addEventListener("click", () => {
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        modal.classList.remove("open");
+        // Deliberately forget to release body scroll lock & restore focus!
+      }
+    });
+  </script>
+</body>
+</html>

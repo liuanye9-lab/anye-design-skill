@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anye Studio — Apple Precision Benchmark</title>
+  <style>
+    :root {
+      --bg-canvas: #f5f5f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efeff2;
+      --bg-glass: rgba(255, 255, 255, 0.84);
+      --ink-primary: #1d1d1f;
+      --ink-secondary: #515154;
+      --ink-tertiary: #5c5c61;
+      --ink-on-accent: #ffffff;
+      --border-hairline: rgba(29, 29, 31, 0.09);
+      --border-control: rgba(29, 29, 31, 0.16);
+      --accent-solid: #0066cc;
+      --accent-hover: #0055b3;
+      --accent-tint: rgba(0, 102, 204, 0.10);
+      --status-success-bg: rgba(21, 128, 61, 0.10);
+      --status-success-ink: #146c35;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.04);
+      --shadow-elevated: 0 2px 8px rgba(0, 0, 0, 0.06), 0 20px 48px rgba(0, 0, 0, 0.12);
+      --highlight-glass: rgba(255, 255, 255, 0.72);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #09090b;
+        --bg-surface: #161618;
+        --bg-subtle: #202024;
+        --bg-glass: rgba(34, 34, 38, 0.80);
+        --ink-primary: #f5f5f7;
+        --ink-secondary: #bebec6;
+        --ink-tertiary: #a6a6ae;
+        --ink-on-accent: #ffffff;
+        --border-hairline: rgba(255, 255, 255, 0.11);
+        --border-control: rgba(255, 255, 255, 0.20);
+        --accent-solid: #1e7ae6;
+        --accent-hover: #358bf0;
+        --accent-tint: rgba(41, 151, 255, 0.18);
+        --status-success-bg: rgba(48, 209, 88, 0.14);
+        --status-success-ink: #52df77;
+        --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+        --shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 56px rgba(0, 0, 0, 0.55);
+        --highlight-glass: rgba(255, 255, 255, 0.10);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-solid);
+      outline-offset: 2px;
+    }
+
+    /* Liquid Glass floating navigation bar (only for floating control chrome) */
+    .top-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 16px 24px 0;
+    }
+    .top-bar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 var(--highlight-glass), var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      text-decoration: none;
+      min-height: 44px;
+      padding: 0 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 20px;
+      border-radius: 9999px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: none;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-spring), background-color 150ms var(--ease-spring), opacity 150ms var(--ease-spring);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--accent-solid);
+      color: var(--ink-on-accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-primary);
+    }
+    .btn-ghost:hover { background: var(--bg-subtle); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 680px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 1.25rem + 2.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    /* Asymmetric 2-column Bento layout: outer radius 20px, padding 8px -> inner media radius 12px (exact concentricity!) */
+    .bento {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 20px;
+    }
+    @media (max-width: 760px) {
+      .bento { grid-template-columns: 1fr; }
+    }
+
+    /* Outer card stays stationary; inner .card-surface handles subtle hover lift (prevents BC-17 hover target escape) */
+    .card {
+      border-radius: 20px;
+      display: block;
+    }
+    .card-surface {
+      height: 100%;
+      background: var(--bg-surface);
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 200ms var(--ease-spring);
+    }
+    .card:hover .card-surface {
+      transform: translateY(-2px);
+    }
+
+    /* Concentric inner preview: outer 20px - padding 8px = 12px */
+    .card-stage {
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .metric-value {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--status-success-bg);
+      color: var(--status-success-ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-body h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .card-body p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+    }
+
+    .form-section {
+      background: var(--bg-surface);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 560px;
+    }
+    .form-section h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .field label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+    .field input {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-control);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS zoom */
+      line-height: 1.4;
+      transition: border-color 150ms var(--ease-spring);
+    }
+    .field input:focus {
+      border-color: var(--accent-solid);
+    }
+
+    /* Accessible, interruptible modal */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-spring);
+    }
+    .dialog-backdrop[hidden] {
+      display: none;
+    }
+    .dialog-backdrop[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .dialog-panel {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: scale(0.96) translateY(6px);
+      transition: transform 220ms var(--ease-spring);
+    }
+    .dialog-backdrop[data-open="true"] .dialog-panel {
+      transform: scale(1) translateY(0);
+    }
+    .dialog-panel h2 { margin: 0; font-size: 20px; line-height: 1.3; }
+    .dialog-panel p { margin: 0; font-size: 15px; color: var(--ink-secondary); }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    @media (max-width: 520px) {
+      .top-bar-wrap { padding: 12px 16px 0; }
+      .top-bar { padding: 8px 12px; gap: 8px; }
+      .btn { padding: 0 12px; font-size: 14px; }
+      .brand { font-size: 15px; padding: 0 4px; }
+      .hero h1 { font-size: 26px; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .top-bar { background: var(--bg-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .card-surface, .dialog-panel, .dialog-backdrop {
+        transition: opacity 150ms ease;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar-wrap">
+    <header class="top-bar">
+      <a class="brand" href="#main">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.75" />
+          <circle cx="10" cy="10" r="3" fill="currentColor" />
+        </svg>
+        <span>Anye Design</span>
+      </a>
+      <nav class="nav-actions" aria-label="主导航">
+        <button id="open-audit-guide" class="btn btn-ghost" type="button" aria-haspopup="dialog" aria-controls="audit-dialog">
+          验收标准
+        </button>
+        <a class="btn btn-primary" href="#subscribe">导出规范</a>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <h1>从第一性原理出发，<br />让每一像素经得起光学检验。</h1>
+      <p>
+        用离散模数建立呼吸感，以同心圆守住几何精密，借助 APCA 感知对比与零空转物理动效，将直觉审美固化为可复现、可验收的工程标准。
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" id="hero-open-modal" aria-haspopup="dialog" aria-controls="audit-dialog">
+          查看三层门禁
+        </button>
+        <a class="btn btn-ghost" href="#subscribe">配置默认预设</a>
+      </div>
+    </section>
+
+    <section class="bento" aria-label="核心指标与空间秩序">
+      <article class="card">
+        <div class="card-surface">
+          <div class="card-stage">
+            <div class="metric-row">
+              <span class="metric-value">Lc 89.4</span>
+              <span class="status-pill">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>APCA 达标</span>
+              </span>
+            </div>
+            <div class="metric-row">
+              <span style="font-size: 14px; color: var(--ink-secondary);">最近实测耗时</span>
+              <span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums;">1,238 ms</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h2>感知对比与同心几何</h2>
+            <p>外容器圆角 20px 搭配 8px 内边距，内嵌视觉舞台精确取 12px 同心圆角；深浅双模式遵循顶光物理与 APCA 极性阈值。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-surface">
+          <div class="card-stage">
+            <div class="metric-row">
+              <span class="metric-value">0 ms</span>
+              <span class="status-pill">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="1.75" />
+                </svg>
+                <span>零空转</span>
+              </span>
+            </div>
+            <div class="metric-row">
+              <span style="font-size: 14px; color: var(--ink-secondary);">连点打断压测</span>
+              <span style="font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums;">60 ms × 5</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h2>可打断物理手感</h2>
+            <p>状态先于视觉切换，所有交互动效严守合成层，静止时帧循环彻底归零。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="subscribe" class="form-section">
+      <h2>同步至你的 GitHub 仓库</h2>
+      <div class="field">
+        <label for="repo-slug">目标仓库名称</label>
+        <input id="repo-slug" type="text" value="anye-design-skill" autocomplete="off" />
+      </div>
+      <div>
+        <button class="btn btn-primary" type="button" id="save-btn">保存配置</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="audit-dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialog-title" data-open="false" hidden>
+    <div class="dialog-panel">
+      <h2 id="dialog-title">三层验收门禁说明</h2>
+      <p>Gate 1 脚本自动拦截物理与光学硬伤，Gate 2 核验认知负荷与六态完整度，Gate 3 基于真实截图执行视觉减法与锚点定级。</p>
+      <div class="dialog-actions">
+        <button id="close-dialog" class="btn btn-primary" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dialog = document.getElementById("audit-dialog");
+    const closeBtn = document.getElementById("close-dialog");
+    const triggers = [document.getElementById("open-audit-guide"), document.getElementById("hero-open-modal")];
+    let lastTrigger = null;
+
+    function openDialog(trigger) {
+      lastTrigger = trigger;
+      dialog.hidden = false;
+      requestAnimationFrame(() => {
+        dialog.dataset.open = "true";
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      });
+    }
+
+    function closeDialog() {
+      if (dialog.dataset.open !== "true" && dialog.hidden) return;
+      dialog.dataset.open = "false";
+      document.body.style.overflow = "";
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+      const finish = () => {
+        if (dialog.dataset.open === "false") dialog.hidden = true;
+      };
+      dialog.addEventListener("transitionend", finish, { once: true });
+      setTimeout(finish, 260);
+    }
+
+    for (const t of triggers) {
+      t.addEventListener("click", () => {
+        if (dialog.dataset.open === "true") closeDialog();
+        else openDialog(t);
+      });
+    }
+    closeBtn.addEventListener("click", closeDialog);
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDialog();
+    });
+  </script>
+</body>
+</html>

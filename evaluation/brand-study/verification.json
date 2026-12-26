@@ -1,0 +1,150 @@
+{
+  "status": "owner-review-pending",
+  "engine": "Microsoft Edge headless",
+  "observations": [
+    {
+      "label": "a",
+      "device": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.52",
+          "transition": "0s"
+        },
+        {
+          "opacity": "0.62",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "0.79",
+          "transition": "0s"
+        },
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "label": "a",
+      "device": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.52",
+          "transition": "0s"
+        },
+        {
+          "opacity": "0.62",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "0.79",
+          "transition": "0s"
+        },
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "label": "b",
+      "device": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.58",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "label": "b",
+      "device": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": false,
+      "images": true,
+      "anchors": true,
+      "reduced": true,
+      "keyboard": true,
+      "changed": true,
+      "before": "medium",
+      "after": "high",
+      "glowBefore": [
+        {
+          "opacity": "0.58",
+          "transition": "0s"
+        }
+      ],
+      "glowAfter": [
+        {
+          "opacity": "1",
+          "transition": "0s"
+        }
+      ],
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    }
+  ]
+}

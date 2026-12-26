@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="岬光 L01 便携阅读灯。把安静的阅读光带到需要思考的地方。">
+  <title>岬光 CAPE — L01 便携阅读灯</title>
+  <style>
+    :root{--paper:#f5f1ea;--ink:#292820;--muted:#655d51;--line:#cfc5b8;--accent:#835335;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:24px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,input:focus-visible+span{outline:2px solid #b46f36;outline-offset:5px}
+    figure,p,h1,h2,h3,dl,dd{margin:0}
+    img{display:block;width:100%;height:100%;object-fit:cover}
+    .shell{width:min(100% - 96px,1352px);margin-inline:auto}
+    .skip{position:absolute;left:20px;top:-70px;z-index:10;padding:10px 18px;background:var(--ink);color:var(--paper)}
+    .skip:focus{top:12px}
+    .site-head{display:flex;align-items:center;justify-content:space-between;min-height:84px;border-bottom:1px solid var(--line);gap:24px}
+    .brand{display:inline-flex;align-items:center;gap:9px;flex:none;line-height:1}
+    .brand-cn{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.13em}
+    .brand-en{font-family:Georgia,serif;letter-spacing:.16em;font-size:14px;font-weight:600;border-left:1px solid #a49b8c;padding-left:11px}
+    .site-nav{display:flex;align-items:center;gap:clamp(20px,3.2vw,50px);font-size:13px;font-weight:500;white-space:nowrap}
+    .site-nav a{transition:color .2s ease}
+    .site-nav a:hover{color:var(--accent)}
+    .concept-label{font-size:12px;color:var(--muted);letter-spacing:.08em}
+    .hero{display:grid;grid-template-columns:minmax(252px,330px) minmax(0,1fr) minmax(150px,172px);gap:28px;padding-block:32px 34px;border-bottom:1px solid var(--line)}
+    .hero-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:68px 4px 24px 0}
+    .product-id{font-size:13px;letter-spacing:.17em;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:10px;white-space:nowrap}
+    .product-id::before{content:"";width:27px;border-top:1px solid currentColor}
+    .hero h1{font-family:var(--serif);font-size:clamp(42px,4.3vw,63px);font-weight:500;line-height:1.18;letter-spacing:-.025em;margin-top:32px}
+    .hero h1 span{display:block;white-space:nowrap}
+    .hero-lead{max-width:270px;margin-top:29px;color:var(--muted);font-size:15px;line-height:1.9;letter-spacing:.025em}
+    .text-link{display:inline-flex;gap:26px;align-items:center;padding:12px 0 10px;margin-top:28px;border-bottom:1px solid var(--accent);font-size:14px;font-weight:600;color:var(--accent)}
+    .text-link .arrow{font-size:21px;line-height:1;transition:transform .22s ease;font-family:Arial,sans-serif}
+    .text-link:hover .arrow{transform:translateY(3px)}
+    .hero-index{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:auto;padding-top:20px;gap:16px;max-width:275px;border-top:1px solid var(--line)}
+    .hero-index>div+div{border-left:1px solid var(--line);padding-left:20px}
+    .hero-index dt{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.2;color:#3c332a;letter-spacing:-.03em;white-space:nowrap}
+    .hero-index dd{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.06em}
+    .hero-figure{display:flex;flex-direction:column;min-width:0}
+    .hero-visual{height:clamp(540px,45vw,650px);overflow:hidden;position:relative;background:#74604f}
+    .hero-visual img{object-position:100% 50%;transform:scale(1.24);transform-origin:84% 57%}
+    .hero-figure figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:12px;font-size:11px;color:var(--muted);letter-spacing:.055em}
+    .detail-rail{min-width:0;display:flex;flex-direction:column;gap:26px}
+    .rail-title{display:flex;align-items:center;justify-content:space-between;gap:13px;color:var(--muted);font-size:12px;letter-spacing:.11em;line-height:1.2;margin-top:2px;padding:0 0 11px;border-bottom:1px solid var(--line)}
+    .rail-title::after{content:"";width:14px;height:14px;border-right:1px solid var(--accent);border-top:1px solid var(--accent);transform:rotate(45deg) scale(.62)}
+    .macro{aspect-ratio:1.13;background-image:url('../assets/hero.jpg');background-repeat:no-repeat;background-color:#9a7455;position:relative}
+    .macro.glass{background-size:450% auto;background-position:83% 29%}
+    .macro.base{background-size:760% auto;background-position:81% 87%}
+    .detail-rail figcaption{margin-top:10px;font-size:12px;line-height:1.5}
+    .detail-rail figcaption small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.6}
+    .rail-foot{font-size:11px;color:var(--muted);line-height:1.7;margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
+    .material-section{padding-block:100px 94px;display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.55fr);gap:clamp(45px,9vw,135px);align-items:start}
+    .overline{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:600;line-height:1.5;margin-bottom:20px}
+    h2{font-family:var(--serif);font-size:clamp(32px,3.7vw,50px);font-weight:500;line-height:1.3;letter-spacing:-.025em}
+    .section-copy{max-width:365px;margin-top:22px;color:var(--muted);font-size:15px;line-height:1.95}
+    .material-list{border-top:1px solid var(--line)}
+    .material-row{display:grid;grid-template-columns:31px minmax(138px,1fr) minmax(200px,1.3fr);gap:18px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+    .sample{display:block;width:27px;height:27px;border:1px solid #aa9881;border-radius:50%;box-shadow:inset 1px 1px 4px #fff8}
+    .sample.material-glass{background:linear-gradient(140deg,#fcf2dc,#dfc79e 63%,#f5e9cf)}
+    .sample.material-metal{background:repeating-linear-gradient(95deg,#c0a47f 0 1px,#8c7050 1px 3px,#b79872 3px 4px)}
+    .sample.material-ceramic{background:radial-gradient(ellipse at 35% 25%,#f1dcc0,#d6b995 78%)}
+    .sample.material-brass{background:conic-gradient(from 20deg,#9f793b,#dac08a,#a27b44,#e1c59a,#9f793b)}
+    .material-row h3{font-size:15px;font-weight:600;line-height:1.4}
+    .material-row p{font-size:13px;color:var(--muted);line-height:1.65}
+    .context-section{padding-bottom:100px}
+    .context-layout{display:grid;grid-template-columns:1.65fr 1fr;background:#e9e0d3;min-height:430px}
+    .context-image{min-height:100%;overflow:hidden}
+    .context-image img{object-position:46% center}
+    .context-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,4.8vw,70px)}
+    .context-copy h2{font-size:clamp(28px,3.5vw,45px)}
+    .context-copy p:last-child{color:var(--muted);font-size:15px;margin-top:20px;line-height:1.95}
+    .light-section{background:#352d26;color:#f7eee2;padding:84px 0 72px;--muted:#d1c2af;--accent:#efc59c;--line:#6c5a49}
+    .light-section .overline{margin-bottom:15px}
+    .light-head{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:35px;border-bottom:1px solid var(--line)}
+    .light-head p:last-child{color:var(--muted);font-size:13px;max-width:280px;line-height:1.8}
+    .light-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,6.5vw,92px);align-items:center;padding-top:36px}
+    .light-stage{min-height:410px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 64%,#4e3c2e,#231e19 78%);--glow:.58;--reach:1;--surface:.75;--shade:#ffd6a0}
+    .light-stage[data-level="low"]{--glow:.23;--reach:.72;--surface:.32;--shade:#b39269}
+    .light-stage[data-level="medium"]{--glow:.58;--reach:1;--surface:.75;--shade:#ffd6a0}
+    .light-stage[data-level="high"]{--glow:1;--reach:1.38;--surface:1;--shade:#fff0cc}
+    .light-stage::before{content:"";position:absolute;inset:15% 10% 4%;background:radial-gradient(ellipse at 50% 22%,rgba(255,177,88,.64),rgba(233,153,62,.18) 36%,transparent 69%);transform:scale(var(--reach));transform-origin:50% 35%;opacity:var(--glow);transition:opacity .55s ease,transform .55s ease;z-index:-1}
+    .lamp-diagram{display:block;width:100%;height:410px;position:relative}
+    .lamp-glow{opacity:var(--glow);transform:scale(var(--reach));transform-origin:50% 34%;transform-box:fill-box;transition:opacity .55s ease,transform .55s ease}
+    .lit-surface{opacity:var(--surface);transition:opacity .55s ease}
+    .shade-face{fill:var(--shade);transition:fill .55s ease}
+    .stage-meta{position:absolute;bottom:16px;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;color:#f5e7d7;font-size:11px;letter-spacing:.06em}
+    .mode-field{margin:0;padding:0;border:0;min-width:0}
+    .mode-field legend{font-size:14px;font-weight:600;margin-bottom:19px;letter-spacing:.06em}
+    .light-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .light-choice{position:relative;display:block;cursor:pointer;min-width:0}
+    .light-choice input{position:absolute;opacity:0;width:1px;height:1px}
+    .light-choice>span{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:78px;padding:9px 4px;border:1px solid #9a846c;color:#e8dccc;transition:background .2s ease,color .2s ease,border-color .2s ease;font-size:14px;gap:8px}
+    .light-choice:hover>span{border-color:#f1c9a0}
+    .light-choice input:checked+span{background:#e6cdb1;color:#362a1f;border-color:#e6cdb1}
+    .light-choice input:focus-visible+span{outline-color:#f2c9a3}
+    .light-symbol{display:flex;gap:4px;height:15px;align-items:end}
+    .light-symbol i{display:block;height:5px;width:4px;background:currentColor;border-radius:1px}
+    .light-symbol i:nth-child(2){height:10px}.light-symbol i:nth-child(3){height:15px}
+    .light-symbol .empty{opacity:.19}
+    .light-status{min-height:118px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+    .light-status strong{display:block;font-size:22px;font-weight:500;line-height:1.35;color:#fff4e3}
+    .light-status p{color:var(--muted);font-size:14px;line-height:1.9;margin-top:9px}
+    .light-note{font-size:12px;color:var(--muted);line-height:1.8}
+    .spec-section{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(40px,9vw,130px);padding-block:94px 100px}
+    .spec-list{margin-top:1px;border-top:1px solid var(--line)}
+    .spec-row{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:17px 0;border-bottom:1px solid var(--line);align-items:baseline}
+    .spec-row dt{font-size:13px;color:var(--muted)}
+    .spec-row dd{font-size:15px;font-weight:500;line-height:1.65}
+    .spec-row .qualification{font-size:12px;display:block;color:var(--muted);margin-top:4px;font-weight:400}
+    .footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:31px}
+    .footer .brand-cn{font-size:23px}
+    .footer-copy{font-size:12px;color:var(--muted);text-align:right}
+    @media(max-width:1150px){
+      .shell{width:calc(100% - 64px)}
+      .hero{grid-template-columns:minmax(226px,27%) minmax(0,1fr) minmax(125px,14%);gap:20px}
+      .hero-copy{padding-top:46px}
+      .hero-visual{height:570px}
+      .hero h1{font-size:clamp(38px,4.5vw,52px)}
+      .hero-lead{font-size:14px}
+      .hero-index dt{font-size:23px}
+    }
+    @media(max-width:900px){
+      .hero{grid-template-columns:minmax(200px,1fr) minmax(0,1.65fr)}
+      .hero-copy{padding-top:34px}
+      .hero-visual{height:520px}
+      .detail-rail{grid-column:1/-1;display:grid;grid-template-columns:115px 1fr 1fr;align-items:start;gap:20px;padding-top:4px}
+      .rail-title{margin-top:0}
+      .detail-rail figure{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+      .detail-rail figcaption{margin:0}
+      .rail-foot{display:none}
+      .material-section{grid-template-columns:1fr;gap:37px;padding-block:70px}
+      .material-row{grid-template-columns:31px 1fr 1.4fr}
+      .context-layout{grid-template-columns:1.3fr 1fr}
+      .context-copy{padding:30px}
+      .light-layout{grid-template-columns:1.3fr 1fr;gap:30px}
+      .spec-section{gap:45px}
+    }
+    @media(max-width:640px){
+      .shell{width:calc(100% - 32px)}
+      .site-head{min-height:64px;gap:10px}
+      .brand{gap:5px}
+      .brand-cn{font-size:23px;letter-spacing:.08em}
+      .brand-en{font-size:11px;padding-left:6px;letter-spacing:.1em}
+      .site-nav{gap:12px;font-size:11px}
+      .concept-label{display:none}
+      .hero{display:flex;flex-direction:column;gap:20px;padding-block:19px 25px}
+      .hero-copy{padding:0;display:block}
+      .product-id{font-size:11px;letter-spacing:.12em;gap:6px}
+      .product-id::before{width:19px}
+      .hero h1{margin-top:10px;font-size:clamp(32px,9vw,44px);line-height:1.25}
+      .hero h1 span{display:inline;white-space:normal}
+      .hero-lead{margin-top:9px;font-size:13px;line-height:1.7;max-width:335px}
+      .text-link{margin-top:5px;font-size:12px;gap:15px;padding:6px 0}
+      .text-link .arrow{font-size:16px}
+      .hero-index{display:none}
+      .hero-visual{height:clamp(355px,112vw,540px)}
+      .hero-visual img{transform:scale(1.13);transform-origin:91% 58%;object-position:88% 50%}
+      .hero-figure figcaption{padding-top:7px;font-size:10px;letter-spacing:0}
+      .detail-rail{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:0}
+      .rail-title{grid-column:1/-1;font-size:11px;padding-bottom:7px;margin:0}
+      .detail-rail figure{display:block}
+      .detail-rail .macro{aspect-ratio:1.7}
+      .detail-rail figcaption{font-size:11px;margin-top:6px}
+      .detail-rail figcaption small{font-size:10px;margin-top:2px}
+      .macro.glass{background-position:83% 28%}
+      .macro.base{background-position:81% 84%}
+      .material-section{padding-block:58px;gap:25px}
+      .overline{font-size:11px;margin-bottom:12px}
+      .section-copy{margin-top:13px;font-size:14px}
+      .material-row{grid-template-columns:26px 1fr;gap:5px 14px;padding:15px 0}
+      .sample{width:24px;height:24px;grid-row:1/3;align-self:start}
+      .material-row h3{font-size:14px}
+      .material-row p{font-size:12px;grid-column:2}
+      .context-section{padding-bottom:54px}
+      .context-layout{display:flex;flex-direction:column;min-height:0}
+      .context-image{aspect-ratio:1.4}
+      .context-image img{object-position:65% 50%}
+      .context-copy{padding:26px 21px 29px}
+      .context-copy h2{font-size:30px}
+      .context-copy p:last-child{font-size:14px;margin-top:13px}
+      .light-section{padding-block:53px 50px}
+      .light-head{align-items:start;flex-direction:column;gap:12px;padding-bottom:23px}
+      .light-head p:last-child{font-size:12px;max-width:none}
+      .light-layout{display:flex;flex-direction:column;gap:25px;align-items:stretch;padding-top:23px}
+      .light-stage{min-height:300px}
+      .lamp-diagram{height:300px}
+      .stage-meta{left:13px;right:13px;bottom:10px;font-size:10px}
+      .mode-field legend{font-size:13px;margin-bottom:12px}
+      .light-choice>span{min-height:66px;font-size:13px}
+      .light-status{min-height:100px;margin-top:21px;padding-top:18px}
+      .light-status strong{font-size:20px}
+      .light-status p{font-size:13px}
+      .light-note{font-size:11px}
+      .spec-section{display:flex;flex-direction:column;gap:24px;padding-block:56px 60px}
+      .spec-row{grid-template-columns:82px minmax(0,1fr);gap:14px;padding:13px 0}
+      .spec-row dt{font-size:12px}
+      .spec-row dd{font-size:14px}
+      .spec-row .qualification{font-size:11px}
+      .footer{gap:13px;padding-block:25px;align-items:flex-start}
+      .footer .brand-cn{font-size:20px}
+      .footer-copy{font-size:10px;max-width:190px}
+    }
+    @media(max-width:350px){.site-nav{gap:8px;font-size:10px}.brand-cn{font-size:20px}.brand-en{font-size:10px}.hero h1{font-size:31px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-head shell">
+    <a class="brand" href="#top" aria-label="岬光 CAPE 首页"><span class="brand-cn">岬光</span><span class="brand-en" lang="en">CAPE</span></a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#design">了解设计</a><a href="#light">体验光线</a><a href="#specs">查看规格</a>
+    </nav>
+    <span class="concept-label">设计概念 / L01</span>
+  </header>
+  <main id="main">
+    <section class="shell hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="product-id">L01　便携阅读灯</p>
+        <h1 id="hero-title"><span>把光带到</span><span>思考之处。</span></h1>
+        <p class="hero-lead">一盏可移动的阅读灯。温润的材质，柔和的暖光，把阅读的安静带到身边。</p>
+        <a href="#design" class="text-link">探索设计 <span class="arrow" aria-hidden="true">↓</span></a>
+        <dl class="hero-index" aria-label="核心光线设定">
+          <div><dt>2700K</dt><dd>恒定暖光</dd></div>
+          <div><dt>三档</dt><dd>亮度调节</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-figure">
+        <div class="hero-visual"><img src="../assets/hero.jpg" alt="岬光 L01 概念灯：低矮宽阔的乳白玻璃罩由细金属杆支撑，连接暖白陶瓷底座，底座正面有圆形黄铜触控点。" fetchpriority="high" width="1672" height="941"></div>
+        <figcaption><span>岬光 L01 ｜ 外观概念</span><span>工业设计示意</span></figcaption>
+      </figure>
+      <aside class="detail-rail" aria-label="外观材质细节">
+        <h2 class="rail-title">材质近景</h2>
+        <figure><div class="macro glass" role="img" aria-label="灯罩边缘与拉丝金属灯杆的局部近景"></div><figcaption>乳白玻璃扩散罩<small>低矮、轻盈的横向轮廓</small></figcaption></figure>
+        <figure><div class="macro base" role="img" aria-label="暖白陶瓷底座及圆形黄铜触控点的局部近景"></div><figcaption>陶瓷与黄铜<small>温润底座，克制的触点</small></figcaption></figure>
+        <p class="rail-foot">细节取自 L01 外观概念图，材质为设计设定。</p>
+      </aside>
+    </section>
+
+    <section id="design" class="shell material-section" aria-labelledby="material-title">
+      <div>
+        <p class="overline">了解设计</p>
+        <h2 id="material-title">形态安静，<br>材质有温度。</h2>
+        <p class="section-copy">横向展开的灯罩、细直的灯杆、收拢的底座。以四种材质，建立一盏灯的形态秩序。</p>
+      </div>
+      <div class="material-list">
+        <article class="material-row"><span class="sample material-glass" aria-hidden="true"></span><h3>乳白玻璃扩散罩</h3><p>用宽阔而低伏的形态收纳光源。</p></article>
+        <article class="material-row"><span class="sample material-metal" aria-hidden="true"></span><h3>拉丝金属灯杆</h3><p>纤细的连接线条，让上下结构保持轻盈。</p></article>
+        <article class="material-row"><span class="sample material-ceramic" aria-hidden="true"></span><h3>暖白陶瓷底座</h3><p>温润的视觉质感，平衡灯罩的轻。</p></article>
+        <article class="material-row"><span class="sample material-brass" aria-hidden="true"></span><h3>黄铜触控点</h3><p>一枚小小的圆，留在指尖可及的位置。</p></article>
+      </div>
+    </section>
+
+    <section class="shell context-section" aria-labelledby="context-title">
+      <div class="context-layout">
+        <div class="context-image"><img src="../assets/hero.jpg" alt="黄昏的木桌旁，打开的书放在岬光阅读灯的暖光中。" width="1672" height="941" loading="lazy"></div>
+        <div class="context-copy">
+          <p class="overline">阅读的一刻</p>
+          <h2 id="context-title">书页亮起，<br>其余留在安静里。</h2>
+          <p>无需为阅读固定一个位置。桌边、床头，或临窗的一角，L01 的便携设计让暖光随你的阅读移动。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="light-section" id="light" aria-labelledby="light-title">
+      <div class="shell">
+        <div class="light-head">
+          <div><p class="overline">体验光线</p><h2 id="light-title">亮度改变，色温不变。</h2></div>
+          <p>三档亮度与固定的 2700K 暖光，适应不同的阅读节奏。</p>
+        </div>
+        <div class="light-layout">
+          <figure class="light-stage" id="light-stage" data-level="medium" aria-label="L01 亮度效果示意图">
+            <svg class="lamp-diagram" viewBox="0 0 600 410" role="img" aria-labelledby="diagram-title" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+              <title id="diagram-title">L01 灯光示意：圆盘形灯罩、纤细直杆和锥形底座，下方光域随所选亮度变化。</title>
+              <defs>
+                <radialGradient id="pool"><stop offset="0" stop-color="#ffcc8e" stop-opacity=".9"/><stop offset=".53" stop-color="#ffb770" stop-opacity=".35"/><stop offset="1" stop-color="#ffb770" stop-opacity="0"/></radialGradient>
+                <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6a1" stop-opacity=".63"/><stop offset="1" stop-color="#e9a762" stop-opacity=".02"/></linearGradient>
+                <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#6e5136"/><stop offset=".27" stop-color="#d0b48e"/><stop offset=".62" stop-color="#8f704e"/><stop offset="1" stop-color="#614833"/></linearGradient>
+                <linearGradient id="ceramic" x1="0" x2="1" y1=".15" y2=".25"><stop offset="0" stop-color="#a88d70"/><stop offset=".35" stop-color="#e0c5a5"/><stop offset=".75" stop-color="#c6a887"/><stop offset="1" stop-color="#9a7d61"/></linearGradient>
+                <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecdfcb"/><stop offset="1" stop-color="#b69b7e"/></linearGradient>
+                <linearGradient id="brass" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#8f642e"/><stop offset=".5" stop-color="#e1ba75"/><stop offset="1" stop-color="#9b763e"/></linearGradient>
+              </defs>
+              <g class="lamp-glow"><path d="M166 119 L434 119 L534 353 Q300 401 66 353 Z" fill="url(#cone)" opacity=".68"/><ellipse cx="300" cy="341" rx="243" ry="55" fill="url(#pool)"/></g>
+              <path d="M77 352H523" stroke="#c0ab91" stroke-opacity=".23" stroke-width="1" stroke-dasharray="3 7"/>
+              <ellipse cx="300" cy="342" rx="83" ry="16" fill="#1b1713" opacity=".58"/>
+              <rect x="294" y="116" width="12" height="142" rx="2" fill="url(#metal)" stroke="#9d8568" stroke-width=".65"/>
+              <path d="M276 251 Q300 245 324 251 L340 335 Q300 347 260 335 Z" fill="url(#ceramic)" stroke="#d5bd9c" stroke-width=".7"/>
+              <path d="M264 335 Q300 344 337 335" stroke="#735940" stroke-width="1.1" fill="none"/>
+              <ellipse cx="300" cy="312" rx="7.3" ry="7.3" fill="url(#brass)" stroke="#79592e" stroke-width=".8"/>
+              <rect x="285" y="87" width="30" height="11" rx="2" fill="url(#metal)"/>
+              <path d="M165 117 Q170 93 300 94 Q430 93 435 117 Q432 128 300 129 Q168 128 165 117Z" fill="url(#glass)"/>
+              <ellipse class="shade-face" cx="300" cy="118" rx="135" ry="12"/>
+              <ellipse class="lit-surface" cx="300" cy="119" rx="112" ry="8.8" fill="#fff0cb"/>
+              <ellipse cx="300" cy="127" rx="9" ry="3" fill="#8c6947"/>
+              <path class="lit-surface" d="M276 252 Q300 247 324 252" stroke="#fff1ce" stroke-width="1.4" fill="none"/>
+            </svg>
+            <figcaption class="stage-meta"><span>L01 灯光示意</span><span>非实测 · 2700K</span></figcaption>
+          </figure>
+          <div class="light-controls">
+            <fieldset class="mode-field">
+              <legend>选择亮度</legend>
+              <div class="light-options">
+                <label class="light-choice"><input type="radio" name="brightness" value="low"><span><span class="light-symbol" aria-hidden="true"><i></i><i class="empty"></i><i class="empty"></i></span>低亮</span></label>
+                <label class="light-choice"><input type="radio" name="brightness" value="medium" checked><span><span class="light-symbol" aria-hidden="true"><i></i><i></i><i class="empty"></i></span>中亮</span></label>
+                <label class="light-choice"><input type="radio" name="brightness" value="high"><span><span class="light-symbol" aria-hidden="true"><i></i><i></i><i></i></span>高亮</span></label>
+              </div>
+            </fieldset>
+            <div class="light-status" id="light-status" role="status" aria-live="polite" aria-atomic="true"><strong id="mode-title">中亮 · 日常阅读</strong><p id="mode-description">适合将注意力集中于眼前的几页书。</p></div>
+            <p class="light-note">光域与亮度变化仅为交互示意，不代表实际照度、光通量或光学测试结果。</p>
+            <noscript><p class="light-note">需要启用 JavaScript 才能切换灯光示意。</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell spec-section" id="specs" aria-labelledby="spec-title">
+      <div><p class="overline">查看规格</p><h2 id="spec-title">少而明确。</h2><p class="section-copy">L01 仍处于概念设计阶段。以下为拟定的产品设定，不代表量产或实测结果。</p></div>
+      <dl class="spec-list">
+        <div class="spec-row"><dt>型号</dt><dd>L01 便携阅读灯</dd></div>
+        <div class="spec-row"><dt>机身材质</dt><dd>暖白陶瓷、拉丝金属、乳白玻璃与黄铜触点</dd></div>
+        <div class="spec-row"><dt>色温</dt><dd>2700K 固定暖光</dd></div>
+        <div class="spec-row"><dt>亮度 / 操作</dt><dd>三档亮度 · 黄铜触控</dd></div>
+        <div class="spec-row"><dt>充电方式</dt><dd>USB-C 充电</dd></div>
+        <div class="spec-row"><dt>续航目标</dt><dd>中亮档最长 10 小时（拟定目标）<span class="qualification">尚未进行续航测试，实际表现待验证。</span></dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <a class="brand" href="#top" aria-label="返回顶部"><span class="brand-cn">岬光</span><span class="brand-en" lang="en">CAPE</span></a>
+    <p class="footer-copy">L01 为虚构品牌产品设计概念，非在售产品。</p>
+  </footer>
+  <script>
+    (()=>{
+      const modes={
+        low:{title:'低亮 · 睡前慢读',description:'留下一束较弱的暖光，让阅读慢慢收尾。'},
+        medium:{title:'中亮 · 日常阅读',description:'适合将注意力集中于眼前的几页书。'},
+        high:{title:'高亮 · 专注阅读',description:'需要更明亮的书页时，探索更强的光线。'}
+      };
+      const stage=document.getElementById('light-stage');
+      const title=document.getElementById('mode-title');
+      const description=document.getElementById('mode-description');
+      const radios=document.querySelectorAll('input[name="brightness"]');
+      const selectMode=(value)=>{
+        const mode=modes[value];
+        if(!mode)return;
+        stage.dataset.level=value;
+        title.textContent=mode.title;
+        description.textContent=mode.description;
+      };
+      radios.forEach(radio=>radio.addEventListener('change',()=>{if(radio.checked)selectMode(radio.value)}));
+      const selected=Array.from(radios).find(radio=>radio.checked);
+      if(selected)selectMode(selected.value);
+    })();
+  </script>
+</body>
+</html>

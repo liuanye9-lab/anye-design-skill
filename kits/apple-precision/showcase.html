@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anye Apple Precision Kit — 8 Reference Primitives</title>
+  <link rel="stylesheet" href="../fonts/fonts.css" />
+  <link rel="stylesheet" href="./anye.css" />
+  <style>
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--anye-space-8) var(--anye-space-6) var(--anye-space-12);
+      display: flex;
+      flex-direction: column;
+      gap: var(--anye-space-8);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--anye-space-5);
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .anye-nav-wrap { padding: var(--anye-space-3) var(--anye-space-4) 0; }
+      .anye-nav { padding: var(--anye-space-2) var(--anye-space-3); }
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--anye-space-2);
+    }
+    .section-head h1 {
+      margin: 0;
+      font-family: var(--anye-font-display);
+      font-size: var(--anye-text-display);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: var(--anye-text-h2);
+      line-height: 1.3;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--anye-ink-secondary);
+      max-width: 58ch;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--anye-space-3);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--anye-space-2);
+      font-weight: 600;
+      color: var(--anye-ink-primary);
+      text-decoration: none;
+      min-height: 44px;
+      padding: 0 var(--anye-space-2);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Primitive 4: Liquid Glass Floating Nav -->
+  <div class="anye-nav-wrap">
+    <header class="anye-nav">
+      <a class="brand" href="#top">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="16" height="16" rx="5" stroke="currentColor" stroke-width="1.75" />
+          <circle cx="10" cy="10" r="3" fill="currentColor" />
+        </svg>
+        <span>Anye Kit</span>
+      </a>
+      <nav class="row" aria-label="主导航">
+        <button id="theme-toggle" class="anye-btn anye-btn-ghost" type="button" aria-label="切换明暗主题">切换暗色</button>
+        <button id="open-dlg" class="anye-btn anye-btn-primary" type="button" aria-haspopup="dialog" aria-controls="kit-dialog">预览弹窗</button>
+      </nav>
+    </header>
+  </div>
+
+  <main id="top" class="shell">
+    <section class="section-head">
+      <h1>直接拼装的高质感零件库。</h1>
+      <p>8 个基于第一性原理的参考原语（按钮、同心圆卡片、输入框、悬浮玻璃导航、可打断弹窗、发丝线列表、等宽数据表、空状态），同时兼容系统暗色与手动切换。</p>
+      <!-- Primitive 1: Buttons -->
+      <div class="row" style="padding-top: 8px;">
+        <button class="anye-btn anye-btn-primary" type="button">主操作按钮</button>
+        <button class="anye-btn anye-btn-subtle" type="button">次级按钮</button>
+        <button class="anye-btn anye-btn-ghost" type="button">轻操作</button>
+      </div>
+    </section>
+
+    <!-- Primitive 2: Concentric Cards + Primitive 3: Form -->
+    <section class="grid-2" aria-label="卡片与表单原语">
+      <article class="anye-card" data-interactive="true">
+        <div class="anye-card-surface">
+          <div class="anye-card-stage">
+            <div class="row" style="justify-content: space-between;">
+              <strong style="font-size: 28px; line-height: 1.2; font-variant-numeric: tabular-nums;">96.4%</strong>
+              <span class="anye-pill anye-pill-success">APCA 达标</span>
+            </div>
+            <span style="font-size: 14px; color: var(--anye-ink-secondary);">外圆角 20px − 内边距 8px = 内圆角 12px 严格同心</span>
+          </div>
+          <div class="anye-card-body">
+            <h2 style="margin: 0; font-size: 20px; line-height: 1.3;">同心圆与静止外热区卡片</h2>
+            <p style="margin: 0; color: var(--anye-ink-secondary);">外层热区保持静止，内层视觉表面承接 -2px 弹簧微浮，彻底消除边缘悬停抖动。</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="anye-card">
+        <div class="anye-card-surface" style="padding: 24px;">
+          <div class="section-head">
+            <h2>防缩放输入框</h2>
+            <p>16px 移动字号下限，清晰标签与即时校验。</p>
+          </div>
+          <div class="anye-field">
+            <label class="anye-label" for="project-name">项目名称</label>
+            <input class="anye-input" id="project-name" type="text" value="anye-studio-web" />
+          </div>
+          <div>
+            <button class="anye-btn anye-btn-primary" type="button">保存设置</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primitive 6: Hairline Grouped List -->
+    <section class="section-head">
+      <h2>发丝线分组列表</h2>
+      <div class="anye-list">
+        <div class="anye-list-item">
+          <span>跨平台字体栈</span>
+          <span style="color: var(--anye-ink-secondary);">Inter Variable + 开源中文字体</span>
+        </div>
+        <div class="anye-list-item">
+          <span>双模暗色适配</span>
+          <span class="anye-pill anye-pill-success">已支持 class 与 media</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primitive 7: Data Table -->
+    <section class="section-head">
+      <h2>等宽数字数据表</h2>
+      <div class="anye-table-wrap">
+        <table class="anye-table">
+          <thead>
+            <tr>
+              <th>检测模块</th>
+              <th>覆盖病理</th>
+              <th class="anye-num">实测耗时</th>
+              <th class="anye-num">通过率</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>光学与 APCA 对比</td>
+              <td>BC-05 / BC-06</td>
+              <td class="anye-num">142 ms</td>
+              <td class="anye-num">100.0%</td>
+            </tr>
+            <tr>
+              <td>设计熵与空间秩序</td>
+              <td>BC-01 / BC-03</td>
+              <td class="anye-num">88 ms</td>
+              <td class="anye-num">98.4%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Primitive 8: Empty State -->
+    <section class="anye-empty" aria-label="空状态原语">
+      <h2 style="margin: 0; font-size: 20px;">还没有自定义的风格预设</h2>
+      <p>当前正使用 Apple Precision 默认预设。你可以随时导入项目的 DESIGN.md 或新建专属 Token 主题。</p>
+      <button class="anye-btn anye-btn-subtle" type="button">创建风格预设</button>
+    </section>
+  </main>
+
+  <!-- Primitive 5: Interruptible Dialog -->
+  <div id="kit-dialog" class="anye-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="dlg-h" data-open="false" hidden>
+    <div class="anye-dialog">
+      <h2 id="dlg-h" style="margin: 0; font-size: 20px;">可打断弹窗原语</h2>
+      <p style="margin: 0; color: var(--anye-ink-secondary);">支持 Esc 关闭、焦点移入与归还、60ms 连点防滚锁泄漏。</p>
+      <div class="row" style="justify-content: flex-end;">
+        <button id="close-dlg" class="anye-btn anye-btn-primary" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    toggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const isDark = root.dataset.theme === "dark";
+      root.dataset.theme = isDark ? "light" : "dark";
+      toggle.textContent = isDark ? "切换暗色" : "切换浅色";
+    });
+
+    const dlg = document.getElementById("kit-dialog");
+    const openBtn = document.getElementById("open-dlg");
+    const closeBtn = document.getElementById("close-dlg");
+    function openDlg() {
+      dlg.hidden = false;
+      requestAnimationFrame(() => {
+        dlg.dataset.open = "true";
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+      });
+    }
+    function closeDlg() {
+      if (dlg.dataset.open !== "true" && dlg.hidden) return;
+      dlg.dataset.open = "false";
+      document.body.style.overflow = "";
+      openBtn.focus();
+      const done = () => { if (dlg.dataset.open === "false") dlg.hidden = true; };
+      dlg.addEventListener("transitionend", done, { once: true });
+      setTimeout(done, 260);
+    }
+    openBtn.addEventListener("click", () => (dlg.dataset.open === "true" ? closeDlg() : openDlg()));
+    closeBtn.addEventListener("click", closeDlg);
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) closeDlg(); });
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDlg(); });
+  </script>
+</body>
+</html>

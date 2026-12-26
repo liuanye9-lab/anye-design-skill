@@ -1,95 +1,66 @@
 ---
 name: anye-design
 description: >-
-  First-principles UI, UX, and Motion design specification and self-checking verification skill
-  (Anye Design Skill). Built on universal perceptual, cognitive, and physical laws with an
-  Apple-precision default preset, multi-platform profiles, a 18-code Bad-Case pathology taxonomy
-  (BC-01..BC-18), and a zero-dependency Chrome CDP audit engine (scripts/anye-audit.mjs).
-  Use when designing, building, refactoring, polishing, or auditing web apps, landing pages,
-  dashboards, mobile UIs, components, or interaction animations. Not for backend-only work or
-  trivial copy/logic tweaks that do not affect UI, UX, or motion.
+  First-principles UI, UX, and Motion design specification, copy-ready Apple Precision CSS/Tailwind
+  component kit, layout archetype library, 18-code Bad-Case pathology taxonomy (BC-01..BC-18),
+  self-evolving Know-How engine, and zero-dependency Chrome CDP audit/stress/pairwise-compare suite
+  (Anye Design Skill v1.4). Use when designing, building, refactoring, polishing, or auditing web
+  apps, landing pages, dashboards, mobile UIs, components, or interaction animations. Not for
+  backend-only work or trivial copy/logic tweaks that do not affect UI, UX, or motion.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.4.0"
   author: "Anye"
   compatibility: >-
     Host-neutral Markdown skill for Antigravity, Claude Code, Cursor, Codex, Windsurf, and Cline.
-    Automated Gate 1 audit engine requires Node.js 22+ and a local Chrome, Chromium, or Edge browser
-    (zero npm dependencies).
+    Zero-dependency Gate 1 audit, stress-test, compare, calibration, and Know-How CLIs require
+    Node.js 22+ and a local Chrome, Chromium, or Edge browser.
 ---
 
-# Anye Design Skill (`anye-design`)
+# Anye Design Skill (`anye-design` · v1.4)
 
-> **第一性原理为底座 · Apple 精密克制为默认预设 · 三层门禁自检为底线 · Know-How 持续进化。**
-
-界面本质上是通过屏幕上的**光、几何与时间**，在人类感官/认知与计算系统之间建立的低熵通道。本 Skill 不提供廉价套壳模板，而是把 **UI 光学与几何、UX 认知与状态机、Motion 物理与能效** 拆解为可推导、可验证的底层规律，并用**零依赖自动化自检脚本（`scripts/anye-audit.mjs`）** 守住交付底线。
-
----
-
-## 一、核心原则（开工前先定神）
-
-1. **共性恒定，风格不写死**：`references/core/` 中的光学、认知与物理第一性原理在一切平台与风格下恒成立；默认加载 `references/presets/apple-precision.md` 作为美学基准，若用户指定其他风格或项目已有权威 `DESIGN.md`，以项目既定风格优先，绝不强行篡改品牌身份。
-2. **先定场景与终点，再画像素**：动手前先确认 **Surface Mode**（`Operate` / `Read` / `Persuade`）与**任务终点那一幕**，再决定密度、字阶与动效预算。
-3. **减法优先于加法**：留白、微弱明度差与清晰层级永远优先于边框、阴影堆砌和装饰徽章。
-4. **先测真图，再言完成**：代码写完 ≠ 设计完成。所有可运行页面交付前必须过 **三层验收金字塔（Gate 1 脚本硬红线 → Gate 2 UX 认知协议 → Gate 3 真图盲审与减法）**。
+> **可复制零件打底 · 第一性原理为骨 · Apple Precision 为默认预设（不写死） · 客观设计熵 + 压力测试 + 独立两两盲审为门禁 · Know-How 自动治理进化。**
 
 ---
 
-## 二、渐进式加载路由（按任务只读需要的模块）
+## 一、开工极速加载路由（低上下文损耗 · 防止长对话遗忘）
 
-不要一口气通读所有文档；根据当前任务按需加载（路径相对于本 `SKILL.md` 所在目录）：
+不要一口气通读所有厚重手册。常规任务只需按以下顺序读取极少文件：
 
-| 任务类型 | 必读模块 | 按需叠加模块 |
+| 任务类型 | 必读（轻量极速） | 按需深入 |
 | --- | --- | --- |
-| **从 0 到 1 设计 / 构建页面或组件** | 1. 扫读 `know-how/DIGEST.md`（已沉淀的实战避坑速读）<br/>2. 选定场景 Profile（`references/profiles/*.md`）<br/>3. 美学预设（默认 `references/presets/apple-precision.md`，已有 `DESIGN.md` 则读项目文件）<br/>4. `references/core/01`–`04` 中与改动最相关的章 | 有交互动画/转场 → 读 `references/core/05-motion-physics-energy.md` |
-| **重构 / 抛光已有界面** | `references/audit/bad-case-taxonomy.md` + `references/audit/verification-protocol.md` | 命中对应 `BC-xx` 病根后，回读对应 `references/core/*.md` 修正 |
-| **独立验收 / 审计（Audit）** | `references/audit/verification-protocol.md` + `references/audit/bad-case-taxonomy.md` | 运行 `scripts/anye-audit.mjs` 产出证据包与报告 |
-| **只做流程 / 信息架构设计** | `references/core/04-ux-cognition-states.md` | — |
-| **沉淀新教训 / 用户指出不好看或不好用** | `references/audit/know-how-evolution.md` | 调用 `scripts/anye-learn.mjs` 查重、写入 `KH-xxx` 并更新 `DIGEST.md` |
-| **专攻动效与微交互** | `references/core/05-motion-physics-energy.md` | 运行 `scripts/anye-audit.mjs --only motion` 核验事故 |
+| **0→1 设计 / 实现新界面** | 1. [20 条决策卡](references/DECISION-CARD.md)<br/>2. [Know-How 速读](know-how/DIGEST.md)<br/>3. [可复制零件库](kits/apple-precision/anye.css)（或项目本地 `DESIGN.md`）<br/>4. 从 [构图原型库](references/compositions/layout-archetypes.md) 选 1 个骨架 | 需特定平台参数 → `references/profiles/*.md`<br/>需个人风格微调 → `know-how/taste-profile.md`<br/>需图片/图标细则 → `references/core/06-imagery-and-icon-system.md`<br/>需深挖原理 → `references/core/01–05` |
+| **体检 / 重构已有界面** | 1. 运行 `scripts/anye-audit.mjs --stress`<br/>2. [18 大负面病理词典](references/audit/bad-case-taxonomy.md)<br/>3. [三层验收协议](references/audit/verification-protocol.md) | 独立两两对比 → [独立盲审协议](references/audit/pairwise-review.md) + `scripts/anye-compare.mjs` |
+| **沉淀新教训 / 用户指出不好** | [自动沉淀与治理协议](references/audit/know-how-evolution.md) | `scripts/anye-learn.mjs`（查重 / 写档 / 冲突检测 / 180 天降权 / 双端同步） |
 
 ---
 
-## 三、标准执行工作流
+## 二、标准执行工作流（4 步出稳定高质感）
 
-### Step 1：定锚（1 分钟心智校准）
-动手写代码前，先在脑中（或简短设计说明里）锁定 4 件事：
-- **Surface Mode & Profile**：`web-workspace`（Operate）/ `web-landing`（Persuade）/ `mobile-app` / `docs-reading`（Read）。
-- **任务终点（End-State）**：用户在屏幕上看到什么才算办成？最少必须做哪几个决定？
-- **视觉北极星与预设**：沿用 `apple-precision`（通透、同心圆、克制留白、悬浮材质）还是项目现有 `DESIGN.md`？
-- **动效预算**：全页哪 1 处值得精心编排？高频操作是否已明确去动画或压到 `< 150ms`？
+### Step 1：选零件 + 定骨架（不从零发明像素）
+1. **复用代码零件**：优先直接引入或复制 `kits/apple-precision/anye.css`（含 8 大参考原语与双模暗色）、`kits/fonts/fonts.css`（自托管 `InterVariable.woff2` + 无 CLS 度量回退，彻底解决 Windows 微软雅黑回退问题），Tailwind/shadcn 项目复用 `tailwind.preset.js` / `shadcn-theme.css`。
+2. **锁定场景模式与构图原型**：判定 `Operate / Read / Persuade`，从 `references/compositions/layout-archetypes.md` 挑定明确栅格原型（拒绝万事套三栏等大图标卡）。
+3. **重磅页面先发散择优**：0→1 重要页面可先做 2 个差异化方向，用 `scripts/anye-compare.mjs` 同屏两两对比选优后再深挖。
 
-### Step 2：按第一性原理构建
-严格遵守五大核心约束：
-- **空间与几何**（`01`）：Base-4 模数刻度、`外 ≥ 内` 递减、`组间 ≥ 2× 组内`、父 `gap` 管间距子不叠 `margin`、嵌套圆角遵循 $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{Padding})$、用面不用框。
-- **色彩与材质**（`02`）：三层语义 Token（W3C DTCG）、OKLCH / Radix 12 阶思维、有色底面次级文字同源派生绝不用纯灰、深色模式“越高越亮”、APCA 感知对比度过线、玻璃材质仅用于悬浮控制层。
-- **排版与光学**（`03`）：字族 ≤ 2、行高与字号反比、行宽 `55–75ch`（中文 `28–40` 字）、暗底光晕补偿、数据强制 `tabular-nums`、中文禁负字距与孤字断行、真实业务文案与不整齐真数据、单一图标体系与光学居中。
-- **UX 与状态机**（`04`）：单点决策 ≤ 4 项、六态齐备（Default / Hover&Focus / Active / Loading / Empty / Error&Recovery）、报错不清空表单并指明修法、移动端热区 ≥ `44×44px` 且输入框 ≥ `16px`、键盘全链路可达。
-- **动效与能效**（`05`）：临界阻尼弹簧或 `ease-out`（禁 `ease-in`、禁 `scale(0)`）、Origin-Aware、日常 `< 300ms`、退场快于入场、全程可打断、仅合成层动画（禁 `transition: all` 与大容器重排）、离屏/后台零空转、完整 `prefers-reduced-motion` 替代方案。
+### Step 2：严守 20 条决策卡落地
+严格对照 `references/DECISION-CARD.md` 执行：Base-4 模数与单一 `gap` 归属、同心圆 $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{Padding})$、双模 APCA（兼容 `prefers-color-scheme` 与 `.dark / [data-theme="dark"]`）、收束设计熵（字号 ≤ 7、非胶囊圆角 ≤ 4、阴影 ≤ 3）、44px 触控与 16px 输入下限、静止外热区 + 内部子层微浮、合成层零空转动效、单一图标库与固定图片比例。
 
-### Step 3：三层门禁验收（Self-Check First）
-可运行页面交付前，运行零依赖自检脚本（需 Node 22+ 与本机 Chrome/Edge）：
+### Step 3：客观体检 + 压力测试 + 独立两两盲审
+可运行页面交付前必须跑通三层验证：
 
 ```bash
-node <skill-dir>/scripts/anye-audit.mjs <url-or-html-file> --viewports desktop,mobile --out .anye-audit
+node <skill-dir>/scripts/anye-audit.mjs <url-or-html> --viewports desktop,mobile --stress --out .anye-audit
 ```
 
-1. **Gate 1（自动化硬红线）**：脚本退出码必须为 `0`（0 个 `ERROR`）。任何 `ERROR`（横向溢出、内容裁切、APCA 对比度不达标、触控热区/16px 故障、焦点丢失、重排动画、60ms 连点锁死、滚动闪灭）都必须先修复并重跑，绝不带伤交付。
-2. **Gate 2（UX 认知与完整度协议）**：按 `references/audit/verification-protocol.md` 核查任务闭环、认知负荷 8 项计分（失败 ≤ 1 项）、六态完整度与真实文案。
-3. **Gate 3（真图视觉盲审与减法）**：**必须实际查看**脚本生成的 `.anye-audit/evidence/` 真实截图（Desktop Light/Dark、Mobile、480px 缩略图），对照 `BC-01` ~ `BC-18` 病理词典执行**视觉减法（删掉 2–3 处无增益噪点）**并锁定 **Preserve 亮点**，确保达到 **≥ 8/10** 发布门槛。
+1. **Gate 1（客观硬红线 + 设计熵 + 4 场景自动压测）**：
+   - 自动检测几何/同心圆/叠距、官方校准版 APCA-W3（明+暗双机制）、6 维设计熵、44px/16px/焦点环、CDP 动效/CLS/长帧/悬停逃逸/60ms 连点滚锁、以及 **1.4× 伪本地化 / 50 字长名 / 200% 缩放 / 字体回退** 4 场景压力测试；
+   - 按 P0 / P1 / P2 分层加权给出 **Health Score（`0–100`）**，清零所有 P0 与不合理的 P1 后放行。
+2. **Gate 2（UX 认知与真实数据核查）**：终点闭环、认知负荷 8 项计分（失败 ≤ 1）、六态完备、零假文案假数据。
+3. **Gate 3（独立盲审 + 两两对比）**：
+   - 优先按 `references/audit/pairwise-review.md` 派发**无代码上下文的独立评审子 Agent**（或用 `scripts/anye-compare.mjs` 生成 Before/After 或 A/B 同屏对比页），基于真实截图做 5 维两两裁决、强制 2–3 处视觉减法并锁定 Preserve 亮点。
 
-### Step 4：自动第一性原理沉淀与进化（Self-Evolving Loop）
-**触发条件**：当用户明确批评/纠正某处 UI、UX 或 Motion 表现（如“这里太挤/怪怪的/对比不舒服/关闭太生硬”），或 Gate 1 / Gate 3 验收暴露出可泛化的新规律，或用户要求记住某条经验时：
-1. **先修好当前项目问题**，不打断主任务。
-2. 按 `references/audit/know-how-evolution.md` 执行**准入三问 + 5-Why 第一性原理溯源**（归因到四大元公理与 `BC-01`~`BC-18`，提炼 1 句跨端“举一反三判据”）。
-3. 先用 `node <skill-dir>/scripts/anye-learn.mjs search "<关键词>"` 查重：
-   - 全新根因 → 运行 `anye-learn.mjs add --file <payload.json> --sync` 生成新 `KH-xxx.md`；
-   - 同类复现 → 运行 `anye-learn.mjs reinforce <KH-xxx> --note "<新案例>" --sync` 递增计数（满 `×2` 自动标记 `ready-for-promotion`，提醒升级进 `Core` 或 `Gate 1` 脚本）。
-4. 脚本会自动更新 `know-how/DIGEST.md`（下一次设计开工时自动读入）并镜像同步到本机源码仓；如需顺带推送 GitHub，询问或按用户授权附带 `--push`。在回复末尾用 1–2 句话简要说明已沉淀的 `KH-xxx` 编号即可。
-
----
-
-## 四、能力边界与诚实声明
-
-- 若当前环境无法启动浏览器或无法看图，必须明确注明「未通过 Gate 1 / Gate 3 真机渲染验收」，不得伪造视觉通过结论。
-- 存量项目局部修改遵循「精修保风格、改版才换底」：不擅自推翻用户已有品牌色与业务逻辑。
+### Step 4：第一性原理自动沉淀与治理（Self-Evolving Loop）
+当用户指出界面/体验/动效“不好看/太挤/生硬”或验收暴露出新规律时：
+1. **先修当前界面**。
+2. **严格分流“原理”与“品味”**：跨人恒成立的光学/认知/物理规律 → 按 `references/audit/know-how-evolution.md` 走 `anye-learn.mjs search` → `add` / `reinforce`（可附 `--before-img` / `--after-img` 截图证据，自动触发冲突检测与 180 天降权治理）；个人审美偏好 → 记入 `know-how/taste-profile.md`，不污染第一性原理底座。
+3. 同类 `KH-xxx` 复现 `×2` 自动标记 `ready-for-promotion`，提醒升级进 `Core` 或 `Gate 1` 自动拦截脚本（升级规则前须跑 `scripts/anye-calibrate.mjs` 防误报）。

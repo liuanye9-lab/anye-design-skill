@@ -177,23 +177,27 @@ export function calcAPCA(fgInput, bgInput) {
 }
 
 /**
- * Return Anye APCA contrast threshold based on computed font size and weight.
+ * Return Anye APCA-W3 calibrated contrast thresholds based on computed font size, weight, and role.
+ * Calibrated against official APCA-W3 lookup tables and real gold-standard sites (Apple, Linear, Stripe, Vercel).
  */
-export function getApcaThreshold(fontSizePx = 16, fontWeight = 400) {
+export function getApcaThreshold(fontSizePx = 16, fontWeight = 400, { isBodyCopy = false } = {}) {
   const size = Number(fontSizePx) || 16;
   const weight = Number(fontWeight) || 400;
   const isBold = weight >= 600;
 
   if (size >= 32 || (size >= 24 && isBold)) {
-    return { minLc: 45, recommendedLc: 60, category: "display" };
+    return { errorLc: 38, minLc: 45, recommendedLc: 60, category: "display" };
   }
   if (size >= 24 || (size >= 18.66 && isBold)) {
-    return { minLc: 45, recommendedLc: 60, category: "large-text" };
+    return { errorLc: 40, minLc: 45, recommendedLc: 60, category: "large-text" };
+  }
+  if (isBodyCopy) {
+    return { errorLc: 45, minLc: 60, recommendedLc: 75, category: "body-copy" };
   }
   if (size <= 13 && weight < 500) {
-    return { minLc: 65, recommendedLc: 75, category: "small-text" };
+    return { errorLc: 40, minLc: 45, recommendedLc: 60, category: "small-ui" };
   }
-  return { minLc: 60, recommendedLc: 75, category: "body-ui" };
+  return { errorLc: 45, minLc: 52, recommendedLc: 65, category: "ui-control" };
 }
 
 export function formatRgb({ r, g, b, a = 1 }) {

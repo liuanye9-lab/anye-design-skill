@@ -1,11 +1,13 @@
 /**
- * Gate 1 Live Interaction & Motion Probes via Chrome DevTools Protocol:
+ * Gate 1 Live Interaction & Motion Probes via Chrome DevTools Protocol (v1.4):
  * - Static CSS motion scan (transition:all, layout-property transitions, prefers-reduced-motion, ease-in)
+ * - Real CDP Animation telemetry (captures live animations triggered during interactions)
+ * - Real PerformanceObserver CLS (Cumulative Layout Shift) & Long Tasks (>50ms)
  * - Scroll-flash-replay check (BC-16)
  * - Hover target stability / escape check (BC-17)
  * - Overlay open/Esc/focus-restore + 60ms rapid spam interruptibility & scroll-lock leak check (BC-15 & BC-12)
  * - Keyboard Tab focus visibility check (BC-12)
- * - Zero-Idle rAF / long-frame energy check (BC-18)
+ * - Zero-Idle rAF / infinite animation energy check (BC-18)
  */
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -16,8 +18,25 @@ const STATIC_MOTION_SCAN = String.raw`(() => {
   const easeInRules = [];
   let hasReducedMotionMedia = false;
   let hasSubstantialMotion = false;
+  let unreadableCrossOriginSheets = 0;
 
-  const LAYOUT_PROP_RE = /\b(width|height|top|left|right|bottom|margin|padding)\b/i;
+  const LAYOUT_PROP_EXACT = new Set(["width", "height", "top", "left", "right", "bottom", "margin", "padding"]);
+  const EXEMPT_COLLAPSE_SEL = /accordion|collapse|details-content|submenu|flyout|dropdown|scrollbar/i;
+
+  function extractTransitionProps(propListStr, shorthandStr) {
+    const out = [];
+    if (propListStr) {
+      for (const p of propListStr.split(",")) out.push(p.trim().toLowerCase());
+    } else if (shorthandStr) {
+      // Strip var(...) and cubic-bezier(...) before extracting the leading property name of each comma clause
+      const cleaned = shorthandStr.replace(/var\([^)]*\)/g, "").replace(/cubic-bezier\([^)]*\)/g, "");
+      for (const clause of cleaned.split(",")) {
+        const firstTok = clause.trim().split(/\s+/)[0];
+        if (firstTok && /^[a-z-]+$/i.test(firstTok)) out.push(firstTok.toLowerCase());
+      }
+    }
+    return out;
+  }
 
   function parseDurationMs(str) {
     if (!str) return 0;
@@ -48,16 +67,14 @@ const STATIC_MOTION_SCAN = String.raw`(() => {
         const durMs = parseDurationMs(st.transitionDuration || st.transition || st.animationDuration || st.animation);
         if (durMs >= 150) hasSubstantialMotion = true;
 
-        if (transProp === "all" || /\ball\b/.test(transShorthand)) {
-          if (durMs > 0 || transShorthand) {
-            transitionAllRules.push({ selector: sel.slice(0, 80), value: st.transition || st.transitionProperty });
-          }
+        const props = extractTransitionProps(st.transitionProperty, st.transition);
+        if (props.includes("all") && durMs > 0) {
+          transitionAllRules.push({ selector: sel.slice(0, 80), value: st.transition || st.transitionProperty });
         }
 
-        // Check explicit layout property transitions (exempt small local max-height/min-height collapses)
-        const propText = transProp || transShorthand;
-        if (propText && LAYOUT_PROP_RE.test(propText) && !/max-height|min-height/.test(propText)) {
-          layoutAnimRules.push({ selector: sel.slice(0, 80), value: st.transition || transProp });
+        const hitLayoutProp = props.find((p) => LAYOUT_PROP_EXACT.has(p));
+        if (hitLayoutProp && !EXEMPT_COLLAPSE_SEL.test(sel)) {
+          layoutAnimRules.push({ selector: sel.slice(0, 80), value: hitLayoutProp + " (" + (st.transition || st.transitionProperty).slice(0, 60) + ")" });
         }
 
         const timing = (st.transitionTimingFunction || st.transition || st.animationTimingFunction || "").toLowerCase();
@@ -66,11 +83,17 @@ const STATIC_MOTION_SCAN = String.raw`(() => {
         }
       } else if (rule.type === CSSRule.KEYFRAMES_RULE) {
         hasSubstantialMotion = true;
-        for (const kf of Array.from(rule.cssRules || [])) {
-          const text = kf.style?.cssText || "";
-          if (LAYOUT_PROP_RE.test(text) && !/max-height|min-height/.test(text)) {
-            layoutAnimRules.push({ selector: "@keyframes " + rule.name, value: text.slice(0, 80) });
-            break;
+        if (!EXEMPT_COLLAPSE_SEL.test(rule.name || "")) {
+          for (const kf of Array.from(rule.cssRules || [])) {
+            const st = kf.style;
+            if (!st) continue;
+            for (let i = 0; i < st.length; i++) {
+              const propName = st[i].toLowerCase();
+              if (LAYOUT_PROP_EXACT.has(propName)) {
+                layoutAnimRules.push({ selector: "@keyframes " + rule.name, value: propName + ": " + st.getPropertyValue(propName) });
+                break;
+              }
+            }
           }
         }
       }
@@ -81,7 +104,7 @@ const STATIC_MOTION_SCAN = String.raw`(() => {
     try {
       inspectRuleList(sheet.cssRules);
     } catch {
-      // Cross-origin stylesheet cannot be read
+      unreadableCrossOriginSheets++;
     }
   }
 
@@ -91,15 +114,37 @@ const STATIC_MOTION_SCAN = String.raw`(() => {
     easeInRules: easeInRules.slice(0, 6),
     hasReducedMotionMedia,
     hasSubstantialMotion,
+    unreadableCrossOriginSheets,
   };
+})()`;
+
+const INSTALL_PERF_OBSERVERS = String.raw`(() => {
+  window.__anyePerf = { cls: 0, longTasks: 0, anims: [] };
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.__anyePerf.cls += entry.value || 0;
+      }
+    }).observe({ type: "layout-shift", buffered: true });
+  } catch {}
+  try {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) {
+        if (entry.duration > 50) window.__anyePerf.longTasks++;
+      }
+    }).observe({ type: "longtask", buffered: true });
+  } catch {}
 })()`;
 
 export async function runInteractionAndMotionChecks(page, { viewportName, scopes }) {
   const findings = [];
   const scopeSet = new Set(scopes);
+  const telemetry = { cls: 0, longTasks: 0, capturedAnimations: 0 };
 
-  // 1. Static CSS Motion Audit
   if (scopeSet.has("motion")) {
+    await page.evalJS(INSTALL_PERF_OBSERVERS);
+
+    // 1. Static CSS Motion Audit
     const scan = await page.evalJS(STATIC_MOTION_SCAN);
 
     for (const r of scan.transitionAllRules) {
@@ -124,7 +169,7 @@ export async function runInteractionAndMotionChecks(page, { viewportName, scopes
       });
     }
 
-    if (scan.hasSubstantialMotion && !scan.hasReducedMotionMedia) {
+    if (scan.hasSubstantialMotion && !scan.hasReducedMotionMedia && scan.unreadableCrossOriginSheets === 0) {
       findings.push({
         rule: "missing-reduced-motion",
         bc: "BC-17",
@@ -175,7 +220,36 @@ export async function runInteractionAndMotionChecks(page, { viewportName, scopes
     const overlayFindings = await runOverlaySpamProbe(page, viewportName);
     findings.push(...overlayFindings);
 
-    // 5. Zero-Idle rAF / animation energy check (BC-18)
+    // 5. Capture runtime Web Animations + CLS + Long Tasks telemetry
+    const perfSnap = await page.evalJS(`(() => {
+      const p = window.__anyePerf || { cls: 0, longTasks: 0 };
+      const anims = (document.getAnimations ? document.getAnimations() : []).length;
+      return { cls: Math.round(p.cls * 1000) / 1000, longTasks: p.longTasks, anims };
+    })()`);
+    telemetry.cls = perfSnap.cls;
+    telemetry.longTasks = perfSnap.longTasks;
+    telemetry.capturedAnimations = perfSnap.anims;
+
+    if (telemetry.cls > 0.1) {
+      findings.push({
+        rule: "cls-shift",
+        bc: "BC-18",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `Cumulative Layout Shift (${telemetry.cls}) exceeds Core Web Vitals good threshold (0.1).`,
+      });
+    }
+    if (telemetry.longTasks >= 3) {
+      findings.push({
+        rule: "long-animation-frames",
+        bc: "BC-18",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `Detected ${telemetry.longTasks} main-thread long tasks (>50ms) during page interaction.`,
+      });
+    }
+
+    // 6. Zero-Idle rAF / animation energy check (BC-18)
     const idleResult = await runZeroIdleProbe(page);
     if (idleResult.mutatingFrames >= 10) {
       findings.push({
@@ -188,7 +262,7 @@ export async function runInteractionAndMotionChecks(page, { viewportName, scopes
     }
   }
 
-  // 6. Live Keyboard Tab Focus Visibility Check (BC-12)
+  // 7. Live Keyboard Tab Focus Visibility Check (BC-12)
   if (scopeSet.has("ux")) {
     const focusIssues = await runKeyboardFocusProbe(page);
     for (const fi of focusIssues) {
@@ -203,11 +277,10 @@ export async function runInteractionAndMotionChecks(page, { viewportName, scopes
     }
   }
 
-  return findings;
+  return { findings, telemetry };
 }
 
 async function runScrollFlashProbe(page) {
-  // Record currently visible below-the-fold non-fixed elements
   const totalHeight = await page.evalJS(`(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     const vh = window.innerHeight;
@@ -267,7 +340,6 @@ async function runHoverStabilityProbe(page) {
   const targets = await page.evalJS(`(() => {
     const out = [];
     const raw = Array.from(document.querySelectorAll("button, a.card, article, [data-hover-card], [class*='card']"));
-    // Keep only outermost card/trigger wrappers (skip inner child layers like .card-surface/.card-body)
     const candidates = raw.filter((el) => {
       let p = el.parentElement;
       while (p && p !== document.body) {
@@ -289,7 +361,6 @@ async function runHoverStabilityProbe(page) {
         x: Math.round(r.left + r.width / 2),
         y: Math.round(r.bottom - 2),
         bottom: r.bottom,
-        top: r.top,
       });
       if (out.length >= 8) break;
     }
@@ -298,10 +369,8 @@ async function runHoverStabilityProbe(page) {
 
   const escapes = [];
   for (const t of targets) {
-    // Move away first
     await page.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 1, y: 1 });
     await sleep(60);
-    // Move directly onto bottom inner edge (where hover-lift causes infinite flicker if self-translated)
     await page.send("Input.dispatchMouseEvent", { type: "mouseMoved", x: t.x, y: t.y });
     await sleep(220);
 
@@ -344,7 +413,6 @@ async function runOverlaySpamProbe(page, viewportName) {
 
   const findings = [];
   for (const trig of triggers) {
-    // Open via real click
     await page.send("Input.dispatchMouseEvent", { type: "mousePressed", x: trig.x, y: trig.y, button: "left", clickCount: 1 });
     await page.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: trig.x, y: trig.y, button: "left", clickCount: 1 });
     await sleep(320);
@@ -371,7 +439,6 @@ async function runOverlaySpamProbe(page, viewportName) {
       });
     }
 
-    // Close via Escape key
     await page.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
     await page.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
     await sleep(350);
@@ -417,7 +484,7 @@ async function runOverlaySpamProbe(page, viewportName) {
       }
     }
 
-    // Rapid 60ms spam click test (5 clicks + Escape cleanup)
+    // 60ms rapid spam click test
     for (let i = 0; i < 5; i++) {
       await page.send("Input.dispatchMouseEvent", { type: "mousePressed", x: trig.x, y: trig.y, button: "left", clickCount: 1 });
       await page.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: trig.x, y: trig.y, button: "left", clickCount: 1 });
@@ -483,14 +550,13 @@ async function runKeyboardFocusProbe(page) {
 }
 
 async function runZeroIdleProbe(page) {
-  await sleep(500);
+  await sleep(450);
   return page.evalJS(`new Promise((resolve) => {
     const hasActiveLoader = !!document.querySelector('[aria-busy="true"], [role="progressbar"], video:not([paused])');
     if (hasActiveLoader) return resolve({ mutatingFrames: 0 });
     let mutatingFrames = 0;
     const obs = new MutationObserver(() => { mutatingFrames++; });
     obs.observe(document.body, { attributes: true, attributeFilter: ["style", "class"], subtree: true });
-    // Also detect continuously running infinite CSS animations while idle
     const runningInfinite = (document.getAnimations ? document.getAnimations() : []).filter((a) => {
       const timing = a.effect?.getComputedTiming?.();
       return a.playState === "running" && timing && timing.iterations === Infinity;
@@ -498,6 +564,6 @@ async function runZeroIdleProbe(page) {
     setTimeout(() => {
       obs.disconnect();
       resolve({ mutatingFrames: mutatingFrames + (runningInfinite > 0 ? runningInfinite * 12 : 0) });
-    }, 1200);
+    }, 1100);
   })`);
 }

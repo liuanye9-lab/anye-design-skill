@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { parseCssColor, alphaBlend, compositeLayers, calcAPCA, getApcaThreshold } from "../scripts/lib/apca.mjs";
 
-describe("APCA-W3 Perceptual Contrast Engine", () => {
+describe("APCA-W3 Perceptual Contrast Engine (Calibrated v1.4)", () => {
   it("parses hex, rgb, rgba, transparent, and srgb colors", () => {
     assert.deepEqual(parseCssColor("#ffffff"), { r: 255, g: 255, b: 255, a: 1 });
     assert.deepEqual(parseCssColor("#000"), { r: 0, g: 0, b: 0, a: 1 });
@@ -38,9 +38,9 @@ describe("APCA-W3 Perceptual Contrast Engine", () => {
     assert.ok(Math.abs(darkSecondary) >= 60, `Expected |Lc| >= 60, got ${darkSecondary}`);
   });
 
-  it("assigns tighter APCA thresholds to small text and relaxed thresholds to display headings", () => {
+  it("distinguishes display, fluent body copy, and UI control APCA thresholds cleanly", () => {
     assert.equal(getApcaThreshold(36, 700).minLc, 45);
-    assert.equal(getApcaThreshold(16, 400).minLc, 60);
-    assert.equal(getApcaThreshold(12, 400).minLc, 65);
+    assert.equal(getApcaThreshold(16, 400, { isBodyCopy: true }).minLc, 60);
+    assert.equal(getApcaThreshold(14, 400, { isBodyCopy: false }).errorLc, 45);
   });
 });

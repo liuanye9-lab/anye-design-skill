@@ -4,22 +4,25 @@
 
 ---
 
-## Gate 1：自动化硬红线（零依赖 CDP 自检脚本）
+## Gate 1：自动化硬红线、设计熵与压力测试（零依赖 CDP 自检脚本）
 
 ### 运行方式
 ```bash
-node scripts/anye-audit.mjs <url-or-local-html> --viewports desktop,mobile --out .anye-audit
+node scripts/anye-audit.mjs <url-or-local-html> --viewports desktop,mobile --stress --out .anye-audit
 ```
 可选参数：
 - `--only geometry,optics,ux,motion`：按模块局部复查
-- `--viewports desktop,mobile`：默认同时验收 `1440×900`（Light + Dark）与 `390×844`（Mobile）
+- `--stress`：开启 **4 场景自动压力测试**（1.4× 伪本地化、50 字超长边界、200% 文本缩放、系统字体回退）
+- `--viewports desktop,mobile`：默认同时验收 `1440×900`（Light + 双模 Dark）与 `390×844`（Mobile）
 - `--no-screenshots`：CI 纯速检模式跳过截图
 - `--json`：在 stdout 输出完整结构化 JSON 报告
 
-### 退出码与门禁规则
-- **退出码 `0`**：`errorCount === 0`（无 P0 硬事故），允许进入 Gate 2 与 Gate 3。
-- **退出码 `1`**：存在至少 1 个 `ERROR`（`BC-01 / BC-06 / BC-10 / BC-12 / BC-15 / BC-16 / BC-17 / BC-18` 硬事故），**总分硬锁 `≤ 4/10`，必须修复并重跑**。
-- **`WARN` 条目**：不直接阻塞退出码，但必须在 Gate 3 报告中逐条核对是“真缺陷”还是“有意识的设计取舍”。
+### 分层加权健康度与门禁规则（v1.4）
+摒弃粗暴的一票锁 4 分，按 **P0 / P1 / P2** 分层加权计算 **Health Score（`0–100`）**：
+- **P0 Critical**（横向溢出、文本裁切、严重 APCA `< 45`、断图、运行时报错、滚锁泄漏、连点锁死、滚动闪灭）：存在 P0 时 Gate 3 推荐上限压至 `≤ 5/10`。
+- **P1 Major**（中度 APCA 不足、触控热区/16px 故障、缺焦点环、重排动画、悬停逃逸、缺 `reduced-motion`）：仅存 P1 时 Gate 3 推荐上限压至 `≤ 7/10`。
+- **P2 Minor / Entropy / Stress**（间距散数、同心圆微差、6 维设计熵偏高、压力测试轻度截断）：计入健康度扣分与抛光清单，不阻塞退出码。
+- **退出码**：`0`（`ERROR === 0`）放行，`1`（存在 P0/P1 `ERROR`）拦截。
 
 ### 自动产出的证据包（`.anye-audit/evidence/`）
 1. `desktop-light.png`（1440×900 浅色完整首屏/全页）
@@ -49,7 +52,9 @@ node scripts/anye-audit.mjs <url-or-local-html> --viewports desktop,mobile --out
 
 ---
 
-## Gate 3：真图视觉盲审、减法与锚点定级
+## Gate 3：独立盲审、两两对比与视觉减法
+
+**强烈推荐按 [`pairwise-review.md`](./pairwise-review.md) 执行上下文隔离的独立盲审 + 两两相对裁决**（可用 `node scripts/anye-compare.mjs` 生成 Before/After 或多方向同屏对比页），杜绝作者自打高分。
 
 **必须打开并实际查看 `.anye-audit/evidence/` 下的真实渲染图**，按以下 4 步输出评审结论：
 

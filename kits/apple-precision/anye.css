@@ -1,0 +1,428 @@
+/* ==========================================================================
+   Anye Design Kit — Apple Precision v1.2 (Copy-Ready Tokens & 8 Primitives)
+   Supports both @media (prefers-color-scheme: dark) AND .dark / [data-theme="dark"]
+   Zero external dependencies. Built strictly on First Principles (BC-01..BC-18).
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --anye-font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont,
+    "SF Pro Text", "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Noto Sans SC",
+    "Hiragino Sans GB", system-ui, sans-serif;
+  --anye-font-display: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "HarmonyOS Sans SC", "MiSans", "PingFang SC", "Noto Sans SC",
+    system-ui, sans-serif;
+  --anye-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* Discrete Type Scale (6 roles — keeps typographic entropy low) */
+  --anye-text-display: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  --anye-text-h1: 1.75rem;   /* 28px */
+  --anye-text-h2: 1.25rem;   /* 20px */
+  --anye-text-body: 0.9375rem; /* 15px */
+  --anye-text-sm: 0.875rem;  /* 14px */
+  --anye-text-xs: 0.75rem;   /* 12px readability floor */
+
+  /* Base-4 / 8 Spacing Scale */
+  --anye-space-1: 4px;
+  --anye-space-2: 8px;
+  --anye-space-3: 12px;
+  --anye-space-4: 16px;
+  --anye-space-5: 20px;
+  --anye-space-6: 24px;
+  --anye-space-8: 32px;
+  --anye-space-12: 48px;
+
+  /* Concentric Radii (Outer 20px - Padding 8px = Inner 12px) */
+  --anye-radius-sm: 8px;
+  --anye-radius-md: 12px;
+  --anye-radius-lg: 20px;
+  --anye-radius-pill: 9999px;
+
+  /* Motion Physics */
+  --anye-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --anye-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --anye-dur-press: 100ms;
+  --anye-dur-fast: 150ms;
+  --anye-dur-normal: 220ms;
+
+  /* Semantic Colors — Light Mode (APCA-verified >= Lc 60 on all surfaces) */
+  --anye-bg-canvas: #f5f5f7;
+  --anye-bg-surface: #ffffff;
+  --anye-bg-subtle: #efeff2;
+  --anye-bg-glass: rgba(255, 255, 255, 0.84);
+
+  --anye-ink-primary: #1d1d1f;
+  --anye-ink-secondary: #515154;
+  --anye-ink-tertiary: #5c5c61;
+  --anye-ink-on-accent: #ffffff;
+
+  --anye-border-hairline: rgba(29, 29, 31, 0.09);
+  --anye-border-control: rgba(29, 29, 31, 0.16);
+
+  --anye-accent: #0066cc;
+  --anye-accent-hover: #0055b3;
+  --anye-accent-tint: rgba(0, 102, 204, 0.10);
+
+  --anye-success-bg: rgba(21, 128, 61, 0.10);
+  --anye-success-ink: #146c35;
+  --anye-warning-bg: rgba(180, 83, 9, 0.10);
+  --anye-warning-ink: #92400e;
+  --anye-danger-bg: rgba(201, 42, 42, 0.10);
+  --anye-danger-ink: #b91c1c;
+
+  /* Dual-layer Physical Elevation (only 2 tiers — keeps shadow entropy low) */
+  --anye-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.04);
+  --anye-shadow-elevated: 0 2px 8px rgba(0, 0, 0, 0.06), 0 20px 48px rgba(0, 0, 0, 0.12);
+  --anye-highlight-glass: rgba(255, 255, 255, 0.72);
+}
+
+/* Dark Mode — Elevation gets lighter + top specular hairline */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --anye-bg-canvas: #09090b;
+    --anye-bg-surface: #161618;
+    --anye-bg-subtle: #202024;
+    --anye-bg-glass: rgba(34, 34, 38, 0.80);
+
+    --anye-ink-primary: #f5f5f7;
+    --anye-ink-secondary: #bebec6;
+    --anye-ink-tertiary: #a6a6ae;
+    --anye-ink-on-accent: #ffffff;
+
+    --anye-border-hairline: rgba(255, 255, 255, 0.11);
+    --anye-border-control: rgba(255, 255, 255, 0.20);
+
+    --anye-accent: #1e7ae6;
+    --anye-accent-hover: #358bf0;
+    --anye-accent-tint: rgba(41, 151, 255, 0.18);
+
+    --anye-success-bg: rgba(48, 209, 88, 0.14);
+    --anye-success-ink: #52df77;
+    --anye-warning-bg: rgba(255, 214, 10, 0.14);
+    --anye-warning-ink: #ffd60a;
+    --anye-danger-bg: rgba(255, 69, 58, 0.16);
+    --anye-danger-ink: #ff6961;
+
+    --anye-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --anye-shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 56px rgba(0, 0, 0, 0.55);
+    --anye-highlight-glass: rgba(255, 255, 255, 0.10);
+  }
+}
+
+:root[data-theme="dark"],
+.dark {
+  --anye-bg-canvas: #09090b;
+  --anye-bg-surface: #161618;
+  --anye-bg-subtle: #202024;
+  --anye-bg-glass: rgba(34, 34, 38, 0.80);
+
+  --anye-ink-primary: #f5f5f7;
+  --anye-ink-secondary: #bebec6;
+  --anye-ink-tertiary: #a6a6ae;
+  --anye-ink-on-accent: #ffffff;
+
+  --anye-border-hairline: rgba(255, 255, 255, 0.11);
+  --anye-border-control: rgba(255, 255, 255, 0.20);
+
+  --anye-accent: #1e7ae6;
+  --anye-accent-hover: #358bf0;
+  --anye-accent-tint: rgba(41, 151, 255, 0.18);
+
+  --anye-success-bg: rgba(48, 209, 88, 0.14);
+  --anye-success-ink: #52df77;
+  --anye-warning-bg: rgba(255, 214, 10, 0.14);
+  --anye-warning-ink: #ffd60a;
+  --anye-danger-bg: rgba(255, 69, 58, 0.16);
+  --anye-danger-ink: #ff6961;
+
+  --anye-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --anye-shadow-elevated: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 24px 56px rgba(0, 0, 0, 0.55);
+  --anye-highlight-glass: rgba(255, 255, 255, 0.10);
+}
+
+/* Base Reset & Browser Surface Polish */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--anye-font-sans);
+  background: var(--anye-bg-canvas);
+  color: var(--anye-ink-primary);
+  font-size: var(--anye-text-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--anye-accent-tint);
+  color: var(--anye-ink-primary);
+}
+:focus-visible {
+  outline: 2px solid var(--anye-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Button Primitive (44px ergonomic floor, capsule, instant press feedback)
+   -------------------------------------------------------------------------- */
+.anye-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--anye-space-2);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--anye-space-5);
+  border-radius: var(--anye-radius-pill);
+  font-family: inherit;
+  font-size: var(--anye-text-body);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform var(--anye-dur-press) var(--anye-ease-spring),
+    background-color var(--anye-dur-fast) var(--anye-ease-spring),
+    opacity var(--anye-dur-fast) var(--anye-ease-spring);
+}
+.anye-btn:active { transform: scale(0.97); }
+.anye-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.anye-btn-primary { background: var(--anye-accent); color: var(--anye-ink-on-accent); }
+.anye-btn-primary:hover:not(:disabled) { background: var(--anye-accent-hover); }
+.anye-btn-subtle { background: var(--anye-bg-subtle); color: var(--anye-ink-primary); }
+.anye-btn-subtle:hover:not(:disabled) { opacity: 0.88; }
+.anye-btn-ghost { background: transparent; color: var(--anye-ink-primary); }
+.anye-btn-ghost:hover:not(:disabled) { background: var(--anye-bg-subtle); }
+
+/* --------------------------------------------------------------------------
+   2. Concentric Card Primitive (Stationary outer hitbox + inner hover lift)
+   -------------------------------------------------------------------------- */
+.anye-card {
+  display: block;
+  border-radius: var(--anye-radius-lg);
+}
+.anye-card-surface {
+  height: 100%;
+  background: var(--anye-bg-surface);
+  border-radius: var(--anye-radius-lg);
+  padding: var(--anye-space-2);
+  box-shadow: var(--anye-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--anye-space-4);
+  transition: transform var(--anye-dur-normal) var(--anye-ease-spring);
+}
+.anye-card[data-interactive="true"]:hover .anye-card-surface {
+  transform: translateY(-2px);
+}
+/* Exact Concentricity: 20px outer - 8px padding = 12px inner */
+.anye-card-stage {
+  border-radius: var(--anye-radius-md);
+  background: var(--anye-bg-subtle);
+  padding: var(--anye-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--anye-space-3);
+}
+.anye-card-body {
+  padding: 0 var(--anye-space-4) var(--anye-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--anye-space-2);
+}
+
+/* --------------------------------------------------------------------------
+   3. Input & Form Field Primitive (16px floor prevents iOS Safari zoom)
+   -------------------------------------------------------------------------- */
+.anye-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--anye-space-2);
+}
+.anye-label {
+  font-size: var(--anye-text-sm);
+  font-weight: 500;
+  color: var(--anye-ink-primary);
+}
+.anye-input {
+  min-height: 44px;
+  padding: var(--anye-space-2) var(--anye-space-4);
+  border-radius: var(--anye-radius-md);
+  border: 1px solid var(--anye-border-control);
+  background: var(--anye-bg-canvas);
+  color: var(--anye-ink-primary);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  transition: border-color var(--anye-dur-fast) var(--anye-ease-spring);
+}
+.anye-input:focus { border-color: var(--anye-accent); }
+.anye-field-error {
+  font-size: var(--anye-text-sm);
+  color: var(--anye-danger-ink);
+}
+
+/* --------------------------------------------------------------------------
+   4. Liquid Glass Floating Navigation Bar (Controls float above content)
+   -------------------------------------------------------------------------- */
+.anye-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: var(--anye-space-4) var(--anye-space-6) 0;
+}
+.anye-nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--anye-space-2) var(--anye-space-4);
+  border-radius: var(--anye-radius-pill);
+  background: var(--anye-bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--anye-border-hairline);
+  box-shadow: inset 0 1px 0 var(--anye-highlight-glass), var(--anye-shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--anye-space-4);
+}
+
+/* --------------------------------------------------------------------------
+   5. Accessible Interruptible Dialog Primitive
+   -------------------------------------------------------------------------- */
+.anye-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--anye-space-6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--anye-dur-fast) var(--anye-ease-spring);
+}
+.anye-dialog-backdrop[hidden] { display: none; }
+.anye-dialog-backdrop[data-open="true"] { opacity: 1; pointer-events: auto; }
+.anye-dialog {
+  width: 100%;
+  max-width: 460px;
+  background: var(--anye-bg-surface);
+  border-radius: var(--anye-radius-lg);
+  padding: var(--anye-space-6);
+  box-shadow: var(--anye-shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: var(--anye-space-4);
+  transform: scale(0.96) translateY(6px);
+  transition: transform var(--anye-dur-normal) var(--anye-ease-spring);
+}
+.anye-dialog-backdrop[data-open="true"] .anye-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   6. Hairline Grouped List Primitive (Surfaces over Borders)
+   -------------------------------------------------------------------------- */
+.anye-list {
+  background: var(--anye-bg-surface);
+  border-radius: var(--anye-radius-lg);
+  box-shadow: var(--anye-shadow-card);
+  overflow: hidden;
+}
+.anye-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--anye-space-4);
+  padding: var(--anye-space-4) var(--anye-space-5);
+  min-height: 52px;
+}
+.anye-list-item + .anye-list-item {
+  border-top: 1px solid var(--anye-border-hairline);
+}
+
+/* --------------------------------------------------------------------------
+   7. Data Table Primitive (Tabular numerals, horizontal hairlines only)
+   -------------------------------------------------------------------------- */
+.anye-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--anye-bg-surface);
+  border-radius: var(--anye-radius-lg);
+  box-shadow: var(--anye-shadow-card);
+}
+.anye-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--anye-text-sm);
+}
+.anye-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--anye-ink-secondary);
+  padding: var(--anye-space-3) var(--anye-space-4);
+  border-bottom: 1px solid var(--anye-border-hairline);
+}
+.anye-table td {
+  padding: var(--anye-space-3) var(--anye-space-4);
+  border-bottom: 1px solid var(--anye-border-hairline);
+  color: var(--anye-ink-primary);
+}
+.anye-table tbody tr:last-child td { border-bottom: none; }
+.anye-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   8. Empty State Primitive (Explains why + 1 clear next action)
+   -------------------------------------------------------------------------- */
+.anye-empty {
+  background: var(--anye-bg-surface);
+  border-radius: var(--anye-radius-lg);
+  padding: var(--anye-space-12) var(--anye-space-6);
+  box-shadow: var(--anye-shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--anye-space-3);
+}
+.anye-empty p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--anye-ink-secondary);
+}
+
+/* Status Pill (always paired with icon or text — never color alone) */
+.anye-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--anye-radius-pill);
+  font-size: var(--anye-text-xs);
+  font-weight: 600;
+}
+.anye-pill-success { background: var(--anye-success-bg); color: var(--anye-success-ink); }
+.anye-pill-warning { background: var(--anye-warning-bg); color: var(--anye-warning-ink); }
+.anye-pill-danger { background: var(--anye-danger-bg); color: var(--anye-danger-ink); }
+
+/* Accessibility Fallbacks */
+@media (prefers-reduced-transparency: reduce) {
+  .anye-nav {
+    background: var(--anye-bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .anye-btn, .anye-card-surface, .anye-dialog-backdrop, .anye-dialog {
+    transition: opacity 150ms ease;
+    transform: none !important;
+  }
+}

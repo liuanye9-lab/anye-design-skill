@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 /**
- * Anye Design Skill — Gate 1 Zero-Dependency CDP Audit CLI (Node 22+).
+ * Anye Design Skill — Gate 1 Zero-Dependency CDP Audit CLI (v1.4, Node 22+).
  *
  * Usage:
  *   node scripts/anye-audit.mjs <url-or-html-file> [options]
  *
  * Options:
- *   --viewports desktop,mobile   Viewports to audit (default: desktop,mobile)
- *   --only geometry,optics,ux,motion  Subset of audit scopes
- *   --out <dir>                  Output directory for reports & evidence pack (default: .anye-audit)
- *   --no-screenshots             Skip capturing PNG evidence pack
- *   --json                       Print JSON report to stdout
- *   --help                       Show usage
+ *   --viewports desktop,mobile          Viewports to audit (default: desktop,mobile)
+ *   --only geometry,optics,ux,motion    Subset of audit scopes
+ *   --stress                            Run 4-scenario stress tests (1.4x l10n, 50ch, 200% zoom, font fallback)
+ *   --out <dir>                         Output directory for reports & evidence pack (default: .anye-audit)
+ *   --no-screenshots                    Skip capturing PNG evidence pack
+ *   --json                              Print JSON report to stdout
+ *   --help                              Show usage
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -19,6 +20,7 @@ import { join, resolve } from "node:path";
 import { launchBrowser, resolveTargetUrl } from "./lib/cdp.mjs";
 import { runDomChecks } from "./lib/checks-dom.mjs";
 import { runInteractionAndMotionChecks } from "./lib/checks-interaction.mjs";
+import { runStressChecks } from "./lib/checks-stress.mjs";
 import { buildAuditReport, formatMarkdownReport } from "./lib/reporter.mjs";
 
 const ALL_SCOPES = ["geometry", "optics", "ux", "motion"];
@@ -32,6 +34,7 @@ function parseArgs(argv) {
     target: null,
     viewports: ["desktop", "mobile"],
     scopes: [...ALL_SCOPES],
+    stress: false,
     outDir: ".anye-audit",
     screenshots: true,
     json: false,
@@ -44,6 +47,8 @@ function parseArgs(argv) {
       opts.help = true;
     } else if (arg === "--no-screenshots") {
       opts.screenshots = false;
+    } else if (arg === "--stress") {
+      opts.stress = true;
     } else if (arg === "--json") {
       opts.json = true;
     } else if (arg === "--out" && argv[i + 1]) {
@@ -64,13 +69,16 @@ function parseArgs(argv) {
 export async function runAudit(opts) {
   const startTime = Date.now();
   const resolvedUrl = resolveTargetUrl(opts.target);
-  const outRoot = resolve(opts.outDir);
+  const outRoot = resolve(opts.outDir || ".anye-audit");
   const evidenceDir = join(outRoot, "evidence");
   mkdirSync(outRoot, { recursive: true });
 
   const browser = await launchBrowser();
   const findings = [];
+  const entropy = {};
   const screenshots = {};
+  let motionTelemetry = null;
+  let stressSummary = null;
 
   try {
     for (const vpName of opts.viewports) {
@@ -87,26 +95,30 @@ export async function runAudit(opts) {
           screenshots[`${vpName}-light`] = lightShot;
         }
 
-        // Run DOM probes (Geometry, Optics, UX)
-        const domFindings = await runDomChecks(page, {
+        const lightCanvasBg = await page.evalJS(`getComputedStyle(document.body).backgroundColor`);
+
+        // Run DOM probes (Geometry, Optics, UX, Design Entropy)
+        const domRes = await runDomChecks(page, {
           viewportName: vpName,
           isMobile: vp.mobile,
           darkMode: false,
           scopes: opts.scopes,
         });
-        findings.push(...domFindings);
+        findings.push(...domRes.findings);
+        entropy[vpName] = domRes.entropy;
 
-        // Run Live Interaction & Motion probes on primary desktop viewport (or mobile if desktop skipped)
+        // Run Live Interaction & Motion probes on primary desktop viewport
         const runLiveOnThis = vpName === "desktop" || !opts.viewports.includes("desktop");
         if (runLiveOnThis) {
-          const liveFindings = await runInteractionAndMotionChecks(page, {
+          const liveRes = await runInteractionAndMotionChecks(page, {
             viewportName: vpName,
             scopes: opts.scopes,
           });
-          findings.push(...liveFindings);
+          findings.push(...liveRes.findings);
+          if (opts.scopes.includes("motion")) motionTelemetry = liveRes.telemetry;
         }
 
-        // Capture runtime console/exception errors
+        // Runtime console/exception errors
         const errs = page.getErrors();
         for (const msg of [...errs.consoleErrors, ...errs.pageExceptions].slice(0, 5)) {
           findings.push({
@@ -118,22 +130,36 @@ export async function runAudit(opts) {
           });
         }
 
-        // Desktop dark mode check (APCA dark polarity + dark screenshot)
+        // Dual Dark-Mode Probe on Desktop: supports BOTH prefers-color-scheme AND .dark / [data-theme="dark"]
         if (vpName === "desktop") {
           await page.setMedia({ darkMode: true, reducedMotion: false });
+          let darkCanvasBg = await page.evalJS(`getComputedStyle(document.body).backgroundColor`);
+
+          // If media query alone did not change theme, try class/attribute dark mode toggle
+          if (darkCanvasBg === lightCanvasBg) {
+            await page.evalJS(`(() => {
+              document.documentElement.classList.add("dark");
+              document.documentElement.setAttribute("data-theme", "dark");
+            })()`);
+            await page.evalJS(`new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))`);
+            darkCanvasBg = await page.evalJS(`getComputedStyle(document.body).backgroundColor`);
+          }
+
           if (opts.screenshots) {
             const darkShot = join(evidenceDir, "desktop-dark.png");
             await page.screenshot(darkShot, { fullPage: false });
             screenshots["desktop-dark"] = darkShot;
           }
-          if (opts.scopes.includes("optics")) {
-            const darkOptics = await runDomChecks(page, {
+
+          // Only run dark-polarity APCA if page actually entered dark mode (or already was dark)
+          if (opts.scopes.includes("optics") && darkCanvasBg !== lightCanvasBg) {
+            const darkDom = await runDomChecks(page, {
               viewportName: "desktop-dark",
               isMobile: false,
               darkMode: true,
               scopes: ["optics"],
             });
-            findings.push(...darkOptics.filter((f) => f.rule === "apca-contrast-fail"));
+            findings.push(...darkDom.findings.filter((f) => f.rule === "apca-contrast-fail"));
           }
         }
       } finally {
@@ -141,7 +167,19 @@ export async function runAudit(opts) {
       }
     }
 
-    // Generate 480px Squint-Test screenshot for Gate 3 focal check
+    // Optional 4-scenario stress test (1.4x l10n, 50ch, 200% zoom, font fallback)
+    if (opts.stress) {
+      const stressVpName = opts.viewports.includes("mobile") ? "mobile" : opts.viewports[0];
+      const stressRes = await runStressChecks(browser, {
+        resolvedUrl,
+        viewport: VIEWPORT_PRESETS[stressVpName],
+        viewportName: stressVpName,
+      });
+      findings.push(...stressRes.findings);
+      stressSummary = stressRes.summary;
+    }
+
+    // 480px Squint-Test screenshot for Gate 3 focal check
     if (opts.screenshots && opts.viewports.includes("desktop")) {
       const squintPage = await browser.openPage({ width: 480, height: 640, deviceScaleFactor: 1, mobile: false });
       try {
@@ -163,6 +201,9 @@ export async function runAudit(opts) {
     viewports: opts.viewports,
     scopes: opts.scopes,
     findings,
+    entropy,
+    motionTelemetry,
+    stressSummary,
     screenshots,
     durationMs: Date.now() - startTime,
   });
@@ -174,14 +215,15 @@ export async function runAudit(opts) {
   return { report, markdown: md, outRoot };
 }
 
-// CLI execution
-const isMain = process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+const isMain =
+  process.argv[1] &&
+  resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
 
 if (isMain) {
   try {
     const opts = parseArgs(process.argv.slice(2));
     if (opts.help || !opts.target) {
-      console.log(`Anye Design Skill — Gate 1 CDP Audit CLI
+      console.log(`Anye Design Skill — Gate 1 CDP Audit CLI (v1.4)
 
 Usage:
   node scripts/anye-audit.mjs <url-or-html-file> [options]
@@ -189,6 +231,7 @@ Usage:
 Options:
   --viewports desktop,mobile         Viewports to check (default: desktop,mobile)
   --only geometry,optics,ux,motion   Run specific scopes only
+  --stress                           Run 4-scenario stress test (1.4x l10n, 50ch, 200% zoom, font fallback)
   --out <dir>                        Report & screenshot output folder (default: .anye-audit)
   --no-screenshots                   Skip capturing evidence PNGs
   --json                             Print JSON report to stdout

@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 /**
- * Anye Design Skill — Automated First-Principles Know-How Capture & Evolution CLI (Zero Dependencies).
+ * Anye Design Skill — Self-Evolving Know-How CLI v2 (Zero Dependencies).
+ *
+ * Governance upgrades in v1.4:
+ * - Separates immutable First Principles (know-how/entries/) from Personal Taste (know-how/taste-profile.md)
+ * - Supports before/after screenshot evidence paths (--before-img / --after-img)
+ * - Automatic conflict detection against existing KH entries & core directives
+ * - 180-day decay: unreinforced active entries older than 180 days auto-demote to "stale" in DIGEST.md
  *
  * Commands:
  *   node scripts/anye-learn.mjs search <keywords>
@@ -8,11 +14,6 @@
  *   node scripts/anye-learn.mjs add --file <entry.json> [--sync] [--commit] [--push]
  *   node scripts/anye-learn.mjs reinforce <KH-xxx> --note "<case>" [--sync] [--commit] [--push]
  *   node scripts/anye-learn.mjs rebuild
- *
- * Dual-Sync:
- *   If a local `.anye-sync.json` (gitignored) or `ANYE_SKILL_REPO` env var points to a twin
- *   directory (e.g. syncing between ~/.gemini/config/skills/anye-design-skill and the Git repo),
- *   `--sync` mirrors `know-how/` automatically. `--commit` / `--push` commits & pushes in the Git repo.
  */
 
 import {
@@ -26,12 +27,7 @@ import {
 import { spawnSync } from "node:child_process";
 import { join, resolve } from "node:path";
 
-export const VALID_AXIOMS = [
-  "optics",      // 光学与感知公理
-  "cognition",   // 认知与注意力公理
-  "physics",     // 物理与人体工学公理
-  "energy",      // 能量与系统效率公理
-];
+export const VALID_AXIOMS = ["optics", "cognition", "physics", "energy"];
 
 const AXIOM_LABELS = {
   optics: "光学与感知公理",
@@ -41,6 +37,16 @@ const AXIOM_LABELS = {
 };
 
 const PROMOTION_THRESHOLD = 2;
+const STALE_DAYS = 180;
+
+// Core polarity pairs used to flag potential contradictions with immutable first principles
+const CONFLICT_PAIRS = [
+  { a: /纯黑|#000000|pure black/i, b: /柔黑|避免.*纯黑|avoid.*pure black/i, topic: "深色模式纯黑基底策略" },
+  { a: /transition:\s*all/i, b: /禁.*transition:\s*all|forbid.*transition:\s*all/i, topic: "transition: all 合成层禁令" },
+  { a: /ease-in(?!-out)/i, b: /禁.*ease-in|ease-out/i, topic: "入场缓动物理曲线" },
+  { a: /负字距|letter-spacing:\s*-0\.0[3-9]/i, b: /中文.*禁.*负字距|严禁.*负字距/i, topic: "中文标题负字距纪律" },
+  { a: /卡片套卡片|nested card/i, b: /用面不用框|严禁卡片套卡片/i, topic: "边界与卡片嵌套原则" },
+];
 
 export function getSkillRoot(customRoot) {
   if (customRoot) return resolve(customRoot);
@@ -69,10 +75,13 @@ export function slugify(text) {
   return ascii || "insight";
 }
 
-/**
- * Parse a KH-xxx Markdown file (supporting both YAML-like frontmatter and legacy KH-001 format).
- */
-export function parseEntryMarkdown(fileName, content) {
+function daysBetween(isoDateStr, nowDate = new Date()) {
+  const d = new Date(isoDateStr);
+  if (Number.isNaN(d.getTime())) return 0;
+  return Math.floor((nowDate.getTime() - d.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+export function parseEntryMarkdown(fileName, content, nowDate = new Date()) {
   const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   const meta = {};
   let body = content;
@@ -110,6 +119,11 @@ export function parseEntryMarkdown(fileName, content) {
       : (content.match(/BC-\d{2}/g) || []).filter((v, i, a) => a.indexOf(v) === i);
 
   const ruleMatch = body.match(/(?:举一反三判据|Generalization Rule)[：:\s]*\r?\n?>?\s*(.+)/i);
+  const updatedAt = meta.updatedAt || new Date().toISOString().slice(0, 10);
+  const rawStatus = meta.status || "active";
+  const ageDays = daysBetween(updatedAt, nowDate);
+  // Decay rule: active entries unreinforced for > STALE_DAYS auto-demote to stale
+  const effectiveStatus = rawStatus === "active" && ageDays > STALE_DAYS ? "stale" : rawStatus;
 
   return {
     id: meta.id || idFromFile,
@@ -119,56 +133,104 @@ export function parseEntryMarkdown(fileName, content) {
     axiom: meta.axiom || "optics",
     scope: meta.scope || "全端共性",
     occurrences: Number(meta.occurrences) || 1,
-    status: meta.status || "active",
+    status: effectiveStatus,
     automatable: Boolean(meta.automatable),
+    beforeImage: meta.beforeImage || "",
+    afterImage: meta.afterImage || "",
     generalizationRule: meta.generalizationRule || (ruleMatch ? ruleMatch[1].replace(/^\*+|\*+$/g, "").trim() : rawTitle),
-    createdAt: meta.createdAt || new Date().toISOString().slice(0, 10),
-    updatedAt: meta.updatedAt || new Date().toISOString().slice(0, 10),
+    createdAt: meta.createdAt || updatedAt,
+    updatedAt,
+    ageDays,
   };
 }
 
-export function loadAllEntries(root) {
+export function loadAllEntries(root, nowDate = new Date()) {
   const paths = getKnowHowPaths(root);
   const files = readdirSync(paths.entriesDir)
     .filter((f) => /^KH-\d+.*\.md$/i.test(f))
     .sort();
   return files.map((file) => {
     const content = readFileSync(join(paths.entriesDir, file), "utf8");
-    return parseEntryMarkdown(file, content);
+    return parseEntryMarkdown(file, content, nowDate);
   });
 }
 
-export function rebuildArtifacts(root) {
-  const paths = getKnowHowPaths(root);
-  const entries = loadAllEntries(root);
+/**
+ * Detect potential conflicts between a proposed rule and existing Core principles / KH entries.
+ */
+export function detectConflicts(root, input) {
+  const warnings = [];
+  const proposedText = `${input.title || ""} ${input.after || ""} ${input.generalizationRule || ""}`;
+  const existing = loadAllEntries(root);
 
-  // 1. Write machine-readable index.json
+  // Check against core decision card if present
+  const cardPath = join(root, "references", "DECISION-CARD.md");
+  const coreCorpus = existsSync(cardPath) ? readFileSync(cardPath, "utf8") : "";
+
+  for (const pair of CONFLICT_PAIRS) {
+    const propHitsA = pair.a.test(proposedText);
+    const propHitsB = pair.b.test(proposedText);
+    if (propHitsA && !propHitsB && coreCorpus && pair.b.test(coreCorpus)) {
+      warnings.push({
+        source: "references/DECISION-CARD.md",
+        topic: pair.topic,
+        message: `新条目关于「${pair.topic}」的建议可能与核心第一性原理冲突，请人工裁决是否属于个人品味（移入 taste-profile.md）或需修订 Core。`,
+      });
+    }
+    for (const e of existing) {
+      const eText = `${e.title} ${e.generalizationRule}`;
+      if ((propHitsA && pair.b.test(eText)) || (propHitsB && pair.a.test(eText))) {
+        warnings.push({
+          source: e.id,
+          topic: pair.topic,
+          message: `新条目与已有 ${e.id}（${e.title}）在「${pair.topic}」上方向相反，请确认是否覆盖或拆分适用场景。`,
+        });
+      }
+    }
+  }
+  return warnings;
+}
+
+export function rebuildArtifacts(root, nowDate = new Date()) {
+  const paths = getKnowHowPaths(root);
+  const entries = loadAllEntries(root, nowDate);
+
+  const activeEntries = entries.filter((e) => e.status !== "stale");
+  const staleEntries = entries.filter((e) => e.status === "stale");
+
   const indexPayload = {
-    version: "1.1.0",
-    updatedAt: new Date().toISOString(),
+    version: "1.4.0",
+    updatedAt: nowDate.toISOString(),
     promotionThreshold: PROMOTION_THRESHOLD,
+    staleAfterDays: STALE_DAYS,
     count: entries.length,
+    activeCount: activeEntries.length,
+    staleCount: staleEntries.length,
     entries,
   };
   writeFileSync(paths.indexJson, JSON.stringify(indexPayload, null, 2) + "\n", "utf8");
 
-  // 2. Write ultra-compact DIGEST.md (loaded by AI at start of design work with minimal tokens)
   const digestLines = [
     `# Anye Know-How Digest（开工速读 · 自动生成）`,
     ``,
-    `> 共沉淀 **${entries.length}** 条实战第一性原理洞察（每条一行，零噪音快速加载；详情见 \`know-how/entries/\`）。`,
+    `> 当前有效 **${activeEntries.length}** 条（已降权过期 ${staleEntries.length} 条；个人偏好见 \`know-how/taste-profile.md\`，详情见 \`know-how/entries/\`）。`,
     ``,
   ];
-  for (const e of entries) {
+  for (const e of activeEntries) {
     const badge = e.status === "ready-for-promotion" ? " [待升级 Core/Gate1]" : e.status === "promoted" ? " [已升级]" : "";
     digestLines.push(
       `- **${e.id}** (${e.bc.join(", ")} · ${e.scope} · ×${e.occurrences}${badge})：${e.generalizationRule}`
     );
   }
+  if (staleEntries.length > 0) {
+    digestLines.push(``, `### 已降权（> ${STALE_DAYS} 天未复现）`, ``);
+    for (const e of staleEntries) {
+      digestLines.push(`- ~~${e.id}~~ (${e.bc.join(", ")} · ${e.updatedAt})：${e.generalizationRule}`);
+    }
+  }
   digestLines.push("");
   writeFileSync(paths.digestMd, digestLines.join("\n"), "utf8");
 
-  // 3. Rebuild table section in know-how/README.md
   const tableLines = [
     `<!-- AUTO-GENERATED-INDEX:START -->`,
     `| ID | 标题 | 关联 \`BC\` | 元公理 | 复现 | 状态 |`,
@@ -180,7 +242,9 @@ export function rebuildArtifacts(root) {
         ? "已升级至 Core/Gate1"
         : e.status === "ready-for-promotion"
           ? "待升级（复现 ≥ 2）"
-          : "实战沉淀中";
+          : e.status === "stale"
+            ? "已过期降权（>180天）"
+            : "实战沉淀中";
     tableLines.push(
       `| [${e.id}](./entries/${e.file}) | ${e.title} | ${e.bc.join(", ")} | ${AXIOM_LABELS[e.axiom] || e.axiom} | ×${e.occurrences} | ${statusLabel} |`
     );
@@ -237,6 +301,7 @@ export function addEntry(root, input) {
     throw new Error(`Invalid axiom "${input.axiom}". Must be one of: ${VALID_AXIOMS.join(", ")}`);
   }
 
+  const conflictWarnings = detectConflicts(root, input);
   const paths = getKnowHowPaths(root);
   const existing = loadAllEntries(root);
   const maxNum = existing.reduce((max, e) => {
@@ -247,10 +312,23 @@ export function addEntry(root, input) {
   const id = `KH-${String(maxNum + 1).padStart(3, "0")}`;
   const slug = slugify(input.slug || input.title);
   const fileName = `${id}-${slug}.md`;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = input.createdAt || new Date().toISOString().slice(0, 10);
   const bcArr = Array.isArray(input.bc) ? input.bc : [String(input.bc)];
   const scope = input.scope || "全端共性";
   const automatable = Boolean(input.automatable);
+  const beforeImage = input.beforeImage || "";
+  const afterImage = input.afterImage || "";
+
+  const evidenceSection =
+    beforeImage || afterImage
+      ? [
+          ``,
+          `## 视觉证据（改前 vs 改后截图）`,
+          ``,
+          beforeImage ? `- **改前截图**：\`${beforeImage}\`` : "",
+          afterImage ? `- **改后截图**：\`${afterImage}\`` : "",
+        ].filter(Boolean)
+      : [];
 
   const md = [
     `---`,
@@ -262,6 +340,8 @@ export function addEntry(root, input) {
     `occurrences: 1`,
     `status: active`,
     `automatable: ${automatable}`,
+    `beforeImage: "${String(beforeImage).replace(/"/g, '\\"')}"`,
+    `afterImage: "${String(afterImage).replace(/"/g, '\\"')}"`,
     `generalizationRule: "${String(input.generalizationRule).replace(/"/g, '\\"')}"`,
     `createdAt: ${today}`,
     `updatedAt: ${today}`,
@@ -282,6 +362,7 @@ export function addEntry(root, input) {
     ``,
     `- **改前（Bad）**：${input.before || "未记录具体代码"}`,
     `- **改后（Good）**：${input.after || "已按第一性原理修正"}`,
+    ...evidenceSection,
     ``,
     `## 3. 第一性原理归因（为什么这样才和谐）`,
     ``,
@@ -305,7 +386,7 @@ export function addEntry(root, input) {
   writeFileSync(fullPath, md, "utf8");
   rebuildArtifacts(root);
 
-  return { id, fileName, fullPath };
+  return { id, fileName, fullPath, conflictWarnings };
 }
 
 export function reinforceEntry(root, id, { note, context } = {}) {
@@ -332,25 +413,6 @@ export function reinforceEntry(root, id, { note, context } = {}) {
       .replace(/^occurrences:\s*\d+/m, `occurrences: ${nextCount}`)
       .replace(/^status:\s*.+$/m, `status: ${nextStatus}`)
       .replace(/^updatedAt:\s*.+$/m, `updatedAt: ${today}`);
-  } else {
-    // Upgrade legacy file without frontmatter
-    const fm = [
-      `---`,
-      `id: ${target.id}`,
-      `title: "${target.title.replace(/"/g, '\\"')}"`,
-      `bc: [${target.bc.join(", ")}]`,
-      `axiom: ${target.axiom}`,
-      `scope: "${target.scope.replace(/"/g, '\\"')}"`,
-      `occurrences: ${nextCount}`,
-      `status: ${nextStatus}`,
-      `automatable: ${target.automatable}`,
-      `generalizationRule: "${target.generalizationRule.replace(/"/g, '\\"')}"`,
-      `createdAt: ${target.createdAt}`,
-      `updatedAt: ${today}`,
-      `---`,
-      ``,
-    ].join("\n");
-    content = fm + content;
   }
 
   const logLine = `- **${today}**（复现 ×${nextCount}${context ? ` · ${context}` : ""}）：${note || "同类问题再次复现"}`;
@@ -372,10 +434,6 @@ export function reinforceEntry(root, id, { note, context } = {}) {
   };
 }
 
-/**
- * Mirror `know-how/` to configured twin directories (e.g., global Antigravity skill <-> Git source repo),
- * and optionally commit & push inside the Git repository.
- */
 export function syncKnowHow(root, { commit = false, push = false, commitMessage } = {}) {
   const targets = new Set();
   const syncConfigPath = join(root, ".anye-sync.json");
@@ -421,20 +479,20 @@ export function syncKnowHow(root, { commit = false, push = false, commitMessage 
   return { synced, gitResult };
 }
 
-// --- CLI Entry ---
 function parseCli(argv) {
   const [cmd, ...rest] = argv;
-  const flags = { sync: false, commit: false, push: false, json: false };
+  const flags = { sync: false, commit: false, push: false };
   const positional = [];
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
     if (a === "--sync") flags.sync = true;
     else if (a === "--commit") flags.commit = true;
     else if (a === "--push") { flags.commit = true; flags.push = true; }
-    else if (a === "--json") flags.json = true;
     else if (a === "--file" && rest[i + 1]) flags.file = rest[++i];
     else if (a === "--note" && rest[i + 1]) flags.note = rest[++i];
     else if (a === "--context" && rest[i + 1]) flags.context = rest[++i];
+    else if (a === "--before-img" && rest[i + 1]) flags.beforeImage = rest[++i];
+    else if (a === "--after-img" && rest[i + 1]) flags.afterImage = rest[++i];
     else if (a === "--root" && rest[i + 1]) flags.root = rest[++i];
     else if (a === "--message" && rest[i + 1]) flags.message = rest[++i];
     else positional.push(a);
@@ -452,21 +510,20 @@ if (isMain) {
     const root = getSkillRoot(flags.root);
 
     if (!cmd || cmd === "--help" || cmd === "-h") {
-      console.log(`Anye Know-How Auto-Capture CLI
+      console.log(`Anye Know-How Auto-Capture CLI v2
 
 Commands:
-  search <keywords>                                Find related existing KH-xxx entries
-  digest                                           Print compact Know-How Digest
-  add --file <payload.json> [--sync] [--commit] [--push]
+  search <keywords>
+  digest
+  add --file <payload.json> [--before-img <png>] [--after-img <png>] [--sync] [--commit] [--push]
   reinforce <KH-xxx> --note "<case>" [--sync] [--commit] [--push]
-  rebuild                                          Rebuild index.json, DIGEST.md, and README table
+  rebuild
 `);
       process.exit(0);
     }
 
     if (cmd === "search") {
-      const results = searchEntries(root, positional.join(" "));
-      console.log(JSON.stringify(results, null, 2));
+      console.log(JSON.stringify(searchEntries(root, positional.join(" ")), null, 2));
     } else if (cmd === "digest") {
       rebuildArtifacts(root);
       console.log(readFileSync(join(root, "know-how", "DIGEST.md"), "utf8"));
@@ -476,6 +533,8 @@ Commands:
     } else if (cmd === "add") {
       if (!flags.file) throw new Error("Missing --file <payload.json>");
       const payload = JSON.parse(readFileSync(resolve(flags.file), "utf8"));
+      if (flags.beforeImage) payload.beforeImage = flags.beforeImage;
+      if (flags.afterImage) payload.afterImage = flags.afterImage;
       const created = addEntry(root, payload);
       const syncOut = flags.sync || flags.commit || flags.push
         ? syncKnowHow(root, { commit: flags.commit, push: flags.push, commitMessage: flags.message || `chore(know-how): capture ${created.id} ${payload.title}` })

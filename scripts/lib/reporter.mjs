@@ -1,5 +1,5 @@
 /**
- * Anye Bad-Case Taxonomy Mapper & Report Formatter (JSON + Markdown).
+ * Anye Bad-Case Pathology Mapper, Weighted Health Scorer, Design Entropy Dashboard & Formatter.
  */
 
 export const BC_CATALOG = {
@@ -23,8 +23,40 @@ export const BC_CATALOG = {
   "BC-18": { name: "渲染重排与静默能耗空转", domain: "Motion", principle: "合成层管线 + 零空转纪律" },
 };
 
-export function buildAuditReport({ target, resolvedUrl, viewports, scopes, findings, screenshots, durationMs }) {
-  // Deduplicate identical findings across passes
+const P0_CRITICAL_RULES = new Set([
+  "horizontal-overflow",
+  "text-clipped",
+  "broken-image",
+  "runtime-error",
+  "scroll-lock-leak",
+  "overlay-spam-lockup",
+  "dialog-escape-failed",
+  "scroll-flash-replay",
+]);
+
+function classifyPriority(finding) {
+  if (finding.severity !== "ERROR") return "P2";
+  if (P0_CRITICAL_RULES.has(finding.rule)) return "P0";
+  if (finding.rule === "apca-contrast-fail") {
+    const m = String(finding.message || "").match(/\|Lc\|=([0-9.]+)/);
+    if (m && parseFloat(m[1]) < 45) return "P0";
+    return "P1";
+  }
+  return "P1";
+}
+
+export function buildAuditReport({
+  target,
+  resolvedUrl,
+  viewports,
+  scopes,
+  findings,
+  entropy = {},
+  motionTelemetry = null,
+  stressSummary = null,
+  screenshots = {},
+  durationMs,
+}) {
   const seen = new Set();
   const deduped = [];
   for (const f of findings) {
@@ -32,25 +64,43 @@ export function buildAuditReport({ target, resolvedUrl, viewports, scopes, findi
     if (seen.has(key)) continue;
     seen.add(key);
     const meta = BC_CATALOG[f.bc] || { name: "未分类", domain: "General", principle: "" };
+    const priority = classifyPriority(f);
     deduped.push({
       ...f,
-      priority: f.severity === "ERROR" ? "P0" : "P2",
+      priority,
       bcName: meta.name,
       domain: meta.domain,
       principle: meta.principle,
     });
   }
 
-  // Sort: ERROR first, then by BC code
+  const order = { P0: 0, P1: 1, P2: 2 };
   deduped.sort((a, b) => {
-    if (a.severity !== b.severity) return a.severity === "ERROR" ? -1 : 1;
+    if (order[a.priority] !== order[b.priority]) return order[a.priority] - order[b.priority];
     return (a.bc || "").localeCompare(b.bc || "");
   });
 
   const errorCount = deduped.filter((f) => f.severity === "ERROR").length;
   const warnCount = deduped.filter((f) => f.severity === "WARN").length;
+  const p0Count = deduped.filter((f) => f.priority === "P0").length;
+  const p1Count = deduped.filter((f) => f.priority === "P1").length;
+  const p2Count = deduped.filter((f) => f.priority === "P2").length;
+
+  // Weighted Health Score (0-100) grouped by unique (rule + viewport) so one noisy loop doesn't unfairly nuke the score
+  const rulePenaltyMap = new Map();
+  for (const f of deduped) {
+    const bucket = `${f.rule}|${f.viewport}`;
+    const base = f.priority === "P0" ? 18 : f.priority === "P1" ? 8 : 2;
+    const prev = rulePenaltyMap.get(bucket) || 0;
+    // Diminishing penalty for repeated instances of the same rule in the same viewport
+    rulePenaltyMap.set(bucket, Math.min(base * 1.6, prev + (prev === 0 ? base : base * 0.25)));
+  }
+  const totalPenalty = [...rulePenaltyMap.values()].reduce((s, v) => s + v, 0);
+  const healthScore = Math.max(0, Math.round(100 - totalPenalty));
+
   const passed = errorCount === 0;
-  const scoreCap = errorCount > 0 ? 4 : 10;
+  // Continuous severity-aware Gate 3 score cap (replaces blunt binary 4-point hammer)
+  const scoreCap = p0Count > 0 ? 5 : p1Count > 0 ? 7 : 10;
 
   const byBc = {};
   for (const f of deduped) {
@@ -63,7 +113,7 @@ export function buildAuditReport({ target, resolvedUrl, viewports, scopes, findi
 
   return {
     tool: "anye-audit",
-    version: "1.0.0",
+    version: "1.4.0",
     timestamp: new Date().toISOString(),
     target,
     resolvedUrl,
@@ -73,29 +123,73 @@ export function buildAuditReport({ target, resolvedUrl, viewports, scopes, findi
     summary: {
       passed,
       exitCode: passed ? 0 : 1,
+      healthScore,
       errorCount,
       warnCount,
+      p0Count,
+      p1Count,
+      p2Count,
       scoreCap,
       triggeredBadCases: Object.values(byBc),
     },
+    entropy,
+    motionTelemetry,
+    stressSummary,
     screenshots,
     findings: deduped,
   };
 }
 
 export function formatMarkdownReport(report) {
-  const { summary, findings, screenshots } = report;
-  const statusBadge = summary.passed ? "PASS (Gate 1 Cleared)" : "BLOCKED (Gate 1 Failed — Score Capped <= 4/10)";
+  const { summary, findings, entropy, motionTelemetry, stressSummary, screenshots } = report;
+  const statusBadge = summary.passed
+    ? `PASS (Gate 1 Cleared · Health ${summary.healthScore}/100)`
+    : `BLOCKED (Health ${summary.healthScore}/100 · P0:${summary.p0Count} P1:${summary.p1Count} · Score Cap <= ${summary.scoreCap}/10)`;
 
   const lines = [
     `# Anye Gate 1 Audit Report`,
     ``,
     `- **Status**: ${statusBadge}`,
     `- **Target**: \`${report.target}\``,
-    `- **Summary**: \`ERROR ${summary.errorCount}\` · \`WARN ${summary.warnCount}\` · Duration \`${report.durationMs}ms\``,
-    `- **Score Cap for Gate 3**: \`${summary.scoreCap} / 10\``,
+    `- **Summary**: \`Health ${summary.healthScore}/100\` · \`ERROR ${summary.errorCount} (P0:${summary.p0Count}, P1:${summary.p1Count})\` · \`WARN ${summary.warnCount}\` · \`${report.durationMs}ms\``,
+    `- **Recommended Gate 3 Score Cap**: \`${summary.scoreCap} / 10\``,
     ``,
   ];
+
+  // Design Entropy Dashboard
+  const entEntries = Object.entries(entropy || {});
+  if (entEntries.length > 0) {
+    lines.push(`## Design Entropy (Visual Unity Telemetry)`);
+    lines.push(``);
+    lines.push(`| Viewport | Font Sizes (<=7) | Colors (<=14) | Radii (<=4) | Shadows (<=3) | Spacings (<=10) | Text Left Axes (<=6) |`);
+    lines.push(`| --- | :---: | :---: | :---: | :---: | :---: | :---: |`);
+    for (const [vp, e] of entEntries) {
+      lines.push(
+        `| ${vp} | ${e.distinctFontSizes} | ${e.distinctColors} | ${e.distinctRadii} | ${e.distinctShadows} | ${e.distinctSpacings} | ${e.textLeftAxes} |`
+      );
+    }
+    lines.push(``);
+  }
+
+  if (motionTelemetry) {
+    lines.push(`## Runtime Motion & Performance Telemetry`);
+    lines.push(``);
+    lines.push(
+      `- **CLS (Cumulative Layout Shift)**: \`${motionTelemetry.cls}\` · **Long Tasks (>50ms)**: \`${motionTelemetry.longTasks}\` · **Captured Web Animations**: \`${motionTelemetry.capturedAnimations}\``
+    );
+    lines.push(``);
+  }
+
+  if (stressSummary) {
+    lines.push(`## Automated Stress Test Summary`);
+    lines.push(``);
+    lines.push(`| Scenario | Overflow | Clipped Text | Status |`);
+    lines.push(`| --- | :---: | :---: | :---: |`);
+    for (const s of stressSummary) {
+      lines.push(`| ${s.scenario} | ${s.overflow ? "FAIL" : "OK"} | ${s.clippedCount} | ${s.passed ? "PASS" : "FAIL"} |`);
+    }
+    lines.push(``);
+  }
 
   if (summary.triggeredBadCases.length > 0) {
     lines.push(`## Triggered First-Principles Bad Cases`);
@@ -111,11 +205,11 @@ export function formatMarkdownReport(report) {
   lines.push(`## Detailed Findings`);
   lines.push(``);
   if (findings.length === 0) {
-    lines.push(`No Gate 1 engineering, optical, geometric, or motion violations detected. Proceed to Gate 2 (UX Protocol) and Gate 3 (Visual Blind Review).`);
+    lines.push(`No Gate 1 engineering, optical, geometric, entropy, or motion violations detected. Proceed to Gate 2 & Independent Pairwise Gate 3 Review.`);
   } else {
     for (const f of findings) {
       const loc = f.selector ? ` \`${f.selector}\`` : "";
-      lines.push(`- **[${f.severity}][${f.bc} ${f.bcName}]** (${f.viewport}${loc}) — ${f.message}`);
+      lines.push(`- **[${f.priority}/${f.severity}][${f.bc} ${f.bcName}]** (${f.viewport}${loc}) — ${f.message}`);
     }
   }
   lines.push(``);

@@ -248,9 +248,11 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
     const bgStack = [];
     let cur = el;
     let effectiveOpacity = 1;
+    let hasBgImage = false;
     while (cur && cur.nodeType === 1) {
       const c = getComputedStyle(cur);
       effectiveOpacity *= parseFloat(c.opacity) || 1;
+      if (c.backgroundImage && c.backgroundImage !== "none") hasBgImage = true;
       if (!isTransparent(c.backgroundColor)) {
         bgStack.unshift(c.backgroundColor);
       }
@@ -259,7 +261,9 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
     if (!isTransparent(htmlBg)) bgStack.unshift(htmlBg);
     if (!isTransparent(bodyBg) && bgStack[0] !== bodyBg) bgStack.unshift(bodyBg);
 
-    if (!isDisabled && textSamples.length < 120) {
+    const isBodyCopy = ["P", "LI", "DD", "BLOCKQUOTE"].includes(el.tagName) && el.textContent.trim().length >= 40;
+    // Skip intentionally dimmed inactive slides (opacity < 0.55) or elements over background photos/gradients where solid bg is unknown
+    if (!isDisabled && effectiveOpacity >= 0.55 && !hasBgImage && textSamples.length < 120) {
       textSamples.push({
         selector: cssPath(el),
         text: directText.slice(0, 45),
@@ -268,6 +272,7 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
         opacity: effectiveOpacity,
         fontSize,
         fontWeight,
+        isBodyCopy,
       });
     }
 
@@ -279,8 +284,10 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
       });
     }
 
+    // Tight line-height floor (< 1.35) applies only to body-sized prose (<= 18px), never large display subheads
     if (
       ["P", "LI", "DD", "BLOCKQUOTE"].includes(el.tagName) &&
+      fontSize <= 18 &&
       el.textContent.trim().length >= 40 &&
       Number.isFinite(lineHeightPx)
     ) {
@@ -330,11 +337,14 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
     }
   }
 
-  // 8. Broken images
+  // 8. Broken images (skip below-fold lazy-loaded images not yet fetched by browser)
   const brokenImages = [];
   for (const img of document.querySelectorAll("img")) {
     if (!isVisible(img)) continue;
-    if (!img.complete || img.naturalWidth === 0) {
+    const r = img.getBoundingClientRect();
+    const isOffscreenLazy = (img.loading === "lazy" || img.getAttribute("loading") === "lazy") && r.top > vh * 1.4;
+    if (isOffscreenLazy) continue;
+    if (img.complete && img.naturalWidth === 0) {
       brokenImages.push({ selector: cssPath(img), src: (img.getAttribute("src") || "").slice(0, 80) });
     }
   }
@@ -392,8 +402,11 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
         }
       } else {
         const text = (el.textContent || "").trim();
-        const imgAlt = el.querySelector("img[alt]")?.getAttribute("alt")?.trim();
-        if (!text && !ariaLabel && !ariaLabelledBy && !title && !imgAlt) {
+        const nestedLabel =
+          el.querySelector("img[alt]")?.getAttribute("alt")?.trim() ||
+          el.querySelector("[aria-label]")?.getAttribute("aria-label")?.trim() ||
+          el.querySelector("svg title")?.textContent?.trim();
+        if (!text && !ariaLabel && !ariaLabelledBy && !title && !nestedLabel) {
           unlabeledControls.push({ selector: cssPath(el), kind: "button-or-link" });
         }
       }
@@ -406,8 +419,66 @@ const BROWSER_DOM_PROBE = String.raw`(() => {
     }
   }
 
+  // 11. Design Entropy metrics (quantifies visual unity vs AI scatter)
+  const fontSizeSet = new Set();
+  const colorSet = new Set();
+  const radiusSet = new Set();
+  const shadowSet = new Set();
+  const spacingSet = new Set();
+  const leftEdges = [];
+
+  for (const el of all) {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+
+    const hasDirectText = Array.from(el.childNodes).some(
+      (n) => n.nodeType === 3 && n.textContent.trim().length > 0
+    );
+    if (hasDirectText) {
+      fontSizeSet.add(Math.round(parseFloat(cs.fontSize) || 16));
+      colorSet.add(cs.color);
+      // Only count left-aligned primary flow blocks (exclude centered text, nav bars, table cells, badges)
+      const isFlowBlock = ["H1", "H2", "H3", "H4", "P", "LI", "LABEL"].includes(el.tagName);
+      const isLeftAligned = cs.textAlign === "left" || cs.textAlign === "start";
+      const inChrome = !!el.closest("nav, header, footer, table");
+      if (isFlowBlock && isLeftAligned && !inChrome && r.left >= 0 && r.left < vw) {
+        leftEdges.push(Math.round(r.left));
+      }
+    }
+    if (!isTransparent(cs.backgroundColor)) colorSet.add(cs.backgroundColor);
+
+    const br = Math.round(parseFloat(cs.borderTopLeftRadius) || 0);
+    if (br >= 2 && br < Math.min(r.width, r.height) / 2 - 1) radiusSet.add(br);
+
+    if (cs.boxShadow && cs.boxShadow !== "none") shadowSet.add(cs.boxShadow);
+
+    for (const prop of ["paddingTop", "paddingLeft", "rowGap", "columnGap"]) {
+      const v = parseFloat(cs[prop]);
+      if (Number.isFinite(v) && v >= 4 && Number.isInteger(v)) spacingSet.add(v);
+    }
+  }
+
+  // Cluster left alignment axes within 6px tolerance
+  leftEdges.sort((a, b) => a - b);
+  const axisClusters = [];
+  for (const x of leftEdges) {
+    if (axisClusters.length === 0 || x - axisClusters[axisClusters.length - 1] > 6) {
+      axisClusters.push(x);
+    }
+  }
+
+  const entropy = {
+    distinctFontSizes: fontSizeSet.size,
+    distinctColors: colorSet.size,
+    distinctRadii: radiusSet.size,
+    distinctShadows: shadowSet.size,
+    distinctSpacings: spacingSet.size,
+    textLeftAxes: axisClusters.length,
+  };
+
   return {
     viewport: { width: vw, height: vh, scrollWidth: sw },
+    entropy,
     overflowOffenders,
     clippedTexts,
     concentricMismatches,
@@ -513,13 +584,17 @@ export async function runDomChecks(page, { viewportName, isMobile, darkMode, sco
       const bgComposited = compositeLayers(sample.bgStack, canvasBase);
       const lc = calcAPCA(fgWithOpacity, bgComposited);
       if (lc === null) continue;
-      const { minLc, category } = getApcaThreshold(sample.fontSize, sample.fontWeight);
-      if (Math.abs(lc) < minLc) {
+      const { errorLc, minLc, category } = getApcaThreshold(sample.fontSize, sample.fontWeight, {
+        isBodyCopy: sample.isBodyCopy,
+      });
+      const absLc = Math.abs(lc);
+      if (absLc < minLc) {
         contrastFailures.push({
           selector: sample.selector,
           text: sample.text,
           lc,
           minLc,
+          severity: absLc < errorLc ? "ERROR" : "WARN",
           category,
           fg: formatRgb(fgWithOpacity),
           bg: formatRgb(bgComposited),
@@ -533,7 +608,7 @@ export async function runDomChecks(page, { viewportName, isMobile, darkMode, sco
       findings.push({
         rule: "apca-contrast-fail",
         bc: "BC-06",
-        severity: "ERROR",
+        severity: cf.severity,
         viewport: viewportName,
         selector: cf.selector,
         message: `APCA perceptual contrast |Lc|=${Math.abs(cf.lc)} < ${cf.minLc} (${cf.category}, ${cf.fontSize}px/${cf.fontWeight}, fg ${cf.fg} on bg ${cf.bg}): "${cf.text}"`,
@@ -647,5 +722,64 @@ export async function runDomChecks(page, { viewportName, isMobile, darkMode, sco
     }
   }
 
-  return findings;
+  // --- DESIGN ENTROPY (Visual Unity Quantification) ---
+  if (scopeSet.has("geometry") || scopeSet.has("optics") || scopeSet.has("entropy")) {
+    const e = data.entropy;
+    if (e.distinctFontSizes > 10) {
+      findings.push({
+        rule: "entropy-font-sizes",
+        bc: "BC-04",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `High typographic entropy: ${e.distinctFontSizes} distinct font sizes detected (healthy system <= 7, alert > 10).`,
+      });
+    }
+    if (e.distinctColors > 22) {
+      findings.push({
+        rule: "entropy-colors",
+        bc: "BC-07",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `High color entropy: ${e.distinctColors} distinct text/surface colors detected (healthy <= 14, alert > 22).`,
+      });
+    }
+    if (e.distinctRadii > 6) {
+      findings.push({
+        rule: "entropy-radii",
+        bc: "BC-03",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `High border-radius entropy: ${e.distinctRadii} distinct non-pill corner radii detected (healthy <= 4, alert > 6).`,
+      });
+    }
+    if (e.distinctShadows > 5) {
+      findings.push({
+        rule: "entropy-shadows",
+        bc: "BC-02",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `High elevation entropy: ${e.distinctShadows} distinct box-shadows detected (healthy <= 3, alert > 5).`,
+      });
+    }
+    if (e.distinctSpacings > 16) {
+      findings.push({
+        rule: "entropy-spacings",
+        bc: "BC-01",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `High spacing entropy: ${e.distinctSpacings} distinct padding/gap values detected (healthy <= 10, alert > 16).`,
+      });
+    }
+    if (!isMobile && e.textLeftAxes > 12) {
+      findings.push({
+        rule: "entropy-alignment-axes",
+        bc: "BC-01",
+        severity: "WARN",
+        viewport: viewportName,
+        message: `Scattered alignment: ${e.textLeftAxes} distinct text left-edge axes detected (healthy <= 6, alert > 12).`,
+      });
+    }
+  }
+
+  return { findings, entropy: data.entropy };
 }

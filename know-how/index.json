@@ -1,8 +1,11 @@
 {
-  "version": "1.1.0",
-  "updatedAt": "2026-12-26T04:09:56.141Z",
+  "version": "1.4.0",
+  "updatedAt": "2026-12-26T05:00:52.685Z",
   "promotionThreshold": 2,
+  "staleAfterDays": 180,
   "count": 1,
+  "activeCount": 1,
+  "staleCount": 0,
   "entries": [
     {
       "id": "KH-001",
@@ -17,9 +20,12 @@
       "occurrences": 2,
       "status": "promoted",
       "automatable": true,
+      "beforeImage": "",
+      "afterImage": "",
       "generalizationRule": "父容器用 gap 管兄弟间距且子项绝不叠 margin；计算真实视觉净空须计入字体半行距；中文展示标题严禁硬套英文负字距。",
       "createdAt": "2026-12-26",
-      "updatedAt": "2026-12-26"
+      "updatedAt": "2026-12-26",
+      "ageDays": 0
     }
   ]
 }

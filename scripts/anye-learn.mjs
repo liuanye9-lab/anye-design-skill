@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * Anye Design Skill — Self-Evolving Know-How CLI v2 (Zero Dependencies).
  *
@@ -502,7 +503,7 @@ function parseCli(argv) {
 
 const isMain =
   process.argv[1] &&
-  resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+  resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
   try {

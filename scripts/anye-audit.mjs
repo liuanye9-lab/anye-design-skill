@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * Anye Design Skill — Gate 1 Zero-Dependency CDP Audit CLI (v1.4, Node 22+).
  *
@@ -217,7 +218,7 @@ export async function runAudit(opts) {
 
 const isMain =
   process.argv[1] &&
-  resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+  resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
   try {

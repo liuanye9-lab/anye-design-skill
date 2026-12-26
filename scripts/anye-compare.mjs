@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 /**
  * Anye Pairwise Side-by-Side Comparison Hub Generator (Zero Dependencies).
  * Generates a self-contained offline HTML page comparing 2–3 audit directories
@@ -119,7 +120,7 @@ export function buildComparisonHtml(dirs, { labels = [], title = "Anye Pairwise 
 
 const isMain =
   process.argv[1] &&
-  resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+  resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
   try {

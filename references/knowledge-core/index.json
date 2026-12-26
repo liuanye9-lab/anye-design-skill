@@ -1,0 +1,467 @@
+{
+  "version": "0.1",
+  "status": "candidate; not proven minimal",
+  "source_ledger": "SOURCES.md",
+  "validation": "VALIDATION.md",
+  "foundations": [
+    {
+      "id": "C1",
+      "name": "目的与情境",
+      "doc": "README.md"
+    },
+    {
+      "id": "C2",
+      "name": "有限注意与感知组织",
+      "doc": "README.md"
+    },
+    {
+      "id": "C3",
+      "name": "意义与已有认知",
+      "doc": "README.md"
+    },
+    {
+      "id": "C4",
+      "name": "行动与时间",
+      "doc": "README.md"
+    },
+    {
+      "id": "C5",
+      "name": "反馈与约束",
+      "doc": "README.md"
+    }
+  ],
+  "units": [
+    {
+      "id": "UI01",
+      "name": "视觉层级与图底",
+      "branch": "UI",
+      "doc": "UI.md",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "prerequisites": [
+        "C1",
+        "C2"
+      ],
+      "retrieval": [
+        "视觉焦点",
+        "hierarchy",
+        "figure ground"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UI02",
+      "name": "空间组织与视觉分组",
+      "branch": "UI",
+      "doc": "UI.md",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "prerequisites": [
+        "C2"
+      ],
+      "retrieval": [
+        "间距",
+        "proximity",
+        "spacing",
+        "alignment"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UI03",
+      "name": "信息排版与光学阅读",
+      "branch": "UI",
+      "doc": "UI.md",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "prerequisites": [
+        "C2",
+        "C3"
+      ],
+      "retrieval": [
+        "排版",
+        "typography",
+        "optical alignment"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UI04",
+      "name": "形式、几何与光学一致性",
+      "branch": "UI",
+      "doc": "UI.md",
+      "source_ids": [
+        "S01",
+        "S03"
+      ],
+      "prerequisites": [
+        "C2"
+      ],
+      "retrieval": [
+        "圆角",
+        "capsule",
+        "curvature",
+        "geometry"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UI05",
+      "name": "视觉编码与表现精度",
+      "branch": "UI",
+      "doc": "UI.md",
+      "source_ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "prerequisites": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "retrieval": [
+        "主体",
+        "裁剪",
+        "visual encoding",
+        "representation"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UX01",
+      "name": "目的、任务与情境",
+      "branch": "UX",
+      "doc": "UX.md",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S07",
+        "S08"
+      ],
+      "prerequisites": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "retrieval": [
+        "用户任务",
+        "task analysis",
+        "context"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UX02",
+      "name": "心智模型、可供性与示能信号",
+      "branch": "UX",
+      "doc": "UX.md",
+      "source_ids": [
+        "S06",
+        "S07",
+        "S08"
+      ],
+      "prerequisites": [
+        "C3",
+        "C4"
+      ],
+      "retrieval": [
+        "mental model",
+        "affordance",
+        "signifier",
+        "mapping"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UX03",
+      "name": "信息架构与行动成本",
+      "branch": "UX",
+      "doc": "UX.md",
+      "source_ids": [
+        "S02",
+        "S04",
+        "S07",
+        "S08"
+      ],
+      "prerequisites": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "retrieval": [
+        "信息架构",
+        "navigation",
+        "recognition",
+        "cognitive load"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UX04",
+      "name": "状态、反馈与恢复",
+      "branch": "UX",
+      "doc": "UX.md",
+      "source_ids": [
+        "S06",
+        "S08"
+      ],
+      "prerequisites": [
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "retrieval": [
+        "反馈",
+        "state",
+        "error recovery",
+        "constraints"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "UX05",
+      "name": "可用性、包容性与人本验证",
+      "branch": "UX",
+      "doc": "UX.md",
+      "source_ids": [
+        "S02",
+        "S06",
+        "S07",
+        "S08"
+      ],
+      "prerequisites": [
+        "C1",
+        "C5"
+      ],
+      "retrieval": [
+        "usability",
+        "accessibility",
+        "user testing"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "M01",
+      "name": "动效目的与语义",
+      "branch": "Motion",
+      "doc": "MOTION.md",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "prerequisites": [
+        "C1",
+        "C4"
+      ],
+      "retrieval": [
+        "动效",
+        "meaningful motion",
+        "animation purpose"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "M02",
+      "name": "时间、位移与缓动",
+      "branch": "Motion",
+      "doc": "MOTION.md",
+      "source_ids": [
+        "S09",
+        "S11"
+      ],
+      "prerequisites": [
+        "C2",
+        "C4"
+      ],
+      "retrieval": [
+        "timing",
+        "spacing",
+        "easing",
+        "velocity"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "M03",
+      "name": "对象一致性与空间连续",
+      "branch": "Motion",
+      "doc": "MOTION.md",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S10"
+      ],
+      "prerequisites": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "retrieval": [
+        "continuity",
+        "shared element",
+        "对象连续"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "M04",
+      "name": "因果、主次与编排",
+      "branch": "Motion",
+      "doc": "MOTION.md",
+      "source_ids": [
+        "S10",
+        "S11"
+      ],
+      "prerequisites": [
+        "C1",
+        "C2",
+        "C4"
+      ],
+      "retrieval": [
+        "staging",
+        "choreography",
+        "causality"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "M05",
+      "name": "响应、打断、控制与可达性",
+      "branch": "Motion",
+      "doc": "MOTION.md",
+      "source_ids": [
+        "S11",
+        "S12"
+      ],
+      "prerequisites": [
+        "C4",
+        "C5"
+      ],
+      "retrieval": [
+        "interruption",
+        "reduced motion",
+        "responsiveness"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "P01",
+      "name": "受众、需求与定位",
+      "branch": "Promotion",
+      "doc": "PROMOTION.md",
+      "source_ids": [
+        "S13",
+        "S15"
+      ],
+      "prerequisites": [
+        "C1",
+        "C3"
+      ],
+      "retrieval": [
+        "定位",
+        "positioning",
+        "audience"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "P02",
+      "name": "信息价值、主张与证据",
+      "branch": "Promotion",
+      "doc": "PROMOTION.md",
+      "source_ids": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "prerequisites": [
+        "C1",
+        "C3",
+        "C5"
+      ],
+      "retrieval": [
+        "价值主张",
+        "message",
+        "proof"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "P03",
+      "name": "创意概念与艺术指导",
+      "branch": "Promotion",
+      "doc": "PROMOTION.md",
+      "source_ids": [
+        "S14",
+        "S15"
+      ],
+      "prerequisites": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "retrieval": [
+        "art direction",
+        "creative concept",
+        "品牌叙事"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "P04",
+      "name": "品牌识别与跨触点一致性",
+      "branch": "Promotion",
+      "doc": "PROMOTION.md",
+      "source_ids": [
+        "S13",
+        "S15"
+      ],
+      "prerequisites": [
+        "C1",
+        "C3"
+      ],
+      "retrieval": [
+        "brand identity",
+        "touchpoint",
+        "coherence"
+      ],
+      "status": "source-mapped-candidate"
+    },
+    {
+      "id": "P05",
+      "name": "传播路径、行动与结果",
+      "branch": "Promotion",
+      "doc": "PROMOTION.md",
+      "source_ids": [
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "prerequisites": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "retrieval": [
+        "channel",
+        "campaign",
+        "传播",
+        "evaluation"
+      ],
+      "status": "source-mapped-candidate"
+    }
+  ]
+}

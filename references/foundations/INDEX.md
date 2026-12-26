@@ -6,6 +6,8 @@ Anye 2.1 research core. The objective is not an Apple skin; it is Apple-caliber 
 
 ## Choose the mechanism, not the recipe
 
+The [textbook-led minimum knowledge map](../knowledge-core/README.md) is a candidate learning and retrieval index for UI, UX, Motion and Promotion, not a new mandatory process. Its [sources](../knowledge-core/SOURCES.md) distinguish reading scope and evidence.
+
 | Layer | Question | Deep reference |
 |---|---|---|
 | Meaning & narrative | What is worth seeing first, what proves it, what can disappear? | [Narrative, hierarchy and density](narrative.md) |

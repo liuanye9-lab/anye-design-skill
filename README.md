@@ -27,6 +27,8 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 
 ## 第一性原理研究入口
 
+- [教材最小知识集 v0.1（候选）](references/knowledge-core/README.md)：UI、UX、Motion、Promotion 的共通根层与 20 个知识簇；从公认教材/公开课程提取、按需检索，附来源、机制、适用条件和验证状态。尚未证明集合最小或提升真实设计结果。
+
 - [Foundations](references/foundations/INDEX.md)：从现象到机制、实现、边界与证据。
 - [Apple 公开设计体系拆解](references/foundations/apple-study.md)：排版/光学、布局、几何、材料、Motion、产品叙事。
 - [曲率、胶囊与间距互动研究](kits/craft-studies/continuous-corners.html)：原始、可运行的数学及视觉样本；[实际桌面/手机验证证据](evaluation/CRAFT-STUDY.md)，不是苹果私有曲线或质量认证。

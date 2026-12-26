@@ -1,7 +1,7 @@
 ---
 name: anye-design
 description: >-
-  Improve original visual design, product UI/UX, motion, brand sites, digital
+  Improve original visual design, product UI/UX, motion, brand/promotion design, digital
   experiences, design systems and critique by retrieving relevant craftsmanship,
   first-principles knowledge, technical options and visual evidence. Use when
   design quality, clarity, implementation fidelity or creative direction matters.
@@ -22,6 +22,8 @@ If a difficult choice arises:
 - If a known pattern doesn't fit, invent a better solution. Document the important departure only where useful. No prohibition on cards, serif type, gradients, symmetry, dense tables or other valid visual strategies; justify them by what they communicate.
 
 ## 2. Knowledge, on demand
+
+For a source-led learning map and targeted reasoning, consult the [minimum design knowledge set (candidate)](references/knowledge-core/README.md): UI, UX, Motion and Promotion, drawn from textbooks/courses with scope, mechanisms, boundaries and evidence. Retrieve only what changes the current decision; do not treat the map as a checklist.
 
 Choose only what improves THIS work. These are mechanisms and lenses, not a baseline style to imitate.
 

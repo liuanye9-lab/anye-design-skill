@@ -1,6 +1,6 @@
 # Brand study 01 — blind formative review
 
-**Status: owner rejected both candidates; relative preference B. Neither is approved.** This is a small experiment, not a claim of Apple-level design or a measured skill improvement. Both candidates follow the [same brief](brief.md), use the [same original generated concept image](assets/hero.jpg), and were independently implemented. One uses the revised skill; one does not. We show labels A/B before disclosing condition; this is not a full double-blind experiment. Differences in run effort and execution are not controlled.
+**Status: owner rejected both candidates; initial masked preference B; later A selected for detailed critique after condition disclosure. Neither is approved.** This is a small experiment, not a claim of Apple-level design or a measured skill improvement. Both candidates follow the [same brief](brief.md), use the [same original generated concept image](assets/hero.jpg), and were independently implemented. One uses the revised skill; one does not. We show labels A/B before disclosing condition; this is not a full double-blind experiment. Differences in run effort and execution are not controlled.
 
 ## Review A
 
@@ -50,3 +50,12 @@ Next: obtain one discriminating critique, derive a targeted mechanism with alter
 ## Next
 
 Apply actual feedback to refine the hierarchy or composition, extract one reusable knowledge unit with counterexamples, and test it in another unrelated project. Do not mark the artifact approved or promote a global taste rule without evidence.
+
+
+## Follow-up after decoding the trial (2026-12-26)
+
+After labels had been revealed, the owner later said they more recognized A and wished to analyze it. This is a new relative preference and does not erase the initial blind-stage B preference or imply approval. The owner pointed out two exact defects in A: almost the whole lamp absent in the context/material photo, and the light interaction's low-quality CSS lamp illustration. They chose to compare both a photographic-quality fixed-view and a real interactive 3D route, quality first, and challenged the skill's value if it constrains the baseline model. No acceptance or causal skill-lift claim.
+
+Our direct inspection: the image declared a landscape aspect ratio but retained the HTML attribute's 941px height with CSS width 100%; at 1440x900 rendered 753.59x941px, and at 390x844 rendered 350x941px. Cover crop made evidence disappear. The fix uses auto height with actual ratio and tested responsive subject position. The original verification checked load and overflow, not image framing. The CSS illustration was not a 3D model and its fidelity did not serve the premium product claim. The compact skill removes forced process; use [leverage study](../../references/research/SKILL-LEVERAGE.md) and targeted [visual-evidence](../../references/foundations/visual-evidence.md).
+
+See [repair and representation study](quality-study/README.md) for actual corrected framing and alternatives.

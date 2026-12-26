@@ -158,5 +158,17 @@
     },
     "reason": "Not yet specified",
     "claimOfPerformanceLift": false
+  },
+  "followupOwnerReview": {
+    "date": "2026-12-26",
+    "stage": "after condition disclosure",
+    "relativePreference": "a",
+    "acceptance": false,
+    "observations": [
+      "context photo omits intended lamp subject",
+      "light demonstration CSS drawing does not meet intended product fidelity",
+      "skill must add value rather than constrain creative ability"
+    ],
+    "chosenComparison": "photographic fixed view and interactive true 3D"
   }
 }

@@ -27,3 +27,10 @@ Condition revealed after the review: A was the revised-skill-guided candidate; B
 The owner has not yet specified why B is preferred or the dominant reason both fail. Do not attribute the result to any particular typeface, layout, image, or motion mechanism before further feedback. No skill knowledge promotion or artifact approval.
 
 Next: obtain one discriminating critique, derive a targeted mechanism with alternatives, run a new comparison, and re-review.
+
+
+## Follow-up after decoding the trial (2026-12-26)
+
+After labels had been revealed, the owner later said they more recognized A and wished to analyze it. This is a new relative preference and does not erase the initial blind-stage B preference or imply approval. The owner pointed out two exact defects in A: almost the whole lamp absent in the context/material photo, and the light interaction's low-quality CSS lamp illustration. They chose to compare both a photographic-quality fixed-view and a real interactive 3D route, quality first, and challenged the skill's value if it constrains the baseline model. No acceptance or causal skill-lift claim.
+
+Our direct inspection: the image declared a landscape aspect ratio but retained the HTML attribute's 941px height with CSS width 100%; at 1440x900 rendered 753.59x941px, and at 390x844 rendered 350x941px. Cover crop made evidence disappear. The fix uses auto height with actual ratio and tested responsive subject position. The original verification checked load and overflow, not image framing. The CSS illustration was not a 3D model and its fidelity did not serve the premium product claim. The compact skill removes forced process; use [leverage study](../../references/research/SKILL-LEVERAGE.md) and targeted [visual-evidence](../../references/foundations/visual-evidence.md).

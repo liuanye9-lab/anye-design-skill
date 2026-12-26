@@ -11,12 +11,13 @@ Anye 2.1 research core. The objective is not an Apple skin; it is Apple-caliber 
 | Meaning & narrative | What is worth seeing first, what proves it, what can disappear? | [Narrative, hierarchy and density](narrative.md) |
 | Perception & composition | How do relationships, figure/ground, contrast and rhythm guide the eyes? | [Perception, optical layout and typography](perception.md) |
 | Material & geometry | How does a line turn? How do nested contours, shadows and surfaces belong to the same world? | [Geometry & material](geometry.md) |
+| Visual evidence & fidelity | What must remain visible? Which representation fulfills its semantic job? | [Visual evidence](visual-evidence.md) |
 | Cognitive/action | What is the user's mental model; how can they act, understand and recover? | [UX and motion](interaction.md) |
 | Time & motion | How do identity, position, causality and velocity persist through state? | [UX and motion](interaction.md) |
 | Art direction & culture | What does this product stand for, which visual choices express it, and what must not be borrowed? | [Narrative](narrative.md) and [Apple study](apple-study.md) |
 | Practical craft | How do we convert a mechanism into pixels, states and evidence? | [Studio protocol](studio.md) |
 
-Use the specific deep reference(s) before choosing the implementation. For a major new experience first read narrative, perception and studio, then choose additional domains. For narrow polish read the relevant mechanism and studio only. For a new shape system, geometry is mandatory. The existing core references contain useful **starting points**, but their numeric examples, capsule recommendations, layout ratios and phrases such as "must" or "iron law" do not override a real brief, accessibility, platform conventions, or optical evidence. The scaffold is never a default composition.
+Retrieve only the specific knowledge that provides value, while preserving creative freedom. A large creative project may benefit from narrative/perception/studio; a narrow geometry question may benefit only from the relevant mechanism. Do not mandate loading unrelated files or use reference knowledge as layout instructions. The existing core references contain useful **starting points**, but their numeric examples, capsule recommendations, layout ratios and phrases such as "must" or "iron law" do not override a real brief, accessibility, platform conventions, or optical evidence. The scaffold is never a default composition.
 
 ## Knowledge unit
 

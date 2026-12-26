@@ -105,6 +105,8 @@ describe("End-to-End CDP Audit, Stress Test, Kit & Pairwise Compare Benchmarks",
       assert.equal(squint.readUInt32BE(16), 480);
       assert.equal(squint.readUInt32BE(20), 300);
       assert.match(report.coverage.squint, /same desktop viewport/);
+      assert.ok(!report.findings.some(f => f.rule === "non-semantic-clickable" && f.selector?.includes("native-label")), "Native summary content must not be flagged");
+      assert.ok(report.findings.some(f => f.rule === "non-semantic-clickable" && f.selector === "#bad-click"), "Still catch actual nonsemantic pointer target");
     } finally {
       rmSync(outDir, { recursive: true, force: true });
     }

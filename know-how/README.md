@@ -1,39 +1,52 @@
-# Anye Design Know-How 沉淀库（持续进化飞轮）
+# Anye Design Know-How 沉淀库（自动进化飞轮）
 
 > **为什么需要 `know-how/`？**
-> 通用第一性原理（`references/core/`）保证 80% 的跨端共性下限；而在真实业务、多端适配与多轮验收中不断长出来的实战洞察（那决定 8 分到 9.5 分的 20% 精妙微调），正是我们独一无二的长期资产。
+> 通用第一性原理（`references/core/`）守住跨端共性下限；而在真实项目中当你指出“这里不好看 / 别扭 / 生硬”时，Agent 会自动通过 **`scripts/anye-learn.mjs`** 做第一性原理深挖、沉淀为 `KH-xxx` 条目并更新极精简的 **`DIGEST.md`**，让下一次设计自动避坑、越用越懂你。
 
 ---
 
-## 进化飞轮（How It Works）
+## 自动进化飞轮（Zero-Friction Self-Evolution）
 
 ```text
-真实项目设计 / 重构
+用户指出“这里不好” / 验收暴露新坑
        ↓
-运行 Gate 1/2/3 验收（发现新坑或绝妙解法）
+Agent 先修复当前界面 → 自动运行 5-Why 第一性原理提炼（准入三问防噪音）
        ↓
-记录为 know-how/entries/KH-xxx.md（带现象、第一性原理归因、跨端泛化规则）
+node scripts/anye-learn.mjs search "<关键词>"（查重）
+   ├── 全新根因 → add --file <json> --sync（写 KH-xxx.md + 更新 DIGEST.md / index.json / README + 镜像同步源码仓）
+   └── 同类复现 → reinforce KH-xxx --note "..." --sync（复现次数 +1）
        ↓
-复现 ≥ 2 次 或 具有普适性？
-   ├── 是（定性原理） → 升级合并进 references/core/ 或 profiles/
-   └── 是（可量化红线）→ 固化为 scripts/anye-audit.mjs 新的 Gate 1 检测项
+复现 ≥ 2 次（status 自动标为 ready-for-promotion）？
+   ├── 定性规律 → 升级合并进 references/core/ 或 profiles/
+   └── 可量化红线 → 固化为 scripts/anye-audit.mjs 新一条 Gate 1 自动拦截规则
 ```
 
 ---
 
-## 条目编写模板（`KH-xxx-<slug>.md`）
+## 常用 CLI 命令
 
-每条 Know-How 控制在 1 屏以内，必须说清 5 件事：
-1. **关联编码**：对应的 `BC-xx` 或正向维度。
-2. **触发场景**：什么载体 / 组件 / 语境下出现的（区分共性 vs 个性）。
-3. **反例 vs 优解**：具体前后对比与量化参数。
-4. **第一性原理归因**：为什么这样改就顺眼/顺手（确保能举一反三）。
-5. **验收落地**：是否已转化为自检脚本规则或 Gate 2/3 检查点。
+```bash
+# 查重已有 Know-How
+node scripts/anye-learn.mjs search "深色 阴影 对比"
+
+# 查看开工速读摘要（AI 每次设计前自动加载）
+node scripts/anye-learn.mjs digest
+
+# 写入一条新 Know-How 并自动镜像同步到双端（加 --push 可直接推 GitHub）
+node scripts/anye-learn.mjs add --file insight.json --sync
+
+# 强化一条已复现的 Know-How（满 ×2 自动提示升级）
+node scripts/anye-learn.mjs reinforce KH-002 --note "移动端弹窗再次踩坑" --sync
+```
+
+> 完整提炼与准入协议见 [`references/audit/know-how-evolution.md`](../references/audit/know-how-evolution.md)。
 
 ---
 
-## 当前索引
+## 当前索引（由 `anye-learn.mjs` 自动维护）
 
-| ID | 标题 | 关联 `BC` | 适用范围 | 状态 |
-| --- | --- | --- | --- | --- |
-| [KH-001](./entries/KH-001-optical-spacing-and-cjk-rhythm.md) | 真实光学净距、双层叠距陷阱与中英混排节奏 | `BC-01`, `BC-05` | 全端共性 | 已升级至 Core 01 & Gate 1 |
+<!-- AUTO-GENERATED-INDEX:START -->
+| ID | 标题 | 关联 `BC` | 元公理 | 复现 | 状态 |
+| --- | --- | --- | --- | :---: | --- |
+| [KH-001](./entries/KH-001-optical-spacing-and-cjk-rhythm.md) | 真实光学净距、双层叠距陷阱与中英混排节奏 | BC-01, BC-05 | 光学与感知公理 | ×2 | 已升级至 Core/Gate1 |
+<!-- AUTO-GENERATED-INDEX:END -->

@@ -1,6 +1,6 @@
 {
   "name": "anye-design-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "First-principles UI, UX, and Motion design specification and zero-dependency Chrome CDP verification skill with Apple Precision default preset.",
   "type": "module",
   "license": "MIT",
@@ -8,10 +8,12 @@
     "node": ">=22.0.0"
   },
   "bin": {
-    "anye-audit": "./scripts/anye-audit.mjs"
+    "anye-audit": "./scripts/anye-audit.mjs",
+    "anye-learn": "./scripts/anye-learn.mjs"
   },
   "scripts": {
     "audit": "node scripts/anye-audit.mjs",
+    "learn": "node scripts/anye-learn.mjs",
     "test": "node --test tests/*.test.mjs",
     "benchmark:bad": "node scripts/anye-audit.mjs fixtures/bad-ai-slop.html --out .anye-audit/bad",
     "benchmark:good": "node scripts/anye-audit.mjs fixtures/good-apple-precision.html --out .anye-audit/good"

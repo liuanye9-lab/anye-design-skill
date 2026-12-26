@@ -10,7 +10,7 @@ description: >-
   trivial copy/logic tweaks that do not affect UI, UX, or motion.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Anye"
   compatibility: >-
     Host-neutral Markdown skill for Antigravity, Claude Code, Cursor, Codex, Windsurf, and Cline.
@@ -41,10 +41,11 @@ metadata:
 
 | 任务类型 | 必读模块 | 按需叠加模块 |
 | --- | --- | --- |
-| **从 0 到 1 设计 / 构建页面或组件** | 1. 选定场景 Profile（`references/profiles/*.md`）<br/>2. 美学预设（默认 `references/presets/apple-precision.md`，已有 `DESIGN.md` 则读项目文件）<br/>3. `references/core/01`–`04` 中与改动最相关的章 | 有交互动画/转场 → 读 `references/core/05-motion-physics-energy.md`<br/>查已有实战沉淀 → 扫 `know-how/README.md` |
+| **从 0 到 1 设计 / 构建页面或组件** | 1. 扫读 `know-how/DIGEST.md`（已沉淀的实战避坑速读）<br/>2. 选定场景 Profile（`references/profiles/*.md`）<br/>3. 美学预设（默认 `references/presets/apple-precision.md`，已有 `DESIGN.md` 则读项目文件）<br/>4. `references/core/01`–`04` 中与改动最相关的章 | 有交互动画/转场 → 读 `references/core/05-motion-physics-energy.md` |
 | **重构 / 抛光已有界面** | `references/audit/bad-case-taxonomy.md` + `references/audit/verification-protocol.md` | 命中对应 `BC-xx` 病根后，回读对应 `references/core/*.md` 修正 |
 | **独立验收 / 审计（Audit）** | `references/audit/verification-protocol.md` + `references/audit/bad-case-taxonomy.md` | 运行 `scripts/anye-audit.mjs` 产出证据包与报告 |
 | **只做流程 / 信息架构设计** | `references/core/04-ux-cognition-states.md` | — |
+| **沉淀新教训 / 用户指出不好看或不好用** | `references/audit/know-how-evolution.md` | 调用 `scripts/anye-learn.mjs` 查重、写入 `KH-xxx` 并更新 `DIGEST.md` |
 | **专攻动效与微交互** | `references/core/05-motion-physics-energy.md` | 运行 `scripts/anye-audit.mjs --only motion` 核验事故 |
 
 ---
@@ -77,8 +78,14 @@ node <skill-dir>/scripts/anye-audit.mjs <url-or-html-file> --viewports desktop,m
 2. **Gate 2（UX 认知与完整度协议）**：按 `references/audit/verification-protocol.md` 核查任务闭环、认知负荷 8 项计分（失败 ≤ 1 项）、六态完整度与真实文案。
 3. **Gate 3（真图视觉盲审与减法）**：**必须实际查看**脚本生成的 `.anye-audit/evidence/` 真实截图（Desktop Light/Dark、Mobile、480px 缩略图），对照 `BC-01` ~ `BC-18` 病理词典执行**视觉减法（删掉 2–3 处无增益噪点）**并锁定 **Preserve 亮点**，确保达到 **≥ 8/10** 发布门槛。
 
-### Step 4：Know-How 沉淀（持续进化）
-当在项目中发现新的共性规律、平台边界坑或高质量微调技巧时，按 `know-how/README.md` 规范记录到 `know-how/entries/KH-xxx.md`，让团队和 AI 在下一次设计中自动避坑。
+### Step 4：自动第一性原理沉淀与进化（Self-Evolving Loop）
+**触发条件**：当用户明确批评/纠正某处 UI、UX 或 Motion 表现（如“这里太挤/怪怪的/对比不舒服/关闭太生硬”），或 Gate 1 / Gate 3 验收暴露出可泛化的新规律，或用户要求记住某条经验时：
+1. **先修好当前项目问题**，不打断主任务。
+2. 按 `references/audit/know-how-evolution.md` 执行**准入三问 + 5-Why 第一性原理溯源**（归因到四大元公理与 `BC-01`~`BC-18`，提炼 1 句跨端“举一反三判据”）。
+3. 先用 `node <skill-dir>/scripts/anye-learn.mjs search "<关键词>"` 查重：
+   - 全新根因 → 运行 `anye-learn.mjs add --file <payload.json> --sync` 生成新 `KH-xxx.md`；
+   - 同类复现 → 运行 `anye-learn.mjs reinforce <KH-xxx> --note "<新案例>" --sync` 递增计数（满 `×2` 自动标记 `ready-for-promotion`，提醒升级进 `Core` 或 `Gate 1` 脚本）。
+4. 脚本会自动更新 `know-how/DIGEST.md`（下一次设计开工时自动读入）并镜像同步到本机源码仓；如需顺带推送 GitHub，询问或按用户授权附带 `--push`。在回复末尾用 1–2 句话简要说明已沉淀的 `KH-xxx` 编号即可。
 
 ---
 

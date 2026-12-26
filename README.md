@@ -38,9 +38,10 @@ anye-design-skill/
 │   └── audit/                               # 【验收体系】
 │       ├── bad-case-taxonomy.md             #   18 大第一性原理元级负面失效词典（BC-01 ~ BC-18）
 │       └── verification-protocol.md         #   三层验证金字塔（Gate 1 脚本 / Gate 2 UX 协议 / Gate 3 真图盲审）
-├── know-how/                                # 【进化飞轮】沉淀真实项目洞察，持续反哺 Core 与自检脚本
-├── scripts/                                 # 【零依赖自检引擎】Node 22+ 原生 WebSocket + Chrome/Edge CDP
-│   ├── anye-audit.mjs                       #   CLI 入口：运行 Gate 1 全量体检并生成报告 + 真机证据包
+├── know-how/                                # 【自动进化飞轮】反馈自动拆解第一性原理 → 沉淀 KH-xxx → 速读 DIGEST.md
+├── scripts/                                 # 【零依赖引擎】Node 22+ 原生 CDP 自检 + 自动沉淀 CLI
+│   ├── anye-audit.mjs                       #   Gate 1 全量体检并生成报告 + 真机证据包
+│   ├── anye-learn.mjs                       #   自动查重、写入 KH-xxx、更新 DIGEST.md、复现升级与双端同步
 │   └── lib/                                 #   纯 JS APCA-W3 算法、CDP 客户端、DOM/交互/动效探针、报告器
 ├── fixtures/                                # 好 / 坏对照基准页（bad-ai-slop.html vs good-apple-precision.html）
 └── tests/                                   # 单元测试 + 端到端真机回归测试（node --test）
@@ -88,7 +89,16 @@ npm run benchmark:good
 # 运行全部单元测试与端到端浏览器验收测试
 node --test tests/*.test.mjs
 # 或 npm test
+
+# 自动沉淀与管理第一性原理 Know-How
+node scripts/anye-learn.mjs digest
+node scripts/anye-learn.mjs search "间距"
+node scripts/anye-learn.mjs add --file insight.json --sync --push
 ```
+
+### 3. 自动沉淀飞轮（边用边进化）
+
+当你在使用任何支持 `SKILL.md` 的 AI Agent 并指出某处视觉、交互或动效“不好看/别扭/生硬”时，Agent 会先修好当前问题，再自动按 [`references/audit/know-how-evolution.md`](./references/audit/know-how-evolution.md) 做 5-Why 第一性原理溯源，调用 `anye-learn.mjs` 查重并写入 `know-how/entries/KH-xxx.md`，同时刷新 1 行速读的 `know-how/DIGEST.md`（下一次设计开工自动生效）；当同一病根在不同项目复现 ≥ 2 次时，自动标记 `ready-for-promotion`，提议固化进 `Core` 或 `Gate 1` 自动拦截脚本。
 
 ---
 

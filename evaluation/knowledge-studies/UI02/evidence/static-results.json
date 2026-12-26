@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "scope": "source parsing and designed condition budget only; no browser render or participant data",
+  "conditions": [
+    {
+      "id": "equal",
+      "inside": 16,
+      "outside": 16,
+      "total": 80
+    },
+    {
+      "id": "grouped",
+      "inside": 8,
+      "outside": 28,
+      "total": 80
+    },
+    {
+      "id": "reversed",
+      "inside": 24,
+      "outside": 4,
+      "total": 80
+    }
+  ],
+  "uniqueControlIds": 20,
+  "domReferencesChecked": 19,
+  "scriptSyntax": "valid",
+  "externalScriptOrStylesheet": false
+}

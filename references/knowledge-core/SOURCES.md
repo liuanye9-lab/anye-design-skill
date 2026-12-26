@@ -46,3 +46,15 @@
 - Motion：Williams 的 timing/spacing + Head 的原理和用途章节。以角色动画与交互状态的不同为反例；验证可中断和响应。
 - Promotion：营销与传播的基础结构 + Landa 的创意推导 + Wheeler/Meyerson 的品牌战略与触点；不能把营销指标直接等同于审美或真正价值。
 - Apple HIG、真实品牌和开源项目是后续的应用案例、可迁移手法或平台指引，并非单独的设计第一性原理。原书优先选合法渠道；只保留原著章/节、独立总结与实验，不上传受保护原书/截图。
+
+## UI02 深读与案例来源（2026-12-26）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S16 | Stephen E. Palmer, 1992, [Common region: A new principle of perceptual grouping](https://doi.org/10.1016/0010-0285(92)90014-S)，Cognitive Psychology 24(3), 436–447 | B；出版社与 PubMed 检索摘要，未读全文。 | 共同区域与临近/相似性竞争，空间关系不是单一线索 |
+| S17 | Rosenholtz et al., 2009, [An Intuitive Model of Perceptual Grouping for HCI Design](https://web.mit.edu/rruth/www/Papers/RosenholtzEtAlCHI2009PO.pdf)，CHI 2009 | A；公开 PDF 第1–4、6页相关段落，不声称复现模型或全文精读。 | 感知分组受多维线索影响，无法推导固定 px 阈值 |
+| S18 | Apple [HIG Layout](https://developer.apple.com/design/human-interface-guidelines/layout)，[iPhone 16 Tech Specs](https://support.apple.com/en-sg/121029) | A/B；HIG 官方检索正文，实际规格页正文结构；非实屏像素测量。 | 层级、对齐、分组、适配与高信息密度产品内容 |
+| S19 | Carbon [Spacing](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) 与 GOV.UK [Spacing](https://design-system.service.gov.uk/styles/spacing/) | A；核实官方规则及刻度内容。 | 工程 token 系统各有参数与响应式策略，不能当感知定律 |
+| S20 | GOV.UK [Summary list](https://design-system.service.gov.uk/components/summary-list/) | A；核实正式组件页面的适用边界、例子与 HTML 片段。 | 键值关系、共同区域与对齐；不应代替数据比较表 |
+
+详细解释和实验：[UI02: Spatial grouping](studies/UI02-SPATIAL-GROUPING.md)。上述研究和实践资源用于深化已有核心概念，而不是把知识集扩增为 25 个概念。

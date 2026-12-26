@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空间组织 · Anye Design Lab</title>
+<style>
+:root{color-scheme:light;--paper:#f5f4ef;--ink:#222623;--muted:#62685f;--line:#cdcfc5;--blue:#2451ae;--surface:#fcfbf7;--font:"Inter","Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--font);font-variant-numeric:tabular-nums}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #2b61bd;outline-offset:3px}
+main{max-width:1360px;margin:0 auto;padding:40px 64px 80px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;font-size:12px;font-weight:600;letter-spacing:.08em}
+header span:last-child{color:var(--muted);letter-spacing:.025em;font-weight:400}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end;padding:64px 0 46px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,5.4vw,79px);font-weight:600;letter-spacing:-.055em;line-height:1.09}
+.kicker{font-size:12px;color:var(--blue);font-weight:600;letter-spacing:.07em;margin-bottom:18px}
+.hero p{font-size:17px;line-height:1.8;max-width:430px;color:var(--muted)}
+section{border-top:1px solid var(--line);padding:35px 0 42px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+h2{font-size:29px;font-weight:600;letter-spacing:-.035em;line-height:1.25}h3{font-size:15px;font-weight:600}
+.note{font-size:13px;color:var(--muted);max-width:560px}
+.action{background:none;border:1px solid #acb3a7;border-radius:3px;padding:9px 14px;font-size:13px;font-weight:600;white-space:nowrap;min-height:42px}
+.action[aria-pressed=true],.action.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.condition{min-width:0;background:var(--surface);border:1px solid var(--line);padding:20px 22px 17px}
+.condition-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.condition-head span{color:var(--muted);font-size:12px;white-space:nowrap}
+.spec{position:relative;padding:29px 0 26px;display:grid;gap:var(--outer);min-width:0}
+.spec-pair{display:grid;gap:var(--inner);min-width:0}
+.spec h4,.spec p{margin:0;line-height:1.45}
+.spec h4{font-size:18px;font-weight:600;letter-spacing:-.025em}
+.spec p{font-size:15px;color:#383f38}
+.condition-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+.ruler{position:absolute;right:0;width:12px;border-top:1px solid var(--blue);border-bottom:1px solid var(--blue);pointer-events:none;display:none;color:var(--blue)}
+.ruler::after{content:attr(data-value);position:absolute;right:14px;top:50%;transform:translateY(-50%);font:11px/1 var(--font);background:var(--surface);padding:1px 2px}
+.measuring .ruler{display:block}.measuring .spec-pair{padding-right:45px}
+.equation{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-top:16px;color:var(--muted);font-size:13px}
+.equation strong{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.cue{background:var(--surface);border:1px solid var(--line);padding:24px}
+.cue-view{position:relative;display:flex;justify-content:center;align-items:center;height:192px;margin-top:18px;background:#f4f3ec;overflow:hidden}
+.dots{display:grid;grid-template-columns:repeat(4,16px);column-gap:56px;row-gap:17px;position:relative;z-index:1;align-items:center;justify-items:center}
+.dot{height:13px;width:13px;border-radius:50%;background:var(--ink)}
+.dot-region{position:absolute;left:50%;top:50%;width:244px;height:128px;transform:translate(-50%,-50%);display:grid;grid-template-rows:repeat(4,1fr);gap:7px;pointer-events:none}
+.dot-region i{display:block;border:1px solid #7d96bb;background:#dce6f4;border-radius:3px;opacity:0}
+.cue-view.region-on .dot-region i{opacity:1}
+.cue-foot{margin-top:12px;color:var(--muted);min-height:44px;font-size:13px}
+.tablebox{background:var(--surface);border:1px solid var(--line);padding:24px}
+.table-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.density{display:flex;gap:6px}.density button{padding:7px 10px;font-size:12px;min-height:36px}
+.table-view{max-height:252px;overflow:auto;border-top:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th,td{border-bottom:1px solid var(--line);padding:var(--rowpad,7px) 4px;white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--surface);font-weight:600;color:var(--muted)}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+.table-foot{margin-top:12px;font-size:12px;color:var(--muted)}
+.test-panel{background:var(--surface);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:28px}
+.test-panel h3{font-size:19px;margin-bottom:12px}
+.testspace{min-width:0;border-left:1px solid var(--line);padding-left:30px;min-height:300px}
+.test-prompt{font-size:14px;margin-bottom:12px}
+.token-list{display:grid;gap:0;width:min(210px,100%);margin:0 auto 18px}
+.token{height:24px;line-height:24px;text-align:center;font-weight:500;font-size:15px;letter-spacing:.07em}
+.token.target{font-weight:700;color:var(--blue)}
+.test-options{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.test-options button{min-width:88px}
+.status{color:var(--muted);font-size:13px;margin-top:12px}
+.test-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.results{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:12px}
+a{color:var(--blue);text-underline-offset:3px}
+@media(max-width:1000px){main{padding:28px 32px 57px}.hero{gap:32px}.condition{padding:15px 17px}.condition-head{display:block}.condition-head span{display:block}.two{gap:16px}.cue,.tablebox{padding:16px}}
+@media(max-width:730px){main{padding:20px 18px 48px}.hero{display:block;padding:40px 0 30px}.hero p{margin-top:22px;font-size:15px}h1{font-size:48px}.sec-head{align-items:start;flex-wrap:wrap}h2{font-size:25px}.compare{grid-template-columns:1fr}.condition{padding:17px 20px}.condition-head{display:flex}.two,.test-panel{grid-template-columns:1fr}.test-panel{padding:20px;gap:20px}.testspace{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.equation{display:block}.equation span{display:block;margin-top:4px}.cue,.tablebox{padding:16px}.table-head{flex-wrap:wrap}.cue-view{height:172px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span>ANYE / DESIGN LAB</span><span>UI02 · 空间组织</span></header>
+<div class="hero"><div><p class="kicker">PERCEPTUAL GROUPING</p><h1>间距不是数值，<br>是关系。</h1></div><p>保持文字、尺寸和总留白不变。只重新分配空间，观察同一组信息是否更容易被归类。再换一个任务，检验这条原则的边界。</p></div>
+<section>
+<div class="sec-head"><div><h2>相同的空间预算，不同的阅读结构</h2><p class="note">虚构便携设备的规格。每个样本有 3 个组内间距、2 个组间间距。</p></div><button type="button" id="rulers" class="action" aria-pressed="false">显示布局净距</button></div>
+<div class="compare" id="compare"></div>
+<div class="equation"><strong>总间距都为 80 px，变化仅在空间分配。</strong><span>以元素布局矩形为测量边界；非字形墨迹测量。</span></div>
+</section>
+<section>
+<div class="sec-head"><div><h2>当其他视觉线索介入</h2><p class="note">距离不是唯一的分组线索；使用情境决定应该强化哪一种关系。</p></div></div>
+<div class="two">
+<div class="cue">
+<div class="table-head"><h3>竞争的分组信号</h3><button id="region" class="action" aria-pressed="false">加入共同区域</button></div>
+<div class="cue-view" id="cueView" role="img" aria-label="圆点水平间距大于垂直间距，关闭共同区域时形成列的距离线索"><div class="dot-region" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="dots" aria-hidden="true"></div></div>
+<p class="cue-foot" id="cueNote">纵向距离较小。你更容易看成四列，还是四行？</p>
+</div>
+<div class="tablebox">
+<div class="table-head"><h3>另一场景：核对库存</h3><div class="density" role="group" aria-label="表格密度"><button class="action" id="compact" aria-pressed="true">紧凑</button><button class="action" id="open" aria-pressed="false">宽松</button></div></div>
+<div class="table-view" id="tableView"><table aria-label="示例库存"><thead><tr><th scope="col">型号</th><th scope="col">在库</th><th scope="col">需求</th><th scope="col">差额</th></tr></thead><tbody id="inventory"></tbody></table></div>
+<p class="table-foot" id="densityNote" aria-live="polite"></p>
+</div>
+</div>
+</section>
+<section>
+<div class="sec-head"><div><h2>亲自做一次分组判断</h2><p class="note">六次随机化呈现，不提前揭示条件。</p></div></div>
+<div class="test-panel"><div><h3>判断哪些代码属于同一组</h3><p class="note">每次把蓝色标记与上方或下方的代码配对，按照你看到的空间关系作答。结束后获得本次记录。它是探索性任务，不是统计结论。</p><div class="test-actions"><button class="action primary" id="start">开始 6 次判断</button><button class="action" id="export" hidden>导出本次记录</button></div><p class="status" id="status" aria-live="polite">尚未开始 · 不收集身份或上传数据</p></div>
+<div class="testspace" id="testSpace"><p class="note" id="placeholder">开始后将在这里呈现刺激与选项。</p><div id="trial" hidden><p class="test-prompt" id="prompt" tabindex="-1"></p><div class="token-list" id="tokens"></div><div class="test-options" id="choices"></div></div><div class="results" id="results" hidden></div></div>
+</div>
+</section>
+<footer>理论来源：<a href="https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/bb4015a05869c5d1838692fc018a800a_MIT6_831S11_lec18.pdf">MIT 6.831 · Graphic Design</a> · <a href="https://doi.org/10.1016/0010-0285(92)90014-S">Palmer 1992 · Common region</a> · <a href="https://web.mit.edu/rruth/www/Papers/RosenholtzEtAlCHI2009PO.pdf">Rosenholtz et al. 2009</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const conditions=[{id:"equal",name:"A / 均匀",inside:16,outside:16},{id:"grouped",name:"B / 分组",inside:8,outside:28},{id:"reversed",name:"C / 倒置",inside:24,outside:4}];
+const specs=[["外壳与尺寸","阳极氧化铝 · 72 × 46 mm"],["供电与续航","USB-C 供电 · 12 小时"],["存储与格式","32 GB · 无损 WAV"]];
+for(const c of conditions){
+ const article=document.createElement("article"); article.className="condition";article.dataset.condition=c.id;
+ article.style.setProperty("--inner",c.inside+"px");article.style.setProperty("--outer",c.outside+"px");
+ article.innerHTML='<div class="condition-head"><h3>'+c.name+'</h3><span>'+c.inside+' / '+c.outside+' px</span></div><div class="spec"></div><div class="condition-foot"><span>组内 / 组间</span><span class="sum">计算中</span></div>';
+ const spec=article.querySelector(".spec");for(const [label,value] of specs){const div=document.createElement("div");div.className="spec-pair";div.innerHTML="<h4>"+label+"</h4><p>"+value+"</p>";spec.append(div)}
+ $("compare").append(article)
+}
+function metrics(){
+ const result=[];
+ for(const panel of document.querySelectorAll(".condition")){
+  const spec=panel.querySelector(".spec"),pairs=[...spec.querySelectorAll(".spec-pair")],origin=spec.getBoundingClientRect();
+  spec.querySelectorAll(".ruler").forEach(n=>n.remove());
+  const inside=[],outside=[];
+  const add=(a,b,arr)=>{const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),gap=br.top-ar.bottom;arr.push(Math.round(gap*10)/10);const ruler=document.createElement("i");ruler.className="ruler";ruler.style.top=(ar.bottom-origin.top)+"px";ruler.style.height=gap+"px";ruler.dataset.value=Math.round(gap*10)/10;spec.append(ruler)};
+  pairs.forEach((p,i)=>{add(p.querySelector("h4"),p.querySelector("p"),inside);if(i<pairs.length-1)add(p,pairs[i+1],outside)});
+  const total=inside.concat(outside).reduce((a,b)=>a+b,0);panel.querySelector(".sum").textContent="合计 "+total+" px";
+  result.push({condition:panel.dataset.condition,inside,outside,total,contentHeight:Math.round((pairs.at(-1).getBoundingClientRect().bottom-pairs[0].getBoundingClientRect().top)*10)/10})
+ }
+ return result
+}
+$("rulers").addEventListener("click",()=>{const on=$("rulers").getAttribute("aria-pressed")!=="true";$("rulers").setAttribute("aria-pressed",String(on));$("compare").classList.toggle("measuring",on);$("rulers").textContent=on?"隐藏布局净距":"显示布局净距";metrics()});
+window.addEventListener("resize",metrics);document.fonts.ready.then(metrics);metrics();
+for(let i=0;i<16;i++){const d=document.createElement("span");d.className="dot";document.querySelector(".dots").append(d)}
+$("region").addEventListener("click",()=>{const on=$("region").getAttribute("aria-pressed")!=="true";$("region").setAttribute("aria-pressed",String(on));$("cueView").classList.toggle("region-on",on);$("region").textContent=on?"移除共同区域":"加入共同区域";$("cueView").setAttribute("aria-label",on?"圆点位置不变；新增横向共同区域，与列方向距离线索竞争":"圆点水平间距大于垂直间距，关闭共同区域时形成列的距离线索");$("cueNote").textContent=on?"圆点位置没有变。横向共同区域是否改变了你对分组的判断？":"纵向距离较小。你更容易看成四列，还是四行？"});
+const stock=[["F-01",42,38],["F-02",17,26],["F-03",55,40],["F-04",31,31],["F-05",9,14],["F-06",28,20],["F-07",24,26],["F-08",16,12]];
+for(const [id,on,need] of stock){const tr=document.createElement("tr");tr.innerHTML="<td>"+id+"</td><td>"+on+"</td><td>"+need+"</td><td>"+(on-need)+"</td>";$("inventory").append(tr)}
+function density(mode){const compact=mode==="compact";$("tableView").style.setProperty("--rowpad",compact?"7px":"18px");$("compact").setAttribute("aria-pressed",String(compact));$("open").setAttribute("aria-pressed",String(!compact));$("tableView").scrollTop=0;return densityMetrics()}
+function densityMetrics(){const rows=[...$("inventory").rows];const viewport=$("tableView").getBoundingClientRect();const heading=$("tableView").querySelector("thead").getBoundingClientRect();const count=rows.filter(r=>r.getBoundingClientRect().top>=heading.bottom-.1&&r.getBoundingClientRect().bottom<=viewport.bottom+.1).length;const rowHeight=Math.round(rows[0].getBoundingClientRect().height*10)/10;$("densityNote").textContent="行高 "+rowHeight+" px · 当前视窗完整显示 "+count+" / "+rows.length+" 行";return{rowHeight,fullyVisible:count,total:rows.length,viewportHeight:viewport.height}}
+$("compact").addEventListener("click",()=>density("compact"));$("open").addEventListener("click",()=>density("open"));$("tableView").addEventListener("scroll",densityMetrics);window.addEventListener("resize",densityMetrics);density("compact");
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const codes=["Q4","K8","D2","V7","M3","L9","C6","P5","R2","N4","T8","J6","B5","F3","H7","X9","S2","A6"];
+let trials=[],answers=[],i=0,started=0,active=false;
+function begin(){
+ trials=shuffle(conditions.flatMap(c=>[2,3].map(target=>({c,target,vals:shuffle([...codes]).slice(0,6)}))));answers=[];i=0;active=true;$("export").hidden=true;$("results").hidden=true;$("placeholder").hidden=true;$("trial").hidden=false;$("start").disabled=true;showTrial()
+}
+function showTrial(){
+ const t=trials[i],c=t.c;const correct=t.target%2===0?t.target+1:t.target-1;
+ $("prompt").textContent="哪一个代码与 "+t.vals[t.target]+" 属于一组？";$("status").textContent="第 "+(i+1)+" / "+trials.length+" 次";
+ $("tokens").replaceChildren();
+ t.vals.forEach((v,j)=>{const el=document.createElement("div");el.className="token"+(j===t.target?" target":"");el.textContent=v;if(j>0)el.style.marginTop=(j%2===0?c.outside:c.inside)+"px";$("tokens").append(el)});
+ $("choices").replaceChildren();const alternatives=shuffle([t.target-1,t.target+1]);for(const k of alternatives){const b=document.createElement("button");b.type="button";b.className="action";b.textContent=t.vals[k];b.addEventListener("click",()=>answer(k,correct));$("choices").append(b)}
+ $("prompt").focus();started=performance.now()
+}
+function answer(chosen,correct){
+ if(!active)return;const t=trials[i];answers.push({trial:i+1,condition:t.c.id,inside:t.c.inside,outside:t.c.outside,target:t.vals[t.target],chosen:t.vals[chosen],intended:t.vals[correct],match:chosen===correct,elapsedMs:Math.round(performance.now()-started)});i++;
+ if(i<trials.length)showTrial();else finish()
+}
+function finish(){
+ active=false;$("trial").hidden=true;$("results").hidden=false;$("export").hidden=false;$("start").disabled=false;$("start").textContent="重新判断";$("status").textContent="完成 · 这是你的单次观察";
+ const lines=conditions.map(c=>{const a=answers.filter(v=>v.condition===c.id);return c.name+"："+a.filter(v=>v.match).length+" / "+a.length+" 次符合预设分组"});$("results").textContent=lines.join("\n")+"\n\n仅记录单人次判断，不能推断优劣或普遍阈值。";
+}
+$("start").addEventListener("click",begin);
+$("export").addEventListener("click",()=>{const payload={schema:"anye-ui02-pilot-v1",viewport:{width:innerWidth,height:innerHeight},answers,note:"Exploratory single-session observation; timing includes reading and motor response."};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="ui02-observation.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+window.lab={metrics,densityMetrics,density,getState:()=>({active,i,answers:structuredClone(answers)})};
+</script>
+</body>
+</html>

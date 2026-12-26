@@ -61,7 +61,12 @@
       "source_ids": [
         "S03",
         "S04",
-        "S05"
+        "S05",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20"
       ],
       "prerequisites": [
         "C2"
@@ -72,7 +77,9 @@
         "spacing",
         "alignment"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UI02-SPATIAL-GROUPING.md",
+      "evidence": "Selected MIT lecture/primary research excerpts and official resource examples; runnable experiment implemented; static check passed; real render unavailable and human transfer pending."
     },
     {
       "id": "UI03",

@@ -1,6 +1,6 @@
 # Visual knowledge — seed case index (2.0)
 
-Choose one to three closely matching patterns. The local [original visual atlas](../kits/visual-patterns/atlas.html) provides inspectable example compositions, not third-party reproductions. External links are references for investigation, not claims that the current task has inspected them. Do not copy brand assets, screens or proprietary interfaces.
+Choose one to three closely matching patterns. The local [original visual atlas](../kits/visual-patterns/atlas.html) provides inspectable example compositions, not third-party reproductions. Its [actual full-page render](../kits/visual-patterns/atlas-preview.png) can be inspected when a browser is unavailable; it is a visual sample, not an interaction test. External links are references for investigation, not claims that the current task has inspected them. Do not copy brand assets, screens or proprietary interfaces.
 
 | Case / job | Primary visual move | Transfer rule | Counterexample / condition |
 |---|---|---|---|

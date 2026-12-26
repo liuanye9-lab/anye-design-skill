@@ -1,6 +1,6 @@
 # Visual knowledge — seed case index (2.0)
 
-Choose one to three closely matching patterns. The local [original visual atlas](../kits/visual-patterns/atlas.html) provides inspectable example compositions, not third-party reproductions. Its [actual full-page render](../kits/visual-patterns/atlas-preview.png) can be inspected when a browser is unavailable; it is a visual sample, not an interaction test. External links are references for investigation, not claims that the current task has inspected them. Do not copy brand assets, screens or proprietary interfaces.
+Choose one to three closely matching patterns. The local [original visual atlas](../kits/visual-patterns/atlas.html) provides inspectable example compositions, not third-party reproductions. Neither the atlas nor a generated sample is a gold standard or an approved aesthetic. Its [actual full-page render](../kits/visual-patterns/atlas-preview.png) can be inspected when a browser is unavailable; it is a visual sample, not an interaction test. External links are references for investigation, not claims that the current task has inspected them. Do not copy brand assets, screens or proprietary interfaces.
 
 | Case / job | Primary visual move | Transfer rule | Counterexample / condition |
 |---|---|---|---|
@@ -11,6 +11,8 @@ Choose one to three closely matching patterns. The local [original visual atlas]
 | VK-05 Motion continuity | a selected object stays spatially related as context expands | carry identity and state through transitions; avoid random stagger | instantaneous state changes may better serve repetitive expert actions |
 
 ## Reference leads — inspect according to the brief
+
+[Apple public design research](foundations/apple-study.md) is a documented seed for mechanisms, not a licensed visual template; use [foundations](foundations/INDEX.md) to translate an observation into a bounded principle.
 
 - [Apple](https://www.apple.com/) — examine product-specific visual narrative, relative scale and material presentation. Do not transplant brand design into unrelated products.
 - [Linear](https://linear.app/) — examine efficient object/workflow hierarchy and contextual disclosure, not its exact layout or brand.

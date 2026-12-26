@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curves, clearance, rhythm — Anye craft studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f4;color:#252927;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.55}
+main{max-width:1050px;margin:auto;padding:52px clamp(20px,5vw,64px) 70px}header{border-bottom:1px solid #c8c9c0;padding-bottom:24px;margin-bottom:32px}header p{max-width:64ch;margin:10px 0 0;color:#526057}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.055em;font-weight:650;line-height:1.05;max-width:19ch}h2{font-size:21px;letter-spacing:-.025em;font-weight:650;margin:0 0 12px}h3{font-size:15px;font-weight:650}section{padding:30px 0;border-bottom:1px solid #c8c9c0}section>p{max-width:70ch;color:#526057;margin-bottom:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}.study{background:#edeee7;padding:20px 22px 18px;min-width:0}figure svg{display:block;width:100%;height:auto;margin:8px 0 10px}figcaption{font-size:14px;color:#526057;max-width:50ch}.ink{fill:#1f392d;stroke:#1f392d}svg text{font:13px system-ui,sans-serif;fill:#35443b}.hair{stroke:#8a9c90;stroke-width:1;fill:none;stroke-dasharray:4 4}.signal{stroke:#bf5f37;stroke-width:2;fill:none}.controls{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}.controls label{display:grid;gap:3px;flex:1;min-width:120px;font-size:14px;font-weight:600}.controls input{accent-color:#2b6249;width:100%;min-height:28px}output{font-variant-numeric:tabular-nums;font-weight:650;color:#1f5b41}.capsuleframe{background:#edeee7;padding:16px 18px;display:grid;grid-template-columns:1fr 230px;gap:22px;align-items:center}.result{border-left:1px solid #b1b9b0;padding-left:18px}.big{font-size:36px;letter-spacing:-.04em;line-height:1.1;display:block}.small{font-size:13px;color:#526057}.space{display:grid;gap:0}.space h3{margin:0}.space p{font-size:14px;color:#526057}.space .group{padding:4px 0;display:grid;gap:4px}.space .group+.group{margin-top:20px}.space.bad .group+.group{margin-top:4px}.space.bad .group{gap:18px}.source{font-size:13px;color:#526057;margin-top:20px}a{color:#255b43}input:focus-visible,a:focus-visible{outline:2px solid #9c4c28;outline-offset:4px}
+@media(max-width:650px){main{padding-top:32px}.two{grid-template-columns:1fr;gap:14px}.capsuleframe{grid-template-columns:1fr;gap:12px}.result{border-left:0;border-top:1px solid #b1b9b0;padding:12px 0 0}.study{padding:16px}}
+</style>
+</head>
+<body><main>
+<header><h1>Curvature, clearance, spacing.</h1><p>Three studies of the relationships behind a rounded shape, a capsule control and visual grouping. Adjust the parameters to see what changes.</p></header>
+<section>
+<h2>Curvature at the join</h2>
+<p>Same box and corner extent, different curvature. Circular rounding is tangent to each edge; the original two-cubic construction begins and ends with zero curvature.</p>
+<div class="two">
+<figure class="study"><h3>Circular arc</h3><svg viewBox="0 0 320 172" role="img" aria-label="A standard circular rounded rectangle and its tangent join"><rect id="arc" x="26" y="12" width="268" height="132" rx="44" fill="#315d48"/><path class="hair" d="M26 12H294V144H26Z"/><circle id="arcjoin" r="3.5" fill="#e0a177"/><text x="26" y="164">κ jumps from 0 to 1/R</text></svg><figcaption>Position and tangent agree; the bending rate changes abruptly.</figcaption></figure>
+<figure class="study"><h3>Curvature-continuous</h3><svg viewBox="0 0 320 172" role="img" aria-label="Original two-cubic rounded rectangle"><path id="smooth" fill="#315d48" transform="translate(26 12)"/><path class="hair" d="M26 12H294V144H26Z"/><circle id="smoothjoin" r="3.5" fill="#e0a177"/><text x="26" y="164">κ starts at 0 and changes continuously</text></svg><figcaption>Two mirrored Béziers with matched tangent and signed curvature at their join. Not an Apple curve.</figcaption></figure>
+</div>
+<div class="controls"><label for="extent">Corner extent <output id="extentValue">44 px</output><input id="extent" type="range" min="8" max="66" value="44"></label></div>
+</section>
+<section>
+<h2>Capsule: clearance, not box padding</h2>
+<p>The diagram uses a rectangular ink envelope to expose the curve. The end-action center is at half the height; the text inset changes with the visible glyph envelope.</p>
+<div class="capsuleframe"><figure><svg viewBox="0 0 320 158" role="img" aria-label="Capsule geometry, icon center and clearance from curved edge"><rect id="cap" x="20" fill="#ffffff" stroke="#315d48" stroke-width="1.6"/><path id="inkbox" fill="#b8cfc0" stroke="#315d48" stroke-width="1.2"/><path id="capcenter" stroke="#bb673e" stroke-width="1.5" fill="none"/><path id="clear" class="signal"/><path id="retreat" class="hair"/><text id="caplabel" x="20" y="145">Circle center • ink envelope • clearance</text></svg><figcaption>Text-only inset shown. If the icon shares the capsule, separately constrain the label by the icon's right ink edge plus the label gap.</figcaption></figure><div class="result"><span class="small">Computed edge inset</span><output id="insetValue" class="big">20.0 px</output><div class="small">Desired clear gap + contour retreat: <output id="calc">16 + 4.0</output></div><p class="small" style="margin-top:12px">Model assumes circular ends; verify actual glyphs optically.</p></div></div>
+<figure style="margin-top:20px;max-width:540px"><svg viewBox="0 0 320 94" role="img" aria-label="Two 40-unit height pill controls: the first icon is left of the end circle center, the second icon is centered on the circle"><rect x="4" y="8" width="150" height="40" rx="20" fill="#fff" stroke="#8b9d91"/><rect x="166" y="8" width="150" height="40" rx="20" fill="#fff" stroke="#8b9d91"/><g stroke="#a95732" stroke-width="1.2" stroke-dasharray="3 2" fill="none"><circle cx="24" cy="28" r="19"/><circle cx="186" cy="28" r="19"/></g><g stroke="#315d48" stroke-width="2" fill="none" stroke-linecap="round"><path d="M12 28h12M18 22v12"/><path d="M180 28h12M186 22v12"/></g><text x="40" y="32">Add note</text><text x="202" y="32">Add note</text><text x="4" y="70">Offset from center</text><text x="166" y="70">Cap-centered</text></svg><figcaption>Icon alignment study at height 40 units. Dashed circles expose each cap; the right icon lies at its end-circle center. Check optical mass and label gap independently.</figcaption></figure>
+<div class="controls">
+<label for="height">Capsule height <output id="heightValue">40 px</output><input id="height" type="range" min="32" max="72" value="40"></label>
+<label for="inkheight">Ink height <output id="inkValue">24 px</output><input id="inkheight" type="range" min="8" max="32" value="24"></label>
+<label for="gap">Desired clearance <output id="gapValue">16 px</output><input id="gap" type="range" min="6" max="28" value="16"></label>
+</div>
+</section>
+<section>
+<h2>Space belongs to a relationship</h2>
+<p>Identical content, different grouping. In the first specimen the label and description are further apart than unrelated groups; in the second the hierarchy is visible without boxes.</p>
+<div class="two"><div class="study space bad"><div class="group"><h3>Local drafts</h3><p>Saved on this device</p></div><div class="group"><h3>Shared library</h3><p>Visible to your team</p></div></div><div class="study space"><div class="group"><h3>Local drafts</h3><p>Saved on this device</p></div><div class="group"><h3>Shared library</h3><p>Visible to your team</p></div></div></div>
+</section>
+<p class="source">Original geometry specimen — <a href="../../references/foundations/geometry.md">geometry notes</a> · <a href="../../references/foundations/perception.md">perception notes</a>. This is a mechanism study, not a full product or a human aesthetic validation.</p>
+</main>
+<script>
+/**
+ * Original symmetric G2 corner construction and circular capsule geometry.
+ * Not Apple's proprietary path, and extent is not circular radius.
+ */
+function cornerSegments(midpoint = 0.22, shoulder = 0.68) {
+  if (!(midpoint > 0 && midpoint < 0.5 && shoulder > 2 * midpoint && shoulder < 1)) {
+    throw new RangeError("Require 0 < midpoint < .5 and 2*midpoint < shoulder < 1");
+  }
+  const m = midpoint, s = shoulder;
+  return [
+    [[0, 1], [0, s], [0, 2*m], [m, m]],
+    [[m, m], [2*m, 0], [s, 0], [1, 0]]
+  ];
+}
+function cubicDifferentials(points, t) {
+  const [a,b,c,d] = points, u = 1-t;
+  const v = [0,1].map(i => 3*(u*u*(b[i]-a[i]) + 2*u*t*(c[i]-b[i]) + t*t*(d[i]-c[i])));
+  const a2 = [0,1].map(i => 6*(u*(c[i]-2*b[i]+a[i]) + t*(d[i]-2*c[i]+b[i])));
+  const speed = Math.hypot(...v);
+  if (!speed) throw new RangeError("Undefined curvature at stationary point");
+  return { velocity: v, curvature: (v[0]*a2[1]-v[1]*a2[0]) / speed**3 };
+}
+function continuousRoundedRectPath(width, height, extent, midpoint = 0.22, shoulder = 0.68) {
+  if (![width,height,extent].every(Number.isFinite) || width <= 0 || height <= 0 || extent < 0) throw new RangeError("Invalid geometry");
+  const w=width, h=height, e=Math.min(extent,w/2,h/2);
+  if (!e) return "M0 0H"+w+"V"+h+"H0Z";
+  const seg=cornerSegments(midpoint,shoulder), n=x=>Number(x.toFixed(5));
+  const point = p=>p.map(n).join(" ");
+  const transforms=[
+    ([x,y])=>[w-y*e,x*e], ([x,y])=>[w-x*e,h-y*e],
+    ([x,y])=>[y*e,h-x*e], ([x,y])=>[x*e,y*e]
+  ];
+  let path="M"+point([e,0]);
+  for (const transform of transforms) {
+    path+=" L"+point(transform(seg[0][0]));
+    for (const s of seg) path+=" C"+s.slice(1).map(p=>point(transform(p))).join(" ");
+  }
+  return path+" Z";
+}
+/** inward retreat on a circular end relative to its extremal bounding edge. */
+function capsuleRetreat(height, verticalOffset) {
+  if (!Number.isFinite(height) || height<=0 || !Number.isFinite(verticalOffset) || Math.abs(verticalOffset)>height/2) throw new RangeError("Offset must lie within the circular cap");
+  const r=height/2;
+  return r-Math.sqrt(Math.max(0,r*r-verticalOffset*verticalOffset));
+}
+/** Conservative clearance for a rectangular ink envelope. Real glyphs need optical review. */
+function capsuleInset(height, inkTopOffset, inkBottomOffset, desiredGap) {
+  if (!Number.isFinite(desiredGap) || desiredGap<0 || inkTopOffset>inkBottomOffset) throw new RangeError("Invalid ink envelope");
+  return desiredGap+Math.max(capsuleRetreat(height,inkTopOffset),capsuleRetreat(height,inkBottomOffset));
+}
+function capsuleCenters(width,height) {
+  if (![width,height].every(Number.isFinite) || height<=0 || width<height) throw new RangeError("Horizontal capsule needs width >= height > 0");
+  return [[height/2,height/2],[width-height/2,height/2]];
+}
+
+const el=id=>document.getElementById(id);
+const set=(id,name,value)=>el(id).setAttribute(name,value);
+function draw(){
+ const e=+el('extent').value;el('extentValue').value=e+' px';
+ set('arc','rx',e);set('smooth','d',continuousRoundedRectPath(268,132,e));for(const id of ['arcjoin','smoothjoin']){set(id,'cx',294-e);set(id,'cy',12);}
+ const h=+el('height').value;el('inkheight').max=h-2;const ih=+el('inkheight').value,g=+el('gap').value;
+ const a=ih/2,inset=capsuleInset(h,-a,a,g),ret=capsuleRetreat(h,a);
+ const scale=1.3, cx=20+h/2*scale, cy=76, y=cy-h/2*scale, xInk=20+inset*scale, yInk=cy-a*scale;
+ set('cap','y',y);set('cap','width',280);set('cap','height',h*scale);set('cap','rx',h/2*scale);
+ set('capcenter','d','M'+(cx-5)+' '+cy+'H'+(cx+5)+'M'+cx+' '+(cy-5)+'V'+(cy+5));
+ set('inkbox','d','M'+xInk+' '+yInk+'H'+(xInk+100)+'V'+(cy+a*scale)+'H'+xInk+'Z');
+ set('clear','d','M'+(20+ret*scale)+' '+yInk+'H'+xInk);
+ set('retreat','d','M20 '+yInk+'H'+(20+ret*scale));
+ el('heightValue').value=h+' px';el('inkValue').value=ih+' px';el('gapValue').value=g+' px';el('insetValue').value=inset.toFixed(1)+' px';el('calc').value=g+' + '+ret.toFixed(1);
+}
+for(const id of ['extent','height','inkheight','gap'])el(id).addEventListener('input',draw);draw();
+</script></body></html>

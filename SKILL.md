@@ -1,68 +1,47 @@
 ---
 name: anye-design
 description: >-
-  Design and improve distinctive, usable UI, UX, visual systems and interaction motion;
-  turn a product brief into a design direction, real implementation and evidence-based
-  review. Use for new or redesigned websites, apps, landing pages, dashboards, mobile
-  interfaces, design systems, visual polish, animation and UI/UX audits. Also use
-  when a user says a design feels generic, inconsistent, crowded, flat or unresponsive.
-  Not for backend-only work or copy changes that do not affect the experience.
+  Design and refine exceptional original UI, UX, visual systems and motion through
+  design first principles, perception, geometry, typography, product narrative,
+  interaction and real visual critique. Use for websites, apps, landing pages,
+  dashboards, mobile, design systems, animation, UI/UX audits or when a design
+  feels generic, visually awkward, cluttered, flat, inconsistent or AI-generated.
+  Not for backend-only work without an experience change.
 ---
 
-# Anye Design · Design Harness 2.0
+# Anye Design — craft research harness (2.1 preview)
 
-Design the **experience and its intent**, then pixels. A technically healthy UI is a necessary condition, not evidence of exceptional design. Never equate a Health Score or a low count of design tokens with beauty.
+**Design is a relationship, not a collection of components or values.** Design the meaning, perception, action and time of an experience. Default to Apple-caliber precision and deliberate visual expression, not Apple imitation. A living product's requirements and brand override any default aesthetic.
 
-## Route the work
+## 1. Route and derive the decision
+Read [foundations index](references/foundations/INDEX.md), then relevant deep references, not all legacy guidance. New/major design: load [narrative](references/foundations/narrative.md), [perception](references/foundations/perception.md) and [studio](references/foundations/studio.md). For local issues load the corresponding foundation before modifying it. Geometry/shape: [geometry](references/foundations/geometry.md); UX/motion: [interaction](references/foundations/interaction.md). [Apple study](references/foundations/apple-study.md) explains transferable public design thinking; explore other genuine references for the scene.
 
-Read [director](references/DESIGN-DIRECTOR.md) before making substantive design decisions. Read [decision card](references/DECISION-CARD.md) and [design languages](references/design-languages.md) before implementation. Load only the relevant UI/UX/Motion material in [practice guide](references/design-practice.md), and select 1–3 matching cases from [visual knowledge](references/visual-knowledge.md). Consult project DESIGN.md and actual existing UI first; user intent and existing design system take precedence over any preset.
+1. Establish the user job, content, desired outcome, constraints and brand/cultural thesis. Identify the actual content and what deserves visual emphasis. Edit the content before choosing components. Preserve valid design decisions in existing projects.
+2. For new/major designs explore two materially different **visual compositions** using the same actual content (not two theme swaps). The decision must have a concrete focal object, hierarchy, density, imagery/evidence role, type/space logic, user pathway and tradeoff, with actual sketches/rendered concepts when possible. When the aesthetic decision is consequential and uncertain, show options for owner input. For constrained polish, use before/after, no gratuitous redesign.
+3. Before coding map the content: primary outcome/idea, evidence/support, utility, unnecessary elements. Compose a neutral, content-led layout, then choose visual character. Do not default to cards, three equal columns, a serif hero, pills, big badges or decorative gradients just because a preset suggests them. Distinctive design needs product-specific expression, not fashionable effects.
 
-| Request | Route | Required evidence |
-|---|---|---|
-| Explore direction / concept | Define → compare → recommend | Intent, distinct concepts, tradeoffs; no claim of implementation |
-| New UI or substantial redesign | Define → compare → implement → verify → refine | Intent, real rendered UI, user journey, evidence-based review |
-| Targeted polish | Observe → locate issue → propose → implement → verify | Before/after, preserved design decisions, relevant checks |
-| Audit only | Observe → evaluate → prioritize | Actual evidence, scope/limitations, no unrequested edits |
-| New design feedback | Repair current issue → learn | Case, evidence and scope; keep taste separate from general principle |
+Use [director](references/DESIGN-DIRECTOR.md) and [decision card](references/DECISION-CARD.md) as guides. Substantial task: initialize `node <skill-dir>/scripts/anye-session.mjs init --out .anye-design --mode new` (also refine/audit/concept), fill intent.json with concrete choices and verify `--phase intent`. This record does not replace visual exploration.
 
-## 1. Define the design intent before coding
+## 2. Design and implement through mechanisms
 
-For a substantial task, initialize a local session:
-`node <skill-dir>/scripts/anye-session.mjs init --out .anye-design --mode new`
-Use `refine`, `audit` or `concept` for the other routes. Fill the resulting intent.json with real project facts, not generic adjectives. Validate the intent:
-`node <skill-dir>/scripts/anye-session.mjs verify --dir .anye-design --phase intent`.
+At each important choice, identify **phenomenon → mechanism → actual decision → implementation → boundary → evidence**. Never treat numeric styling values, a named aesthetic, or one brand's convention as universal.
 
-Establish the user, primary outcome, use context, brand/personality, constraints, and what success looks like. For new or major redesigns, compare at least two materially different directions (composition, content hierarchy, visual voice, or interaction model—not simply color swaps). Choose against the brief, state sacrifices, identify a recognizable visual idea. Fix that direction in the intent. For constrained or incremental work, preserve the existing direction and explain the local change instead of gratuitously redesigning.
+- **Narrative:** write and arrange real content around the user's question; make the focal object/claim/action evident. Support it with specific evidence and assets. Create meaningful rhythm by changing relative density as ideas change; keep expert data available and scannable. Remove redundant text and decoration, not useful information.
+- **Perception and typography:** use relative proximity, contrast, alignment and figure-ground to communicate relationships. Set role-based rhythm and typography from actual glyph metrics, language and content. Account for nested gaps/margins, line boxes, real ink and optical balance; inspect actual visual spacing instead of forcing base-4/8 or 2:1 ratios. Match real font size, weight, line-height and tracking, not arbitrary universal tokens.
+- **Geometry:** shape is semantic and relational. Distinguish circular tangent joins from curvature-continuous transitions; choose a consistent curve family by role and platform. Apply concentric geometry only for matching aligned contours (circular radius inset exact, smooth shapes may require visual/offset correction). In an ordinary capsule, place end-action icons at the cap-circle centers then optically align; derive text clearance from curved boundary, actual glyph ink and icon gap, not equal padding or fixed +4px. Review clipping, focus, aspect ratio, nested contour and fallback.
+- **Material/imagery/color:** choose meaningful assets, coherent surface depth and light, precise crop, real contrast; use the least visual separation that communicates grouping. No generic decoration or fake proof. Use appropriate license and accessible semantics.
+- **UX:** design objects, goals, action, feedback, state and recovery. Preserve context, use meaningful signifiers, hit targets, keyboard/touch behavior, actual data truth; cover realistic user paths and important states.
+- **Motion:** animate meaning between states, preserving object identity and continuity where applicable. Tune response by travel, frequency, input and current state; handle reversal, interruption, cancellation and reduced motion. Never use motion as sole feedback or block control on cosmetic timing.
 
-Use a real reference only for a transferable design principle (never reproduce an unrelated proprietary UI). If available, inspect relevant screenshots/working examples before deriving ideas. If visual references are unavailable, say so; use original concept sketches and the local pattern atlas.
+Reuse project primitives when correct. The [core references](references/core/) provide contextual recipes; their fixed numeric guidance and older "iron laws" are subordinate to foundation mechanisms, project/context, applicable standards and optical evidence. [Design practice](references/design-practice.md), [layout archetypes](references/compositions/layout-archetypes.md), [visual knowledge](references/visual-knowledge.md), design languages and [Apple Precision kit](kits/apple-precision/anye.css) are optional examples, not design outcomes or gold standards. Inspect authentic references for relevant transferable techniques; never reproduce someone else's proprietary UI or asset. For a study of shape/space see [original curve/clearance specimen](kits/craft-studies/continuous-corners.html).
 
-## 2. Build the design, not a preset
+## 3. Actual design review, not a score
 
-Choose composition from the task and content. Use [layout archetypes](references/compositions/layout-archetypes.md) as options, not mandatory skeletons. Prefer the project's functional component primitives and tokens. When no system exists, define a small role-based palette, type scale, spacing, shape, surface and motion system from the chosen direction; [Apple Precision kit](kits/apple-precision/anye.css) is only one optional implementation, not the default aesthetic.
+Follow [studio protocol](references/foundations/studio.md). Open rendered full-size desktop/mobile, a reduced snapshot of identical desktop composition, appropriate scrolling and real states. Compare meaningful alternatives/before-after; inspect content hierarchy, type/spatial rhythm/material and a critical micro-detail at real scale and close up. Observe the task: what is this, what matters, what can I do, what happens? Refine the important problem; do not polish a rejected organizing idea.
 
-- **UI:** create a meaningful first impression, reading order and focal point; actual content and imagery should earn their place. Avoid filler, fake statistics, generic AI ornament and repetitive equal-weight structures.
-- **UX:** walk the primary journey end to end; account for error/recovery, loading, empty, input, success and keyboard/touch as applicable. Do not add inert controls or pretend an unavailable backend action succeeds.
-- **Motion:** use continuity, causal feedback and attention to communicate state transitions. Define start/end states, interruption, reduced-motion behavior. Do not add animation just to decorate.
+When possible run `node <skill-dir>/scripts/anye-audit.mjs <url-or-html> --viewports desktop,mobile --stress --out .anye-design/audit`, then actual interaction/state checks. [Verification protocol](references/audit/verification-protocol.md): Gate 1 engineering, Gate 2 observable task, Gate 3 visual and motion critique with real evidence. Distinguish automated diagnostic from aesthetics, self-review from independent/human feedback. Inspect motion via real interaction and timing/frames when applicable; static render isn't animation proof. Report skipped coverage.
 
-Use [design practice](references/design-practice.md) and load only relevant core skills: [space](references/core/01-ui-space-geometry.md), [color/material](references/core/02-ui-color-materials.md), [type](references/core/03-ui-typography-optics.md), [UX states](references/core/04-ux-cognition-states.md), [motion](references/core/05-motion-physics-energy.md), [imagery/icons](references/core/06-imagery-and-icon-system.md). The legacy core/profiles are contextual detail, not a mandate to reproduce Apple style. Follow L1 hard limits. Treat L2 guidance as hypotheses and L3 preferences as choices, document any necessary tradeoff. Reuse existing code where sound.
+Complete review.json with evidence, `node <skill-dir>/scripts/anye-session.mjs verify --dir .anye-design --phase delivery`. **Implementation verified ≠ aesthetic approved.** Record craft status separately: unreviewed, provisional, rejected, human-approved. Only actual human acceptance of this exact artifact can establish human-approved; a validated record, reference study, designer-agent opinion or owner's direction selection does not certify it. If rejected, preserve rejection and revise the direction; never claim top-tier aesthetics from automated tests. See [user-rejected reading-room case](evaluation/FORWARD-TEST.md).
 
-## 3. Review from real evidence, then improve
-
-Run the relevant test for runnable web output (when local Node 22+ and a browser exist):
-`node <skill-dir>/scripts/anye-audit.mjs <url-or-html> --viewports desktop,mobile --stress --out .anye-design/audit`.
-Open the actual screenshots: desktop, mobile and genuine desktop squint; review full-page/important states as needed. Re-run after fixes. Never treat skipped checks, clean DOM, a rendered mockup, or no captured animation as proof of user-task completion.
-
-Follow [verification protocol](references/audit/verification-protocol.md) and [pairwise review](references/audit/pairwise-review.md):
-- Gate 1: block actual engineering defects; report coverage and stress failures separately.
-- Gate 2: verify observable task completion and relevant states (or label untested).
-- Gate 3: assess fit, hierarchy, visual character, functional clarity and motion intent; compare meaningful alternatives or before/after without reference to the author's score. Independent reviewer preferred; disclose self-review. Keep 1–2 strengths and fix the highest-impact weaknesses. Do not force aesthetic changes for their own sake.
-
-Complete .anye-design/review.json with actual supporting files. Run:
-`node <skill-dir>/scripts/anye-session.mjs verify --dir .anye-design --phase delivery`.
-A valid record is not an aesthetic score. If tools, live interaction or references are unavailable, record explicit coverage gaps and report the work as unverified/partial, not shipped.
-
-## 4. Learn and measure
-
-For feedback, read [know-how governance](references/audit/know-how-evolution.md); use the existing learn CLI after fixing the current experience. Record observations with before/after evidence, applicability and counterexample; classify as hard invariant, contextual heuristic, or personal taste. Two repeats nominate a candidate, not a universal law.
-
-To measure whether the skill itself improves results, use [benchmark tasks and review protocol](evaluation/BENCHMARK.md). Compare blinded outputs from no skill, v1.4 and v2.0 with the same brief/model/budget. Keep engineering pass rates separate from human/visual preference, task completion and implementation cost. Do not report a win rate before the trials are run.
+## 4. Durable know-how and honest skill evaluation
+Convert each major finding into a knowledge unit (phenomenon, mechanism, decision, implementation, boundary, evidence). Classify mathematical, empirical, standard, platform, inferred or taste; do not turn fixed values into laws. Preserve counterexamples, source links, current platform support/fallback and real visual proof. Keep new hypotheses provisional until tested. Follow [know-how governance](references/audit/know-how-evolution.md). Use [benchmark](evaluation/BENCHMARK.md) with blind controlled comparisons and human craft feedback, reporting task and engineering results separately. Do not report an improvement rate before trials.

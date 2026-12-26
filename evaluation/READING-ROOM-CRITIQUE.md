@@ -1,0 +1,12 @@
+# Reading room — rejected aesthetic, concrete diagnosis
+
+Source: [actual v2.0 desktop render](evidence/reading-room-desktop.png); user saw that artifact and rejected the AI-like visual outcome. The diagnosis below is a design hypothesis from the visible composition, not a survey of multiple users. Preserve the verified 9/9 local workflow observations and functional mobile fixes; don't mistake them for design approval.
+
+| Visible issue | Mechanism / failure | Next intervention & visual check |
+|---|---|---|
+| A large serif title anchors attention but the supporting panels and their repeated uppercase labels compete with the argument. | Attention does not equal purpose. The actual intellectual content must be the visual focal; generic editorial styling isn't a product-specific idea. | Start from an actual argument/evidence excerpt. Compare reading-focus layout vs evidence-first layout using same source; de-emphasize utilities. Ask which thought the person recalls first. |
+| Three separately bounded regions create a template-like dashboard even when the reading task is linear. | Enclosure and persistent equal visual activity compete with semantic grouping. | Use the smallest working navigation context; prioritize main reading measure, sources adjacent to relevant content, notes as a contextual action. Retain persistent tools only where a task needs them. Compare swipe/mobile path and full desktop composition. |
+| Repeated labels, decorative typography and whitespace don't express a distinct editorial narrative. | Content hierarchy was selected from a style preset rather than edited against the task. | Remove redundant section labels, use real copy, structured evidence and actual editorial voice. Design density shifts as content changes; test real longer article and source. |
+| Functional implementation passed but self-review accepted a generic composition. | Engineering validation is not craft judgment. | Require actual visual alternatives before implementation, critical close inspection of type/space/geometry, and owner aesthetic feedback. Keep this rejected baseline in evaluation; a new candidate remains provisional. |
+
+This is not an assertion that all sidebars, serif typography, labels, or panels are wrong. They can be right for a different job. The issue is the combination and relationship to this particular reading goal. A redesigned candidate and independent blind comparison are still required.

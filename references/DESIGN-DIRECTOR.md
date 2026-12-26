@@ -18,7 +18,7 @@ Ask a question only when uncertainty would materially change design or workflow.
 Explore at least two options that differ on their **organizing idea**:
 - One option may emphasize a single immersive hero or editorial narrative; another may emphasize information structure, interaction, or a compact workspace.
 - Make each alternative concrete: one-sentence visual thesis, section/region order, first viewport focal point, visual treatment, user pathway.
-- Use simple wireframes/reference boards when useful; if only a concept is requested, stop at a purposeful visual comparison.
+- Use actual content in neutral visual sketches or reference boards for materially new art direction; inspect two different structures at comparable scale; if only a concept is requested, stop at a purposeful visual comparison.
 - Evaluate each against user outcome, brand fit, distinctive character, cognitive effort, feasibility and constraints.
 - Choose one. Record the tradeoff and a preserve list. Do not average incompatible ideas.
 
@@ -43,4 +43,4 @@ Prefer existing authentic product screenshots, local previews, real photography/
 
 ## 5. Deliverable
 
-Use the session's intent.json as the compact, project-specific decision artifact; it is input to implementation and later review. Record unresolved assumptions and follow up on them only where they change the experience. A complete intent is necessary, not proof of a good idea.
+Use the session's intent.json as the compact, project-specific decision artifact; it is input to implementation and later review. Record unresolved assumptions and follow up on them only where they change the experience. A complete intent is necessary, not proof of a good idea. Add the actual visual priority map and relevant craft decisions (mechanism, actual implementation, boundary, observable check). Do not turn the template into a generic page or fill it instead of designing. Record owner feedback explicitly.

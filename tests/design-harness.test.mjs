@@ -59,3 +59,28 @@ test("benchmark correctly unmasks a reviewed result, rejects duplicate or incomp
  assert.equal(aggregate(a,[...r,r[0]]).invalid.length,1);
  r[0].evidenceNote="";assert.equal(aggregate(a,r).invalid.length,1);
 }));
+
+test("craft verdict remains separate; actual review feedback required for accepted or rejected status",()=>withTemp(dir=>{
+  const i=validIntent("concept");initSession(dir,"concept");const r=read(resolve(dir,"review.json"));
+  writeFileSync(resolve(dir,"sketch.txt"),"original concept sketch");
+  Object.assign(r,{status:"concept-reviewed",artifactType:"concept",reviewMode:"self-review",
+    evidence:[{label:"Sketch",path:"sketch.txt"}],engineering:{status:"not-applicable",note:"No implementation."},ux:{status:"not-tested",note:"Concept only.",tasks:[]},
+    visual:{verdict:"Review preliminary.",evidenceNote:"Visual record.",preserve:["Reading focus"],improve:["Compare with human judgment."],craftStatus:"provisional"},
+    motion:{status:"not-tested",note:"Concept only.",evidence:[]}});
+  assert.deepEqual(verifyDelivery(dir,i,r),[]);
+  r.visual.craftStatus="human-approved";assert.ok(verifyDelivery(dir,i,r).some(x=>x.includes("feedback evidence")));
+  r.visual.feedbackEvidence="sketch.txt";assert.ok(verifyDelivery(dir,i,r).some(x=>x.includes("self-review cannot claim")));
+  r.visual.craftStatus="rejected";r.visual.feedbackEvidence="";assert.ok(verifyDelivery(dir,i,r).some(x=>x.includes("feedback evidence")));
+  writeFileSync(resolve(dir,"feedback.txt"),"Recorded reviewer rejected this composition.");
+  r.visual.feedbackEvidence="feedback.txt";assert.deepEqual(verifyDelivery(dir,i,r),[]);
+}));
+
+test("craft benchmark default compares baseline, v2.0 and v2.1; historical variants supported",()=>withTemp(dir=>{
+  initBenchmark(dir,[{id:"case",brief:"Case"}],1);
+  const plan=read(resolve(dir,"assignments.private.json"));
+  assert.deepEqual(plan.variants,["baseline","v2.0","v2.1"]);
+  assert.equal(plan.assignments.length,3);
+  assert.throws(()=>initBenchmark(resolve(dir,"bad"),[{id:"case",brief:"Case"}],1,["baseline","baseline"]),/distinct/);
+  const legacy=initBenchmark(resolve(dir,"legacy"),[{id:"case",brief:"Case"}],1,["baseline","v1.4","v2.0"]);
+  assert.equal(legacy.pairs,3);
+}));

@@ -21,6 +21,8 @@
 
 ## Gate 3 — 产品意图与审美评审
 
+先读 [Studio protocol](../foundations/studio.md)。审美状态独立：unreviewed / provisional（自评或非用户评审）/ rejected（真实否定）/ human-approved（真实人类对当前产物明确认可，并附证据）。不要把请求执行一个方向视为成品认可。拒绝后重新设计并评审新版本，不覆盖旧负面证据。
+
 遵循 [独立两两评审](pairwise-review.md)。实际打开截图/关键交互证据，从任务与品牌出发，先判断视觉主张和整体节奏，再处理局部光学精度。
 
 记录：
@@ -32,6 +34,6 @@
 
 ## 交付记录
 
-使用 `scripts/anye-session.mjs` 的 intent.json 和 review.json：先记录设计意图，交付时附真实文件证据、Gate 1 报告、任务检查和评审模式。不同任务有不同结论：verified（实现验证）、partial/unverified、blocked、concept-reviewed、audit-reviewed。记录验证通过不等于所有功能或视觉质量获证。
+使用 `scripts/anye-session.mjs` 的 intent.json 和 review.json：先记录设计意图，交付时附真实文件证据、Gate 1 报告、任务检查和评审模式。不同任务有不同结论：verified（实现验证）、partial/unverified、blocked、concept-reviewed、audit-reviewed。记录验证通过不等于所有功能或视觉质量获证。输出中保留实现 status、craftStatus 两列，旧记录缺少 craft 状态视为 unreviewed；不得把工程 verified 宣传为审美认可。
 
 用户界面回应只需报告真实完成结果、核心设计决定、未覆盖风险、截图/报告位置。不要增加冗长的例行评分。

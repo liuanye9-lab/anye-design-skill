@@ -1,16 +1,23 @@
-# Anye Design Skill · 2.0 Preview
+# Anye Design Skill · 2.1 Craft Research Preview
 
 **Design Harness：以产品意图驱动 UI / UX / Motion，实现有辨识度的视觉、可用的体验、真实的质量验证。**
 
-v1.4 擅长工程防错；2.0 将设计决策、视觉表达、任务体验、动效语义与评估闭环串联起来。健康分代表自动检测结果，不代表审美质量。2.0 是可测试的候选版，尚未完成跨模型/真实项目的盲评 Benchmark，不宣称已经提升设计胜率。
+v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被真实用户明确否定其视觉质量。2.1 不再把增加规则/分数当作设计进步：从产品叙事、视觉认知、光学排版、几何、空间、交互和动效第一性原理反推实现，默认追求 Apple 级精度而非套皮。候选版尚未完成盲评 Benchmark 和人类审美认可，不能宣称已达到顶级或提高胜率。
 
 ## 设计工作流
 
 1. **Define**：明确用户、任务结果、品牌内核、内容与约束。
 2. **Explore**：新设计对比至少两个实质不同的视觉/交互方向；局部优化保留有效设计。
-3. **Implement**：以项目设计系统为先；从 Precision、Editorial、Technical、Industrial 等语言中有理由地选择、组合。Apple Precision 仍可用，不再是默认皮肤。
+3. **Implement**：以项目设计系统为先；从 Precision、Editorial、Technical、Industrial 等语言中有理由地选择、组合。Apple Precision 仍可用，但不是默认皮肤。以具体任务和底层关系为先。
 4. **Verify**：自动工程检查 + 实际任务路径 + 真实截图/独立审美评审。
 5. **Learn**：把反馈提炼成有证据、适用条件和反例的知识，品味与不变量分离。
+
+## 第一性原理研究入口
+
+- [Foundations](references/foundations/INDEX.md)：从现象到机制、实现、边界与证据。
+- [Apple 公开设计体系拆解](references/foundations/apple-study.md)：排版/光学、布局、几何、材料、Motion、产品叙事。
+- [曲率、胶囊与间距互动研究](kits/craft-studies/continuous-corners.html)：原始、可运行的数学及视觉样本；[实际桌面/手机验证证据](evaluation/CRAFT-STUDY.md)，不是苹果私有曲线或质量认证。
+- [Studio protocol](references/foundations/studio.md)：把机制变成原创视觉与可追溯评审，人工审美决定独立于工程通过。
 
 ## 文件入口
 

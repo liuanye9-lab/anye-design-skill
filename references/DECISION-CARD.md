@@ -1,6 +1,6 @@
 # Decision card — non-negotiables, heuristics, taste (2.0)
 
-Read in ~30 seconds; do not interpret all design choices as physics laws. A project's user needs, brand and existing design system outrank default aesthetics. Document exceptional tradeoffs.
+Read alongside [Foundations](foundations/INDEX.md); do not interpret all design choices as physics laws. A project's user needs, brand and existing design system outrank default aesthetics. Document exceptional tradeoffs.
 
 ## L1 — engineering / task integrity (must meet or disclose unverified)
 
@@ -15,7 +15,7 @@ Read in ~30 seconds; do not interpret all design choices as physics laws. A proj
 ## L2 — design heuristics (adapt to the task)
 
 8. Derive focal point from content/outcome; establish hierarchy, reading order, and information grouping before decorative treatments.
-9. Prefer a consistent rhythm, alignment grid and intentional optical balance. Base-4/8, concentric radii and gap ownership help when appropriate; use measured optical judgment, not rote formulas.
+9. Prefer a consistent rhythm, alignment grid and intentional optical balance. Base-4/8 and gap ownership are possible conventions; use visible net gap. Match curve family/shape role; circular concentric offsets and cap center/retreat relations have mathematical applicability limits. Review actual glyph/contour and use measured optical judgment, not rote formulas.
 10. Limit redundant borders, nested containers, competing badges, gradients, meaningless ornaments and repetitive equal-weight cards; allow purposeful density, expressive layouts and legitimate groupings.
 11. Favor role-based tokens for type/color/shape/spacing. Entropy counts are diagnostics, not quality objectives; a richer editorial or data scene can require more roles than a compact tool.
 12. Assign visual weight by importance: one clear next action per decision point, not a rigid count for an entire page. Reveal complexity progressively where useful; do not hide essential expert controls.
@@ -26,7 +26,7 @@ Read in ~30 seconds; do not interpret all design choices as physics laws. A proj
 
 ## L3 — style and personal taste (select intentionally)
 
-17. Select a style only after defining intent. Precision, editorial, technical and industrial are optional visual languages; no mandatory Apple kit, glass, capsule, large radius, palette or typography.
+17. Select a style only after defining intent. Precision, editorial, technical and industrial are optional visual languages; default Apple-caliber care does not require an Apple skin; no mandatory Apple kit, glass, capsule, large radius, palette or typography.
 18. Match project brand and existing primitives; use a coherent icon system and role-based imagery rather than mixing defaults.
 19. When the user has explicit preferences, apply them locally; use `know-how/taste-profile.md` only if appropriate. Do not promote taste into a global hard rule.
 20. Apply relevant principles from the core references and audit taxonomy in context. New learning must include evidence, applicability and counterexamples.

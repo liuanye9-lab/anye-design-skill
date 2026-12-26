@@ -43,7 +43,7 @@ export function initSession(dir, mode = "new") {
     evidence: [], // path relative to this session directory
     engineering: { status: "not-tested", report: "", note: "" },
     ux: { status: "not-tested", tasks: [], note: "" },
-    visual: { verdict: "", evidenceNote: "", preserve: [], improve: [] },
+    visual: { verdict: "", evidenceNote: "", preserve: [], improve: [], craftStatus: "unreviewed", feedbackEvidence: "" },
     motion: { status: "not-tested", note: "", evidence: [] },
     limitations: [], residualRisks: []
   });
@@ -89,6 +89,11 @@ export function verifyDelivery(dir, intent, review) {
   if (!["web", "native", "design-artifact", "concept"].includes(review.artifactType)) issues.push("review: invalid artifactType");
   if (!Array.isArray(review.evidence) || !review.evidence.length || review.evidence.some(e => !isObj(e) || !good(e.label) || !dirSafeFile(dir, e.path))) issues.push("review: supply real, nonempty evidence files inside the session directory");
   if (!isObj(review.visual) || !good(review.visual.verdict) || !good(review.visual.evidenceNote) || !strings(review.visual.preserve, 1) || !strings(review.visual.improve, 1)) issues.push("review: visual verdict, evidence, preserve and improve (or reason why none) required");
+  // Old 2.0 records remain valid but cannot imply human approval.
+  const craftStatus = review.visual?.craftStatus ?? "unreviewed";
+  if (!["unreviewed", "provisional", "rejected", "human-approved"].includes(craftStatus)) issues.push("review: invalid craftStatus");
+  if (["rejected", "human-approved"].includes(craftStatus) && !dirSafeFile(dir, review.visual?.feedbackEvidence)) issues.push("review: rejected or human-approved craft requires actual feedback evidence file");
+  if (craftStatus === "human-approved" && review.reviewMode === "self-review") issues.push("review: self-review cannot claim human-approved craft; record actual human feedback and independent review mode");
   if (!isObj(review.engineering) || !["passed", "failed", "not-tested", "not-applicable"].includes(review.engineering.status) || !good(review.engineering.note)) issues.push("review: engineering status and coverage note required");
   if (!isObj(review.ux) || !["passed", "failed", "not-tested", "not-applicable"].includes(review.ux.status) || !good(review.ux.note)) issues.push("review: UX status and coverage note required");
   if (!isObj(review.motion) || !["passed", "failed", "not-tested", "not-applicable"].includes(review.motion.status) || !good(review.motion.note)) issues.push("review: motion status and coverage note required");
@@ -135,7 +140,7 @@ function main() {
     const review = phase === "delivery" ? read(resolve(root, "review.json")) : null;
     const issues = phase === "delivery" ? verifyDelivery(root, intent, review) : verifyIntent(intent);
     const incomplete = review && ["partial", "blocked", "unverified"].includes(review.status);
-    console.log(JSON.stringify({ phase, valid: issues.length === 0, status: review?.status || "intent-recorded", issues }, null, 2));
+    console.log(JSON.stringify({ phase, valid: issues.length === 0, status: review?.status || "intent-recorded", ...(review ? { craftStatus: review.visual?.craftStatus ?? "unreviewed" } : {}), issues }, null, 2));
     process.exitCode = issues.length ? 1 : incomplete ? 2 : 0;
   } else {
     console.log("Usage: anye-session.mjs init --out .anye-design --mode new|refine|audit|concept\n       anye-session.mjs verify --dir .anye-design --phase intent|delivery");

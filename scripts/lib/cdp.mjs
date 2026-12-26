@@ -241,15 +241,18 @@ export async function launchBrowser() {
       return res.result?.value;
     }
 
-    async function screenshot(outPath, { fullPage = false } = {}) {
+    async function screenshot(outPath, { fullPage = false, scale = 1 } = {}) {
       mkdirSync(dirname(outPath), { recursive: true });
       const params = { format: "png", fromSurface: true };
       if (fullPage) {
         const metrics = await pageSend("Page.getLayoutMetrics");
         const contentSize = metrics.cssContentSize || metrics.contentSize;
         const clipHeight = Math.min(Math.ceil(contentSize.height || height), 5000);
-        params.clip = { x: 0, y: 0, width, height: clipHeight, scale: 1 };
+        params.clip = { x: 0, y: 0, width, height: clipHeight, scale };
         params.captureBeyondViewport = true;
+      } else if (scale !== 1) {
+        // Scale the existing viewport capture; keep CSS layout and media queries unchanged.
+        params.clip = { x: 0, y: 0, width, height, scale };
       }
       const { data } = await pageSend("Page.captureScreenshot", params, 20000);
       writeFileSync(outPath, Buffer.from(data, "base64"));

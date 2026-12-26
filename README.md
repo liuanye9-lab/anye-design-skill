@@ -1,86 +1,59 @@
-# Anye Design Skill (`anye-design` · v1.4)
+# Anye Design Skill · 2.0 Preview
 
-**从第一性原理到可复制高质感零件、设计熵量化、自动压力测试与外部校准的完整 UI / UX / Motion AI Design Skill。**  
-*A first-principles UI, UX, and Motion design system & zero-dependency Chrome CDP verification skill — featuring copy-ready Apple Precision primitives, self-hosted fonts, Design Entropy telemetry, 4-scenario stress testing, external site calibration, independent pairwise review, and governed Know-How self-evolution.*
+**Design Harness：以产品意图驱动 UI / UX / Motion，实现有辨识度的视觉、可用的体验、真实的质量验证。**
 
----
+v1.4 擅长工程防错；2.0 将设计决策、视觉表达、任务体验、动效语义与评估闭环串联起来。健康分代表自动检测结果，不代表审美质量。2.0 是可测试的候选版，尚未完成跨模型/真实项目的盲评 Benchmark，不宣称已经提升设计胜率。
 
-## 为什么 v1.4 能稳定产出好视觉（而不只是“防丑”）？
+## 设计工作流
 
-| 痛点 | Anye v1.4 的工程解法 |
-| --- | --- |
-| AI 读文字规则每次重新推导都会走样 | **`kits/apple-precision/` 可复制零件库**：`anye.css`（8 大参考原语 + 双模暗色）、`tailwind.preset.js`、`shadcn-theme.css`，让 AI 用现成精密零件拼装 |
-| Windows 下 `SF Pro / PingFang` 回退成微软雅黑毁质感 | **`kits/fonts/` 跨平台字体方案**：内置自托管开源 `InterVariable.woff2` + 无 CLS 度量回退 + CJK 开源字体配对 |
-| “和谐统一”停留在玄学形容词 | **Design Entropy（设计熵）6 维量化**：自动统计真实 DOM 中的字号、颜色、圆角、阴影、间距与左对齐主轴数 |
-| 静态好看、真实数据一上就崩 | **4 场景自动压力测试（`--stress`）**：自动注入 1.4× 伪本地化、50 字超长名、200% 文本缩放、字体回退并重测溢出裁切 |
-| 自测自夸循环验证 | **外部标杆站校准集（`anye-calibrate.mjs`）** 实测 Apple / Linear / Stripe / Vercel 调校误报率 + **独立盲审两两对比（`anye-compare.mjs`）** |
-| 长上下文遗忘规则 & 知识库越用越脏 | **1 页 20 条决策卡（`DECISION-CARD.md`）** + **原理与个人品味解耦（`taste-profile.md`）** + 冲突检测 + 180 天过期降权 |
+1. **Define**：明确用户、任务结果、品牌内核、内容与约束。
+2. **Explore**：新设计对比至少两个实质不同的视觉/交互方向；局部优化保留有效设计。
+3. **Implement**：以项目设计系统为先；从 Precision、Editorial、Technical、Industrial 等语言中有理由地选择、组合。Apple Precision 仍可用，不再是默认皮肤。
+4. **Verify**：自动工程检查 + 实际任务路径 + 真实截图/独立审美评审。
+5. **Learn**：把反馈提炼成有证据、适用条件和反例的知识，品味与不变量分离。
 
----
+## 文件入口
 
-## 目录结构
+- [SKILL.md](SKILL.md)：跨 Agent 轻量任务路由。
+- [Design Director](references/DESIGN-DIRECTOR.md)：设计决策与视觉方向。
+- [Decision Card](references/DECISION-CARD.md)：L1 工程红线、L2 经验规则、L3 风格偏好。
+- [Design Languages](references/design-languages.md)、[UI/UX/Motion Practice](references/design-practice.md)。
+- [Visual Knowledge](references/visual-knowledge.md) 与 [原创可运行样本图谱](kits/visual-patterns/atlas.html)。
+- 既有 `references/core/`, `profiles/`, `kits/apple-precision/`, `kits/fonts/`, `know-how/` 均保留。
+- [Benchmark](evaluation/BENCHMARK.md) 与六个固定场景 [tasks.json](evaluation/tasks.json)。
 
-```text
-anye-design-skill/
-├── SKILL.md                                 # 极速渐进式路由入口（跨 Agent 通用）
-├── kits/                                    # 【直接复制拼装的代码零件与字体】
-│   ├── apple-precision/
-│   │   ├── anye.css                         #   双模 Token（media + .dark/[data-theme]）+ 8 大参考原语
-│   │   ├── tailwind.preset.js               #   Tailwind CSS 主题预设
-│   │   ├── shadcn-theme.css                 #   shadcn/ui 语义变量桥接
-│   │   └── showcase.html                    #   8 大原语交互展示与自检基准页
-│   └── fonts/
-│       ├── InterVariable.woff2              #   自托管开源可变西文字体（SIL OFL, 344KB）
-│       └── fonts.css                        #   无 CLS 度量回退 + CJK 跨平台字体栈
-├── references/
-│   ├── DECISION-CARD.md                     # 【1 页 20 条核心决策卡】开工 30 秒必读
-│   ├── core/01–06                           # 空间几何 / 色彩材质 / 排版光学 / UX 状态机 / 动效能效 / 图片与图标
-│   ├── compositions/layout-archetypes.md    # 4 大场景带精确栅格参数的构图原型库
-│   ├── presets/apple-precision.*            # Apple Precision 规范与 W3C DTCG 2025.10 Token JSON
-│   ├── profiles/*.md                        # Workspace / Landing / Mobile / Docs 载体个性覆盖
-│   └── audit/                               # 18 大负面病理词典（BC-01..BC-18）/ 三层验收 / 独立两两盲审 / 沉淀治理
-├── know-how/                                # 【自进化知识库】DIGEST.md + index.json + entries/ + taste-profile.md
-├── calibration/sites.json                   # 【外部标杆校准集】Apple / Linear / Stripe / Vercel + 本地对照页
-├── scripts/                                 # 【零 npm 依赖 Node 22+ 工具链】
-│   ├── anye-audit.mjs                       #   Gate 1 体检 + 设计熵 + CLS/动效遥测 + --stress 压测 + 证据截图
-│   ├── anye-compare.mjs                     #   零依赖离线两两/三方向同屏对比页生成器
-│   ├── anye-calibrate.mjs                   #   外部标杆网站误报率与召回率回归校准
-│   ├── anye-learn.mjs                       #   第一性原理自动沉淀、查重、冲突检测、180 天降权与双端同步
-│   └── fetch-fonts.mjs                      #   更新自托管 Inter Variable WOFF2
-├── fixtures/                                # bad-ai-slop.html vs good-apple-precision.html
-└── tests/                                   # 单元测试 + 真机浏览器端到端测试（node --test）
+## 使用
+
+Antigravity 可放入用户或项目的 skills 目录；Claude Code / Codex 等支持 Agent Skills 的环境可从仓库安装（具体位置按宿主实现）：
+
+```bash
+npx skills add liuanye9-lab/anye-design-skill --skill anye-design
 ```
 
----
+Node.js 22+，本机 Chrome/Chromium/Edge 可运行零依赖工具。Windows 若默认浏览器启动失败，可设置 CHROME_PATH 指向可用 Edge 或 Chrome。
 
-## 快速开始
-
-### 1. 安装 Skill
-- **Antigravity**：放入 `~/.gemini/config/skills/anye-design-skill`（全局）或项目 `.agents/skills/anye-design-skill`。
-- **Claude Code / Cursor / Codex**：
-  ```bash
-  npx skills add liuanye9-lab/anye-design-skill --skill anye-design
-  ```
-
-### 2. 零依赖命令行工具（仅需 Node.js 22+ 与本机 Chrome/Edge）
 ```bash
-# 完整体检 + 4 场景压力测试 + 生成真机证据截图包
-node scripts/anye-audit.mjs http://localhost:3000 --viewports desktop,mobile --stress --out .anye-audit
+# 任务证据合同（在目标项目中运行；替换 <skill-dir> 为实际 Skill 目录）
+node <skill-dir>/scripts/anye-session.mjs init --out .anye-design --mode new
+# 填写 intent.json，编码前检查
+node <skill-dir>/scripts/anye-session.mjs verify --dir .anye-design --phase intent
 
-# 生成两两 / 多方向离线同屏对比页
-node scripts/anye-compare.mjs .anye-audit/v1 .anye-audit/v2 --labels "改前,改后" --out .anye-audit/compare.html
+# 实际页面体检 / 压测 / 证据截图
+node <skill-dir>/scripts/anye-audit.mjs http://localhost:3000 --viewports desktop,mobile --stress --out .anye-design/audit
+# 填写 review.json 并关联真实证据
+node <skill-dir>/scripts/anye-session.mjs verify --dir .anye-design --phase delivery
 
-# 跑外部标杆网站误报率校准（或加 --local-only 仅跑本地基准）
-node scripts/anye-calibrate.mjs
-
-# 查看已沉淀的 Know-How 速读摘要 / 查重 / 自动沉淀
+# 仓库中的其他工具
+node scripts/anye-compare.mjs .anye-audit/v1 .anye-audit/v2 --labels A,B --out .anye-audit/compare.html
+node scripts/anye-calibrate.mjs --local-only
 node scripts/anye-learn.mjs digest
-node scripts/anye-learn.mjs search "深色 对比"
 
-# 运行全部测试
+# 规划盲评试验（不自动生成页面或伪造评估）
+node scripts/anye-benchmark.mjs init --out .anye-benchmark --runs 2
+node scripts/anye-benchmark.mjs report --dir .anye-benchmark
 node --test tests/*.test.mjs
 ```
 
-## License
+证据合同验证完整性，不自动评判视觉；Benchmark 偏好汇总按真实评审记录，空试验不会产生胜率。详见 [验收协议](references/audit/verification-protocol.md)。
 
-[MIT](./LICENSE)
+[MIT License](LICENSE)

@@ -1,66 +1,68 @@
 ---
 name: anye-design
 description: >-
-  First-principles UI, UX, and Motion design specification, copy-ready Apple Precision CSS/Tailwind
-  component kit, layout archetype library, 18-code Bad-Case pathology taxonomy (BC-01..BC-18),
-  self-evolving Know-How engine, and zero-dependency Chrome CDP audit/stress/pairwise-compare suite
-  (Anye Design Skill v1.4). Use when designing, building, refactoring, polishing, or auditing web
-  apps, landing pages, dashboards, mobile UIs, components, or interaction animations. Not for
-  backend-only work or trivial copy/logic tweaks that do not affect UI, UX, or motion.
-license: MIT
-metadata:
-  version: "1.4.0"
-  author: "Anye"
-  compatibility: >-
-    Host-neutral Markdown skill for Antigravity, Claude Code, Cursor, Codex, Windsurf, and Cline.
-    Zero-dependency Gate 1 audit, stress-test, compare, calibration, and Know-How CLIs require
-    Node.js 22+ and a local Chrome, Chromium, or Edge browser.
+  Design and improve distinctive, usable UI, UX, visual systems and interaction motion;
+  turn a product brief into a design direction, real implementation and evidence-based
+  review. Use for new or redesigned websites, apps, landing pages, dashboards, mobile
+  interfaces, design systems, visual polish, animation and UI/UX audits. Also use
+  when a user says a design feels generic, inconsistent, crowded, flat or unresponsive.
+  Not for backend-only work or copy changes that do not affect the experience.
 ---
 
-# Anye Design Skill (`anye-design` · v1.4)
+# Anye Design · Design Harness 2.0
 
-> **可复制零件打底 · 第一性原理为骨 · Apple Precision 为默认预设（不写死） · 客观设计熵 + 压力测试 + 独立两两盲审为门禁 · Know-How 自动治理进化。**
+Design the **experience and its intent**, then pixels. A technically healthy UI is a necessary condition, not evidence of exceptional design. Never equate a Health Score or a low count of design tokens with beauty.
 
----
+## Route the work
 
-## 一、开工极速加载路由（低上下文损耗 · 防止长对话遗忘）
+Read [director](references/DESIGN-DIRECTOR.md) before making substantive design decisions. Read [decision card](references/DECISION-CARD.md) and [design languages](references/design-languages.md) before implementation. Load only the relevant UI/UX/Motion material in [practice guide](references/design-practice.md), and select 1–3 matching cases from [visual knowledge](references/visual-knowledge.md). Consult project DESIGN.md and actual existing UI first; user intent and existing design system take precedence over any preset.
 
-不要一口气通读所有厚重手册。常规任务只需按以下顺序读取极少文件：
+| Request | Route | Required evidence |
+|---|---|---|
+| Explore direction / concept | Define → compare → recommend | Intent, distinct concepts, tradeoffs; no claim of implementation |
+| New UI or substantial redesign | Define → compare → implement → verify → refine | Intent, real rendered UI, user journey, evidence-based review |
+| Targeted polish | Observe → locate issue → propose → implement → verify | Before/after, preserved design decisions, relevant checks |
+| Audit only | Observe → evaluate → prioritize | Actual evidence, scope/limitations, no unrequested edits |
+| New design feedback | Repair current issue → learn | Case, evidence and scope; keep taste separate from general principle |
 
-| 任务类型 | 必读（轻量极速） | 按需深入 |
-| --- | --- | --- |
-| **0→1 设计 / 实现新界面** | 1. [20 条决策卡](references/DECISION-CARD.md)<br/>2. [Know-How 速读](know-how/DIGEST.md)<br/>3. [可复制零件库](kits/apple-precision/anye.css)（或项目本地 `DESIGN.md`）<br/>4. 从 [构图原型库](references/compositions/layout-archetypes.md) 选 1 个骨架 | 需特定平台参数 → `references/profiles/*.md`<br/>需个人风格微调 → `know-how/taste-profile.md`<br/>需图片/图标细则 → `references/core/06-imagery-and-icon-system.md`<br/>需深挖原理 → `references/core/01–05` |
-| **体检 / 重构已有界面** | 1. 运行 `scripts/anye-audit.mjs --stress`<br/>2. [18 大负面病理词典](references/audit/bad-case-taxonomy.md)<br/>3. [三层验收协议](references/audit/verification-protocol.md) | 独立两两对比 → [独立盲审协议](references/audit/pairwise-review.md) + `scripts/anye-compare.mjs` |
-| **沉淀新教训 / 用户指出不好** | [自动沉淀与治理协议](references/audit/know-how-evolution.md) | `scripts/anye-learn.mjs`（查重 / 写档 / 冲突检测 / 180 天降权 / 双端同步） |
+## 1. Define the design intent before coding
 
----
+For a substantial task, initialize a local session:
+`node <skill-dir>/scripts/anye-session.mjs init --out .anye-design --mode new`
+Use `refine`, `audit` or `concept` for the other routes. Fill the resulting intent.json with real project facts, not generic adjectives. Validate the intent:
+`node <skill-dir>/scripts/anye-session.mjs verify --dir .anye-design --phase intent`.
 
-## 二、标准执行工作流（4 步出稳定高质感）
+Establish the user, primary outcome, use context, brand/personality, constraints, and what success looks like. For new or major redesigns, compare at least two materially different directions (composition, content hierarchy, visual voice, or interaction model—not simply color swaps). Choose against the brief, state sacrifices, identify a recognizable visual idea. Fix that direction in the intent. For constrained or incremental work, preserve the existing direction and explain the local change instead of gratuitously redesigning.
 
-### Step 1：选零件 + 定骨架（不从零发明像素）
-1. **复用代码零件**：优先直接引入或复制 `kits/apple-precision/anye.css`（含 8 大参考原语与双模暗色）、`kits/fonts/fonts.css`（自托管 `InterVariable.woff2` + 无 CLS 度量回退，彻底解决 Windows 微软雅黑回退问题），Tailwind/shadcn 项目复用 `tailwind.preset.js` / `shadcn-theme.css`。
-2. **锁定场景模式与构图原型**：判定 `Operate / Read / Persuade`，从 `references/compositions/layout-archetypes.md` 挑定明确栅格原型（拒绝万事套三栏等大图标卡）。
-3. **重磅页面先发散择优**：0→1 重要页面可先做 2 个差异化方向，用 `scripts/anye-compare.mjs` 同屏两两对比选优后再深挖。
+Use a real reference only for a transferable design principle (never reproduce an unrelated proprietary UI). If available, inspect relevant screenshots/working examples before deriving ideas. If visual references are unavailable, say so; use original concept sketches and the local pattern atlas.
 
-### Step 2：严守 20 条决策卡落地
-严格对照 `references/DECISION-CARD.md` 执行：Base-4 模数与单一 `gap` 归属、同心圆 $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{Padding})$、双模 APCA（兼容 `prefers-color-scheme` 与 `.dark / [data-theme="dark"]`）、收束设计熵（字号 ≤ 7、非胶囊圆角 ≤ 4、阴影 ≤ 3）、44px 触控与 16px 输入下限、静止外热区 + 内部子层微浮、合成层零空转动效、单一图标库与固定图片比例。
+## 2. Build the design, not a preset
 
-### Step 3：客观体检 + 压力测试 + 独立两两盲审
-可运行页面交付前必须跑通三层验证：
+Choose composition from the task and content. Use [layout archetypes](references/compositions/layout-archetypes.md) as options, not mandatory skeletons. Prefer the project's functional component primitives and tokens. When no system exists, define a small role-based palette, type scale, spacing, shape, surface and motion system from the chosen direction; [Apple Precision kit](kits/apple-precision/anye.css) is only one optional implementation, not the default aesthetic.
 
-```bash
-node <skill-dir>/scripts/anye-audit.mjs <url-or-html> --viewports desktop,mobile --stress --out .anye-audit
-```
+- **UI:** create a meaningful first impression, reading order and focal point; actual content and imagery should earn their place. Avoid filler, fake statistics, generic AI ornament and repetitive equal-weight structures.
+- **UX:** walk the primary journey end to end; account for error/recovery, loading, empty, input, success and keyboard/touch as applicable. Do not add inert controls or pretend an unavailable backend action succeeds.
+- **Motion:** use continuity, causal feedback and attention to communicate state transitions. Define start/end states, interruption, reduced-motion behavior. Do not add animation just to decorate.
 
-1. **Gate 1（客观硬红线 + 设计熵 + 4 场景自动压测）**：
-   - 自动检测几何/同心圆/叠距、官方校准版 APCA-W3（明+暗双机制）、6 维设计熵、44px/16px/焦点环、CDP 动效/CLS/长帧/悬停逃逸/60ms 连点滚锁、以及 **1.4× 伪本地化 / 50 字长名 / 200% 缩放 / 字体回退** 4 场景压力测试；
-   - 按 P0 / P1 / P2 分层加权给出 **Health Score（`0–100`）**，清零所有 P0 与不合理的 P1 后放行。
-2. **Gate 2（UX 认知与真实数据核查）**：终点闭环、认知负荷 8 项计分（失败 ≤ 1）、六态完备、零假文案假数据。
-3. **Gate 3（独立盲审 + 两两对比）**：
-   - 优先按 `references/audit/pairwise-review.md` 派发**无代码上下文的独立评审子 Agent**（或用 `scripts/anye-compare.mjs` 生成 Before/After 或 A/B 同屏对比页），基于真实截图做 5 维两两裁决、强制 2–3 处视觉减法并锁定 Preserve 亮点。
+Use [design practice](references/design-practice.md) and load only relevant core skills: [space](references/core/01-ui-space-geometry.md), [color/material](references/core/02-ui-color-materials.md), [type](references/core/03-ui-typography-optics.md), [UX states](references/core/04-ux-cognition-states.md), [motion](references/core/05-motion-physics-energy.md), [imagery/icons](references/core/06-imagery-and-icon-system.md). The legacy core/profiles are contextual detail, not a mandate to reproduce Apple style. Follow L1 hard limits. Treat L2 guidance as hypotheses and L3 preferences as choices, document any necessary tradeoff. Reuse existing code where sound.
 
-### Step 4：第一性原理自动沉淀与治理（Self-Evolving Loop）
-当用户指出界面/体验/动效“不好看/太挤/生硬”或验收暴露出新规律时：
-1. **先修当前界面**。
-2. **严格分流“原理”与“品味”**：跨人恒成立的光学/认知/物理规律 → 按 `references/audit/know-how-evolution.md` 走 `anye-learn.mjs search` → `add` / `reinforce`（可附 `--before-img` / `--after-img` 截图证据，自动触发冲突检测与 180 天降权治理）；个人审美偏好 → 记入 `know-how/taste-profile.md`，不污染第一性原理底座。
-3. 同类 `KH-xxx` 复现 `×2` 自动标记 `ready-for-promotion`，提醒升级进 `Core` 或 `Gate 1` 自动拦截脚本（升级规则前须跑 `scripts/anye-calibrate.mjs` 防误报）。
+## 3. Review from real evidence, then improve
+
+Run the relevant test for runnable web output (when local Node 22+ and a browser exist):
+`node <skill-dir>/scripts/anye-audit.mjs <url-or-html> --viewports desktop,mobile --stress --out .anye-design/audit`.
+Open the actual screenshots: desktop, mobile and genuine desktop squint; review full-page/important states as needed. Re-run after fixes. Never treat skipped checks, clean DOM, a rendered mockup, or no captured animation as proof of user-task completion.
+
+Follow [verification protocol](references/audit/verification-protocol.md) and [pairwise review](references/audit/pairwise-review.md):
+- Gate 1: block actual engineering defects; report coverage and stress failures separately.
+- Gate 2: verify observable task completion and relevant states (or label untested).
+- Gate 3: assess fit, hierarchy, visual character, functional clarity and motion intent; compare meaningful alternatives or before/after without reference to the author's score. Independent reviewer preferred; disclose self-review. Keep 1–2 strengths and fix the highest-impact weaknesses. Do not force aesthetic changes for their own sake.
+
+Complete .anye-design/review.json with actual supporting files. Run:
+`node <skill-dir>/scripts/anye-session.mjs verify --dir .anye-design --phase delivery`.
+A valid record is not an aesthetic score. If tools, live interaction or references are unavailable, record explicit coverage gaps and report the work as unverified/partial, not shipped.
+
+## 4. Learn and measure
+
+For feedback, read [know-how governance](references/audit/know-how-evolution.md); use the existing learn CLI after fixing the current experience. Record observations with before/after evidence, applicability and counterexample; classify as hard invariant, contextual heuristic, or personal taste. Two repeats nominate a candidate, not a universal law.
+
+To measure whether the skill itself improves results, use [benchmark tasks and review protocol](evaluation/BENCHMARK.md). Compare blinded outputs from no skill, v1.4 and v2.0 with the same brief/model/budget. Keep engineering pass rates separate from human/visual preference, task completion and implementation cost. Do not report a win rate before the trials are run.

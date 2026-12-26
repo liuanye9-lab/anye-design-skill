@@ -54,6 +54,7 @@ export function buildAuditReport({
   entropy = {},
   motionTelemetry = null,
   stressSummary = null,
+  coverage = {},
   screenshots = {},
   durationMs,
 }) {
@@ -113,7 +114,7 @@ export function buildAuditReport({
 
   return {
     tool: "anye-audit",
-    version: "1.4.0",
+    version: "2.0.0",
     timestamp: new Date().toISOString(),
     target,
     resolvedUrl,
@@ -135,6 +136,7 @@ export function buildAuditReport({
     entropy,
     motionTelemetry,
     stressSummary,
+    coverage,
     screenshots,
     findings: deduped,
   };
@@ -152,14 +154,17 @@ export function formatMarkdownReport(report) {
     `- **Status**: ${statusBadge}`,
     `- **Target**: \`${report.target}\``,
     `- **Summary**: \`Health ${summary.healthScore}/100\` · \`ERROR ${summary.errorCount} (P0:${summary.p0Count}, P1:${summary.p1Count})\` · \`WARN ${summary.warnCount}\` · \`${report.durationMs}ms\``,
-    `- **Recommended Gate 3 Score Cap**: \`${summary.scoreCap} / 10\``,
+    `- **Legacy severity guidance (not an aesthetic score)**: \`${summary.scoreCap} / 10\``,
     ``,
   ];
 
+  if (report.coverage && Object.keys(report.coverage).length) {
+    lines.push("## Coverage (automated samples, not full task verification)", "", `- DOM: ${report.coverage.dom?.join(", ") || "not run"}`, `- Live interaction samples: ${report.coverage.liveSample?.join(", ") || "not run"}`, `- Stress viewport: ${report.coverage.stressViewport || "not run"}`, `- Dark mode: ${report.coverage.darkProbe || "not run"}`, `- Squint: ${report.coverage.squint || "not run"}`, "");
+  }
   // Design Entropy Dashboard
   const entEntries = Object.entries(entropy || {});
   if (entEntries.length > 0) {
-    lines.push(`## Design Entropy (Visual Unity Telemetry)`);
+    lines.push(`## Design Entropy (Diagnostic Telemetry; not aesthetic quality)`);
     lines.push(``);
     lines.push(`| Viewport | Font Sizes (<=7) | Colors (<=14) | Radii (<=4) | Shadows (<=3) | Spacings (<=10) | Text Left Axes (<=6) |`);
     lines.push(`| --- | :---: | :---: | :---: | :---: | :---: | :---: |`);

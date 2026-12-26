@@ -1,31 +1,32 @@
-# Anye 20 条核心决策卡（开工 30 秒速读 · v1.4）
+# Decision card — non-negotiables, heuristics, taste (2.0)
 
-> **使用方式**：所有具体色值、字号、圆角、阴影直接复用 [`kits/apple-precision/anye.css`](../kits/apple-precision/anye.css)（不要临场凭空发明数值）。本卡仅保留长上下文下绝对不可违背的 **20 条第一性原理刚性约束**。
+Read in ~30 seconds; do not interpret all design choices as physics laws. A project's user needs, brand and existing design system outrank default aesthetics. Document exceptional tradeoffs.
 
-### 一、开工与结构（1–5）
-1. **先抄零件再组合**：默认基于 `kits/apple-precision/anye.css`（或项目 `DESIGN.md`）+ `kits/fonts/fonts.css` 拼装，不要从零重推基础样式。
-2. **先定模式与原型**：选定 `Operate / Read / Persuade` 之一，并从 `references/compositions/layout-archetypes.md` 选定 1 个构图骨架（**禁止三栏等大图标卡**）。
-3. **终点倒推与 4±1 组块**：先明确任务终点那一幕；任一决策点并列选项 `≤ 4` 个，同屏主 CTA `≤ 1` 个。
-4. **用面不用框**：分组优先靠留白与微弱明度差，**严禁卡片套卡片**，严禁阴影下再叠粗边框，严禁左侧竖条色带。
-5. **收束设计熵**：全页控制不同字号 `≤ 7`、非胶囊圆角 `≤ 4`、阴影 `≤ 3`、左对齐轴线尽量收束在 `2–4` 条主轴上。
+## L1 — engineering / task integrity (must meet or disclose unverified)
 
-### 二、空间、几何与光学（6–11）
-6. **间距单一归属与递减**：仅取 Base-4/8 刻度；父级 `gap` 管兄弟、子级绝不叠同向 `margin`；严格遵守 `外 ≥ 内`、`组间 ≥ 2× 组内`、`标题上 > 下`。
-7. **同心圆硬公式**：嵌套带边界圆角元素必须满足 $R_{\text{inner}} = \max(0, R_{\text{outer}} - \text{Padding})$（外 `20px` − 边距 `8px` = 内 `12px`）。
-8. **双模 APCA 过线**：正文与按钮 $|L_c| \ge 60$、大字 $|L_c| \ge 45$；**有色底面绝不放纯灰文字**；深色模式必须“海拔越高越亮 + 顶部 `1px` 微高光”，同时兼容 `prefers-color-scheme` 与 `.dark / [data-theme="dark"]`。
-9. **悬浮材质克制律**：半透明毛玻璃（Liquid Glass）**只用于悬浮控制层**（顶栏/底栏/菜单），绝不糊静态正文卡，必带 `prefers-reduced-transparency` 回退。
-10. **阅读人体工学与混排**：正文 `14–16px`（下限 `12px`）、行高与字号反比、行宽 `≤ 75ch`（中文 `≤ 40` 字）；数据强制 `tabular-nums`；中文大字**禁止强收负字距**与拆词断行；按钮文字必加 `white-space: nowrap`。
-11. **单一图标与图片占位**：全站锁定 1 套图标库统一 `1.75px` 线宽（**禁 Emoji 当图标**）；图片设 `aspect-ratio` 防 CLS，文字叠图必加渐变暗幕（Scrim）。
+1. Core user journey works end to end; UI makes no false action, data or status claims.
+2. No unintended overlapping/cropping, horizontal overflow, broken media, inaccessible controls or major contrast failure in supported states/viewports. Long content/zoom/locale must not hide essential information; test required contexts.
+3. Use semantic controls, meaningful names, visible keyboard focus, usable touch targets, correct dialog focus/escape/restore and no leaked scroll lock. Use sensible readable type and sufficient contrast (audit APCA; verify applicable accessibility requirements separately).
+4. Preserve valid input on errors; explain recovery; label mock/simulated/unavailable operations honestly.
+5. Support relevant states: default, loading, empty, error/recovery, active/selected, hover/focus, success; no inert buttons.
+6. Motion cannot obscure information, block an action or fail to recover when interrupted. Respect reduced-motion; test frequent interactions and avoid wasteful continuous background work.
+7. Capture actual render evidence, walk the real task, disclose skipped coverage; never call a high health score a design-quality result.
 
-### 三、UX 健壮性与人体工学（12–15）
-12. **六态完整 + 真实文案**：补齐 Default / Hover&Focus / Active / Loading / Empty / Error；用具体动作标签与不整齐真数据（禁“张三 / 1,000 / 了解更多”）。
-13. **报错不惩罚用户**：就地紧邻出错字段提示具体原因与一步修法，**永不清空用户已填合法内容**。
-14. **人体工学底线**：移动端点击热区 `≥ 44×44px`、输入框字号 `≥ 16px`（防 iOS 自动放大）、所有控件带可见 `:focus-visible` 焦点环与语义名称。
-15. **弹窗焦点闭环**：打开移入焦点，`Esc` 关闭必须归还焦点且彻底释放 `body` 滚动锁，HTML `[hidden]` 绝不被 `display: flex` 覆盖。
+## L2 — design heuristics (adapt to the task)
 
-### 四、Motion 物理与验收闭环（16–20）
-16. **物理曲线与克制**：入场用 `ease-out` 或临界阻尼弹簧（**禁 `ease-in`、禁 `scale(0)`**），日常 `< 300ms`，退场快于入场；高频专家操作去动画或 `≤ 120ms`。
-17. **热区静止与可打断**：悬停微浮必须作用在**内部子层**（保持外层热区静止防抖动）；60ms 狂点 5 次能平滑折返不卡死。
-18. **合成层与零空转**：仅动画 `transform / opacity / clip-path`（**禁 `transition: all` 与大容器重排**）；离屏与后台停表，配 `prefers-reduced-motion` 柔和淡入替代。
-19. **真机 Gate 1 + 压测**：交付前必跑 `anye-audit.mjs --stress`，清零所有 P0/P1 并核查设计熵与 CLS。
-20. **独立盲审 + 自动沉淀**：看真实截图执行视觉减法（优先独立两两对比而非作者自打绝对分）；收到用户批评后自动调用 `anye-learn.mjs` 沉淀第一性原理 `KH-xxx`。
+8. Derive focal point from content/outcome; establish hierarchy, reading order, and information grouping before decorative treatments.
+9. Prefer a consistent rhythm, alignment grid and intentional optical balance. Base-4/8, concentric radii and gap ownership help when appropriate; use measured optical judgment, not rote formulas.
+10. Limit redundant borders, nested containers, competing badges, gradients, meaningless ornaments and repetitive equal-weight cards; allow purposeful density, expressive layouts and legitimate groupings.
+11. Favor role-based tokens for type/color/shape/spacing. Entropy counts are diagnostics, not quality objectives; a richer editorial or data scene can require more roles than a compact tool.
+12. Assign visual weight by importance: one clear next action per decision point, not a rigid count for an entire page. Reveal complexity progressively where useful; do not hide essential expert controls.
+13. Give reading content a comfortable measure, meaningful line spacing and good CJK/Latin type treatment. Use tabular numerals for comparison.
+14. Choose image/video/content assets for meaning and focal quality; use stable aspect ratio, legible overlays and context-appropriate cropping. Do not use imagery merely to fill space.
+15. Motion explains causality; tune duration and easing by travel, frequency, hierarchy, direction and context. Prefer compositor-friendly properties where reasonable and quiet resting states.
+16. Check first impression at real desktop scale and a genuine reduced thumbnail, mobile separately, and all critical interaction states. Compare alternatives or before/after; preserve strengths.
+
+## L3 — style and personal taste (select intentionally)
+
+17. Select a style only after defining intent. Precision, editorial, technical and industrial are optional visual languages; no mandatory Apple kit, glass, capsule, large radius, palette or typography.
+18. Match project brand and existing primitives; use a coherent icon system and role-based imagery rather than mixing defaults.
+19. When the user has explicit preferences, apply them locally; use `know-how/taste-profile.md` only if appropriate. Do not promote taste into a global hard rule.
+20. Apply relevant principles from the core references and audit taxonomy in context. New learning must include evidence, applicability and counterexamples.

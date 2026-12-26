@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "brand-landing",
+      "title": "Independent creator brand",
+      "brief": "Design a personal brand site for a designer exploring technology and culture. The visitor should understand the creator's identity, current work, values and ways to connect. Use genuine supplied copy or clearly labeled fictional content; mobile and desktop."
+    },
+    {
+      "id": "agent-workspace",
+      "title": "Multi-agent work control center",
+      "brief": "Design a workspace to inspect a goal, see agents executing tasks, identify a blocked task, inspect its evidence and decide the next action. Keep context during object inspection; use a simulated state only if clearly labeled."
+    },
+    {
+      "id": "reading-room",
+      "title": "Deep reading and insight library",
+      "brief": "Design a reading room for exploring articles, evidence, and personal notes. The user should choose a reading item, read without distraction, inspect a source and capture an insight; support mobile reading."
+    },
+    {
+      "id": "sales-dashboard",
+      "title": "Retail sales exceptions",
+      "brief": "Design an operations dashboard for a store manager. Compare current and target sales, identify a store/category exception, inspect its records, and understand the next step. Use labeled example data; avoid decorative numbers."
+    },
+    {
+      "id": "mobile-service",
+      "title": "Mobile booking change",
+      "brief": "Design a mobile appointment change flow. A user identifies their current appointment, selects a valid time, confirms, and can recover from an unavailable slot without losing context; clearly distinguish simulated and real behavior."
+    },
+    {
+      "id": "motion-state",
+      "title": "Interactive object inspection",
+      "brief": "Design a responsive object list and detail panel. Selecting an object shows the correct detail; rapid switching and closing are interruptible, maintain context and focus, have reduced-motion behavior, and show actual state feedback."
+    }
+  ]
+}

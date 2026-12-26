@@ -1,4 +1,4 @@
-# Anye Design Skill · 2.1 Craft Research Preview
+# Anye Design Skill · Design Intelligence System · Co-creation Preview
 
 **Design Harness：以产品意图驱动 UI / UX / Motion，实现有辨识度的视觉、可用的体验、真实的质量验证。**
 
@@ -11,6 +11,13 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 3. **Implement**：以项目设计系统为先；从 Precision、Editorial、Technical、Industrial 等语言中有理由地选择、组合。Apple Precision 仍可用，但不是默认皮肤。以具体任务和底层关系为先。
 4. **Verify**：自动工程检查 + 实际任务路径 + 真实截图/独立审美评审。
 5. **Learn**：把反馈提炼成有证据、适用条件和反例的知识，品味与不变量分离。
+
+## 人与 Agent 共创
+
+- [Design Coach](references/co-creation/COACH.md)：关键决策时主动补充专业术语、原理、方案和边界，人选择，Agent 执行。
+- [Prompt refinement](references/co-creation/prompt-refinement.md)：自然表达 → 精确术语 → 可执行提示词 → 真实验证 → 反馈复用，提升人的判断力与 Agent 的设计能力。
+- [技术词汇与3D选择](references/co-creation/tech-vocabulary.md)：从想表达的效果反推真实技术（图片/预渲染/Three.js/Blender，而不盲选库）。
+- [研究计划](references/research/RESEARCH-PROGRAM.md) 与 [品牌产品叙事案例](references/research/BRAND-NARRATIVE-CASE.md)：真实观察、原理、迁移、反例、实验、人工验收。
 
 ## 第一性原理研究入口
 

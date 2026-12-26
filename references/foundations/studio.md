@@ -24,3 +24,6 @@ If the user has rejected a candidate, it remains rejected until a new artifact h
 
 ## Build durable know-how
 After a meaningful critique, retain the observed failure/success, relevant mechanism, context, precise change and counterexample, with before/after evidence; classify what is math, empirical theory, accessibility standard, platform guidance or taste. Repeated preferences can guide defaults but aren't universal laws. Where proof is missing, keep a hypothesis rather than canonizing it. Investigate credible public research/documentation and original open-source implementations as needed. Do not harvest proprietary assets or reproduce a commercial interface.
+
+## Human and Agent co-creation
+The human may know the objective without knowing the language or technical option. At consequential choices follow [Design Coach](../co-creation/COACH.md), translate the chosen goal through [Prompt refinement](../co-creation/prompt-refinement.md) and after real output record feedback tied to the artifact. Offer one valuable term, a mechanism/alternative and a portable prompt lesson, not a long vocabulary lecture. See [research program](../research/RESEARCH-PROGRAM.md) for evidence and transfer. Route approval is not final aesthetic approval.

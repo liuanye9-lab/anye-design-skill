@@ -34,3 +34,5 @@ Label source type: mathematical property, empirical finding, formal standard, pl
 ## Quality target
 
 Default blank-slate work should be precise, calm, content-led, optically deliberate, materially coherent, and original. High-density workflows can be just as refined as a sparse editorial page. A product-specific visual thesis and substantial visual evidence outrank trendy design elements. Follow the user's aesthetic and the existing brand when defined. Do not mimic another product or copy its assets.
+
+For human learning/decision and prompt-feedback, use [Design Coach](../co-creation/COACH.md), [prompt refinement](../co-creation/prompt-refinement.md) and the [research program](../research/RESEARCH-PROGRAM.md). The coach does not replace design mechanisms; it makes consequential choices inspectable and teachable.

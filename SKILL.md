@@ -9,7 +9,7 @@ description: >-
   backend-only work or trivial copy/logic tweaks that do not affect UI, UX, or motion.
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   author: "Anye"
   compatibility: >-
     Host-neutral Markdown skill for Antigravity, Claude Code, Cursor, Codex, Windsurf, and Cline.
@@ -17,9 +17,9 @@ metadata:
     Node.js 22+ and a local Chrome, Chromium, or Edge browser.
 ---
 
-# Anye Design Skill (`anye-design` · v1.4)
+# Anye Design Skill (`anye-design` · v1.5)
 
-> **可复制零件打底 · 第一性原理为骨 · Apple Precision 为默认预设（不写死） · 客观设计熵 + 压力测试 + 独立两两盲审为门禁 · Know-How 自动治理进化。**
+> **可复制零件打底 · 第一性原理与 9 维判断逻辑为骨 · Human Director × Agent Coach 双向共创 · 客观设计熵 + 压测 + 盲审为门禁 · Know-How 自动治理进化。**
 
 ---
 
@@ -29,13 +29,20 @@ metadata:
 
 | 任务类型 | 必读（轻量极速） | 按需深入 |
 | --- | --- | --- |
+| **模糊意图 / 跨入新子领域（Coach 模式）** | 1. [Coach 最小知识集与 Prompt 迭代协议](references/core/00-coach-minimal-knowledge.md) | 先提炼 3–5 个专业词 + 轻/重技术权衡 + 输出升级版 Prompt 确认后再开工 |
 | **0→1 设计 / 实现新界面** | 1. [20 条决策卡](references/DECISION-CARD.md)<br/>2. [Know-How 速读](know-how/DIGEST.md)<br/>3. [可复制零件库](kits/apple-precision/anye.css)（或项目本地 `DESIGN.md`）<br/>4. 从 [构图原型库](references/compositions/layout-archetypes.md) 选 1 个骨架 | 需特定平台参数 → `references/profiles/*.md`<br/>需个人风格微调 → `know-how/taste-profile.md`<br/>需图片/图标细则 → `references/core/06-imagery-and-icon-system.md`<br/>需深挖原理 → `references/core/01–05` |
 | **体检 / 重构已有界面** | 1. 运行 `scripts/anye-audit.mjs --stress`<br/>2. [18 大负面病理词典](references/audit/bad-case-taxonomy.md)<br/>3. [三层验收协议](references/audit/verification-protocol.md) | 独立两两对比 → [独立盲审协议](references/audit/pairwise-review.md) + `scripts/anye-compare.mjs` |
 | **沉淀新教训 / 用户指出不好** | [自动沉淀与治理协议](references/audit/know-how-evolution.md) | `scripts/anye-learn.mjs`（查重 / 写档 / 冲突检测 / 180 天降权 / 双端同步） |
 
 ---
 
-## 二、标准执行工作流（4 步出稳定高质感）
+## 二、标准执行工作流（0 + 4 步人机共创高质感）
+
+### Step 0（按需）：Coach 共创 —— 最小知识集 + 技术权衡 + Prompt 反向迭代
+当用户需求偏感性模糊（如“想做有空间感的 3D 场景但不知道怎么说”）或涉及关键技术选型（如 Three.js 轻量实时 vs Blender 重型烘焙）时，先按 `references/core/00-coach-minimal-knowledge.md` 极简输出：
+1. **最小知识集**：3–5 个关键专业词（让人拿到指挥权与词表反哺）；
+2. **轻/重权衡对比**：2–3 条主流路径优劣与适用场景；
+3. **升级版 Prompt 反馈**：把模糊意图翻译为精准可执行规格，用户确认后再进入 Step 1。
 
 ### Step 1：选零件 + 定骨架（不从零发明像素）
 1. **复用代码零件**：优先直接引入或复制 `kits/apple-precision/anye.css`（含 8 大参考原语与双模暗色）、`kits/fonts/fonts.css`（自托管 `InterVariable.woff2` + 无 CLS 度量回退，彻底解决 Windows 微软雅黑回退问题），Tailwind/shadcn 项目复用 `tailwind.preset.js` / `shadcn-theme.css`。

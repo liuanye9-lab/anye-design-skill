@@ -43,6 +43,7 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [UI05 视觉编码与表现](references/knowledge-core/studies/UI05-VISUAL-ENCODING.md) · [实屏证据](evaluation/knowledge-studies/UI05/README.md)
 - [UX01–05 任务、心智模型与反馈闭环](references/knowledge-core/studies/UX01-05-TASK-MODEL-LOOP.md) · [实屏与状态证据](evaluation/knowledge-studies/UX/README.md)。两种信息架构交付等价、异步失败/重试/取消真实本地交互；用户比较与后台验证待验。
 - [M01–05 动效语义、连续性、编排与控制](references/knowledge-core/studies/M01-05-TEMPORAL-INTELLIGENCE.md) · [数学与实屏证据](evaluation/knowledge-studies/Motion/README.md)。位置与速度、对象 ID 和两种排序路径；动态帧时间与人工体验待验。
+- [P01–05 受众、创意、证据与触点](references/knowledge-core/studies/P01-05-PROMOTION-MEANING-PROOF.md) · [RILL 叙事实验](evaluation/knowledge-studies/Promotion/README.md)。同一原创概念与图像的两个叙事入口，技术/艺术/事实边界分别检查；真人受众及独立对照待验。
 
 ## 文件入口
 

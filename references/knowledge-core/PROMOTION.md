@@ -43,3 +43,5 @@ Promotion 广义上是将实际价值通过合适媒介传达给目标受众、�
 **提示词：**从传播目标和受众当前阶段选择下一步及证据，避免为了“增长”无端添加强制 CTA。
 
 延伸：[Narrative](../foundations/narrative.md)、[Apple / Flos case](../research/BRAND-NARRATIVE-CASE.md)。经典传播教材是定位和信息机制来源，真实品牌是场景证据，不是可直接照搬的界面/风格。
+
+深入研究：[P01–05 · 受众、创意、证据与触点](studies/P01-05-PROMOTION-MEANING-PROOF.md)。公开教材与研究、实际官方页面结构和原创 RILL 两路线实验；无真实客户、销售结果、人工审美或独立增益证明。

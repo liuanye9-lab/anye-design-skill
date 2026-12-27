@@ -1,0 +1,579 @@
+{
+  "status": "pass",
+  "method": "Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "label": "desktop",
+      "requested": [
+        1440,
+        1050
+      ],
+      "image": [
+        1440,
+        1050
+      ],
+      "fullImage": [
+        1440,
+        2208
+      ],
+      "alternateFull": [
+        1440,
+        2248
+      ],
+      "initial": {
+        "route": "material",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 820.25,
+        "lastAnchor": "",
+        "anchorTop": 1006.515625,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              820.25,
+              546.828125
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              1562.44677734375,
+              964.4594116210938
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 2108
+      },
+      "zoom": {
+        "route": "material",
+        "zoomed": true,
+        "zoomPress": "true",
+        "mediaWidth": 820.25,
+        "lastAnchor": "",
+        "anchorTop": 1006.515625,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              820.25,
+              546.828125
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              1562.44677734375,
+              964.4594116210938
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 2108
+      },
+      "unzoom": {
+        "route": "material",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 820.25,
+        "lastAnchor": "",
+        "anchorTop": 1006.515625,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              820.25,
+              546.828125
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              1562.44677734375,
+              964.4594116210938
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 2108
+      },
+      "alternate": {
+        "route": "ritual",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 762.125,
+        "lastAnchor": "",
+        "anchorTop": 997.359375,
+        "headline": "给这一刻，一个开始。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              762.125,
+              508.078125
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              1562.44677734375,
+              964.4594116210938
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 2098
+      },
+      "opened": {
+        "route": "ritual",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 762.125,
+        "lastAnchor": "#details",
+        "anchorTop": 0.359375,
+        "headline": "给这一刻，一个开始。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              762.125,
+              508.078125
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              1562.44677734375,
+              964.4594116210938
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": true,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 2251
+      },
+      "back": {
+        "route": "material",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 820.25,
+        "lastAnchor": "#details",
+        "anchorTop": -28.484375,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              820.25,
+              546.828125
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              1562.44677734375,
+              964.4594116210938
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": true,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 2260
+      },
+      "anchor": "#details",
+      "anchorTop": 0.359375,
+      "errors": []
+    },
+    {
+      "label": "narrow",
+      "requested": [
+        600,
+        1050
+      ],
+      "image": [
+        600,
+        1050
+      ],
+      "fullImage": [
+        600,
+        2077
+      ],
+      "alternateFull": [
+        600,
+        2229
+      ],
+      "initial": {
+        "route": "material",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 339,
+        "lastAnchor": "",
+        "anchorTop": 883.8125,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              423.75,
+              282.5
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              745.800048828125,
+              460.3499755859375
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1977
+      },
+      "zoom": {
+        "route": "material",
+        "zoomed": true,
+        "zoomPress": "true",
+        "mediaWidth": 339,
+        "lastAnchor": "",
+        "anchorTop": 883.8125,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              423.75,
+              282.5
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              745.800048828125,
+              460.3499755859375
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1977
+      },
+      "unzoom": {
+        "route": "material",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 339,
+        "lastAnchor": "",
+        "anchorTop": 883.8125,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              423.75,
+              282.5
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              745.800048828125,
+              460.3499755859375
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1977
+      },
+      "alternate": {
+        "route": "ritual",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 339,
+        "lastAnchor": "",
+        "anchorTop": 986.46875,
+        "headline": "给这一刻，一个开始。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              423.75,
+              282.5
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              745.800048828125,
+              460.3499755859375
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": false,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2079
+      },
+      "opened": {
+        "route": "ritual",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 339,
+        "lastAnchor": "#details",
+        "anchorTop": 0.46875,
+        "headline": "给这一刻，一个开始。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              423.75,
+              282.5
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              745.800048828125,
+              460.3499755859375
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": true,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2298
+      },
+      "back": {
+        "route": "material",
+        "zoomed": false,
+        "zoomPress": "false",
+        "mediaWidth": 339,
+        "lastAnchor": "#details",
+        "anchorTop": -27.1875,
+        "headline": "时间的手感。",
+        "images": [
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              423.75,
+              282.5
+            ],
+            "fit": "contain"
+          },
+          {
+            "loaded": true,
+            "natural": [
+              1536,
+              1024
+            ],
+            "box": [
+              745.800048828125,
+              460.3499755859375
+            ],
+            "fit": "cover"
+          }
+        ],
+        "specOpen": true,
+        "action": "#details",
+        "detailsExists": true,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2195
+      },
+      "anchor": "#details",
+      "anchorTop": 0.46875,
+      "errors": []
+    }
+  ]
+}

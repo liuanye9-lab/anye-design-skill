@@ -510,7 +510,10 @@
       "doc": "PROMOTION.md",
       "source_ids": [
         "S13",
-        "S15"
+        "S15",
+        "S53",
+        "S54",
+        "S57"
       ],
       "prerequisites": [
         "C1",
@@ -519,9 +522,16 @@
       "retrieval": [
         "定位",
         "positioning",
-        "audience"
+        "audience",
+        "STP",
+        "frame of reference",
+        "point of difference",
+        "受众情境",
+        "定位假设"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/P01-05-PROMOTION-MEANING-PROOF.md",
+      "evidence": "Selected actual OpenStax sections, original Keller source, B2B abstract, author/publisher scopes, live Apple and Patagonia site content. Original fictional RILL study, controlled two-route image and claim classes, real browser probe and screenshots; no user or commercial proof, independent uplift, product manufacture or full book read."
     },
     {
       "id": "P02",
@@ -531,7 +541,10 @@
       "source_ids": [
         "S13",
         "S14",
-        "S15"
+        "S15",
+        "S54",
+        "S57",
+        "S58"
       ],
       "prerequisites": [
         "C1",
@@ -541,9 +554,17 @@
       "retrieval": [
         "价值主张",
         "message",
-        "proof"
+        "proof",
+        "claim evidence",
+        "value proposition",
+        "evidence ladder",
+        "主张证据",
+        "材料真实性",
+        "产品主体"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/P01-05-PROMOTION-MEANING-PROOF.md",
+      "evidence": "Selected actual OpenStax sections, original Keller source, B2B abstract, author/publisher scopes, live Apple and Patagonia site content. Original fictional RILL study, controlled two-route image and claim classes, real browser probe and screenshots; no user or commercial proof, independent uplift, product manufacture or full book read."
     },
     {
       "id": "P03",
@@ -552,7 +573,9 @@
       "doc": "PROMOTION.md",
       "source_ids": [
         "S14",
-        "S15"
+        "S15",
+        "S55",
+        "S57"
       ],
       "prerequisites": [
         "C1",
@@ -562,9 +585,15 @@
       "retrieval": [
         "art direction",
         "creative concept",
-        "品牌叙事"
+        "品牌叙事",
+        "creative brief",
+        "product hero",
+        "macro detail",
+        "material fidelity"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/P01-05-PROMOTION-MEANING-PROOF.md",
+      "evidence": "Selected actual OpenStax sections, original Keller source, B2B abstract, author/publisher scopes, live Apple and Patagonia site content. Original fictional RILL study, controlled two-route image and claim classes, real browser probe and screenshots; no user or commercial proof, independent uplift, product manufacture or full book read."
     },
     {
       "id": "P04",
@@ -573,7 +602,11 @@
       "doc": "PROMOTION.md",
       "source_ids": [
         "S13",
-        "S15"
+        "S15",
+        "S55",
+        "S56",
+        "S57",
+        "S58"
       ],
       "prerequisites": [
         "C1",
@@ -582,9 +615,15 @@
       "retrieval": [
         "brand identity",
         "touchpoint",
-        "coherence"
+        "coherence",
+        "brand image",
+        "brand association",
+        "flexibility",
+        "品牌联想"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/P01-05-PROMOTION-MEANING-PROOF.md",
+      "evidence": "Selected actual OpenStax sections, original Keller source, B2B abstract, author/publisher scopes, live Apple and Patagonia site content. Original fictional RILL study, controlled two-route image and claim classes, real browser probe and screenshots; no user or commercial proof, independent uplift, product manufacture or full book read."
     },
     {
       "id": "P05",
@@ -594,7 +633,10 @@
       "source_ids": [
         "S13",
         "S14",
-        "S15"
+        "S15",
+        "S53",
+        "S54",
+        "S58"
       ],
       "prerequisites": [
         "C1",
@@ -606,9 +648,16 @@
         "channel",
         "campaign",
         "传播",
-        "evaluation"
+        "evaluation",
+        "communication objective",
+        "touchpoint",
+        "conversion boundary",
+        "next action",
+        "传播目标"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/P01-05-PROMOTION-MEANING-PROOF.md",
+      "evidence": "Selected actual OpenStax sections, original Keller source, B2B abstract, author/publisher scopes, live Apple and Patagonia site content. Original fictional RILL study, controlled two-route image and claim classes, real browser probe and screenshots; no user or commercial proof, independent uplift, product manufacture or full book read."
     }
   ]
 }

@@ -125,3 +125,16 @@
 | S52 | MDN [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)、[cancelAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame)、[Animation.cancel](https://developer.mozilla.org/en-US/docs/Web/API/Animation/cancel)、[Animation.currentTime](https://developer.mozilla.org/en-US/docs/Web/API/Animation/currentTime) | A/B；公开文档/检索正文中的时间戳、刷新率、隐藏状态、取消及时间属性边界。 | 时间驱动与控制实现，异步流程和性能测量边界 |
 
 见 [M01–05 · Temporal Intelligence](studies/M01-05-TEMPORAL-INTELLIGENCE.md)。研究解释和实验不得替代人类体验、真实帧时间和场景迁移。
+
+## Promotion P01–05 原理与真实触点研究（2026-12-27）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S53 | OpenStax *Principles of Marketing* [§5.6 Product Positioning](https://openstax.org/books/principles-marketing/pages/5-6-product-positioning)、[§13.3 IMC](https://openstax.org/books/principles-marketing/pages/13-3-integrated-marketing-communications)、[§13.4 IMC Planning](https://openstax.org/books/principles-marketing/pages/13-4-steps-in-the-imc-planning-process)、[§14.2 Advertising Plan](https://openstax.org/books/principles-marketing/pages/14-2-major-decisions-in-developing-an-advertising-plan) | A；实际公开教材章节关于 STP、媒介、沟通目标、传播路径、评估；非全书通读。 | 受众、定位、信息、跨媒介与可验证的传播目标 |
+| S54 | Anderson, Narus & van Rossum, 2006, *Customer Value Propositions in Business Markets*，[PubMed 摘要](https://pubmed.ncbi.nlm.nih.gov/16515158/)、[HBR 公开部分](https://hbr.org/2006/03/customer-value-propositions-in-business-markets) | B；实际研究摘要与公开正文，未阅读付费全文或复现实证。 | 客户重要价值、避免无差别优势堆砌、主张与证据，B2B 情境边界 |
+| S55 | Robin Landa [Advertising by Design 作者介绍](https://www.robinlanda.com/advertising-by-design)、[Wiley 4th ed.](https://www.wiley.com/en-gb/shop/graphic-design/advertising-by-design-generating-and-designing-creative-ideas-across-media-4th-edition-p-9781119691518)；Wheeler & Meyerson [Designing Brand Identity, 6th ed. 目录](https://www.wiley.com/en-sg/designing-brand-identity-a-comprehensive-guide-to-the-world-of-brands-and-branding-6th-edition-p-9781119984825) | B；作者与出版社说明、目录（战略、创意、媒介、品牌体验/身份/意义与灵活一致性）。未获得完整章节。 | 课程/教材脉络与术语，不假装从目录已证明理论 |
+| S56 | Kevin Lane Keller, 1993, [Conceptualizing, Measuring, and Managing Customer-Based Brand Equity](https://doi.org/10.1177/002224299305700101)，[公开课程 PDF](https://people.duke.edu/~moorman/Marketing-Strategy-Seminar-2015/Session%203/Keller.pdf) | A；实际原文 pp.3、7 关于记忆关联、认知/形象、聚合一致性与意外信息的局限。 | 受众形成的品牌知识/关联，不把 logo 或统一模板当品牌本身 |
+| S57 | Apple [AirPods Pro 公开产品页](https://www.apple.com/sg/airpods-pro/) 与 [技术规格](https://www.apple.com/sg/airpods-pro/specs/) | A；真实正文、层级、产品/应用图像描述、部分条件与规格呈现；未独立核实产品性能，未实屏测量或观察消费者。 | 用途叙事与技术核对两触点、主张和条件、同对象的差异化信息密度 |
+| S58 | Patagonia [Product Care & Repair](https://www.patagonia.com/repairs/) | A；真实网页正文和指南/服务入口，未使用或独立核实具体服务履约。 | 认知/理念在实际触点变为可走通的信息与服务，而非仅重复视觉识别 |
+
+见 [P01–05](studies/P01-05-PROMOTION-MEANING-PROOF.md)；RILL 是独立原创虚构概念的控制变量实验，不以品牌研究页面作为资产或模板复制。未获真实受众、成交或人类审美证据。

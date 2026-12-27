@@ -362,7 +362,10 @@
       "doc": "MOTION.md",
       "source_ids": [
         "S10",
-        "S11"
+        "S11",
+        "S47",
+        "S48",
+        "S49"
       ],
       "prerequisites": [
         "C1",
@@ -371,9 +374,16 @@
       "retrieval": [
         "动效",
         "meaningful motion",
-        "animation purpose"
+        "animation purpose",
+        "attention",
+        "motion semantics",
+        "视觉叙事",
+        "节奏",
+        "静态替代"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
     },
     {
       "id": "M02",
@@ -382,7 +392,9 @@
       "doc": "MOTION.md",
       "source_ids": [
         "S09",
-        "S11"
+        "S11",
+        "S47",
+        "S50"
       ],
       "prerequisites": [
         "C2",
@@ -392,9 +404,16 @@
         "timing",
         "spacing",
         "easing",
-        "velocity"
+        "velocity",
+        "critical damping",
+        "initial velocity",
+        "retarget",
+        "速度连续",
+        "timing spacing"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
     },
     {
       "id": "M03",
@@ -404,7 +423,8 @@
       "source_ids": [
         "S03",
         "S04",
-        "S10"
+        "S10",
+        "S49"
       ],
       "prerequisites": [
         "C2",
@@ -414,9 +434,15 @@
       "retrieval": [
         "continuity",
         "shared element",
-        "对象连续"
+        "对象连续",
+        "object constancy",
+        "stable identity",
+        "数据身份",
+        "跟踪"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
     },
     {
       "id": "M04",
@@ -425,7 +451,9 @@
       "doc": "MOTION.md",
       "source_ids": [
         "S10",
-        "S11"
+        "S11",
+        "S47",
+        "S49"
       ],
       "prerequisites": [
         "C1",
@@ -435,9 +463,15 @@
       "retrieval": [
         "staging",
         "choreography",
-        "causality"
+        "causality",
+        "anticipation",
+        "follow through",
+        "编排",
+        "时间焦点"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
     },
     {
       "id": "M05",
@@ -446,7 +480,11 @@
       "doc": "MOTION.md",
       "source_ids": [
         "S11",
-        "S12"
+        "S12",
+        "S48",
+        "S50",
+        "S51",
+        "S52"
       ],
       "prerequisites": [
         "C4",
@@ -455,9 +493,15 @@
       "retrieval": [
         "interruption",
         "reduced motion",
-        "responsiveness"
+        "responsiveness",
+        "cancelAnimationFrame",
+        "retarget",
+        "时间戳",
+        "用户控制"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
     },
     {
       "id": "P01",

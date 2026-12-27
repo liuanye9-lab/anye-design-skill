@@ -44,6 +44,7 @@
 - [UI04 · 几何 / 光学一致性](studies/UI04-FORM-OPTICAL-COHERENCE.md)：曲率连续、嵌套偏移、胶囊内容预算，实际数学证据与浏览器实验。
 - [UI05 · 视觉编码 / 表现精度](studies/UI05-VISUAL-ENCODING.md)：视觉感知原始研究、面积编码、真实品牌裁剪、表现媒介取舍；实际数学/浏览器验证与图片证据，人工迁移待验。
 - [UX01–05 · 任务、心智模型与反馈闭环](studies/UX01-05-TASK-MODEL-LOOP.md)：真实任务与操作模型、信息架构、异步状态和恢复、实际浏览器两种结构同一模型实验；人工比较、真实后台和迁移待验。
+- [M01–05 · Temporal Intelligence](studies/M01-05-TEMPORAL-INTELLIGENCE.md)：传统动画、动态图表原始研究、Apple 速度连续、可控时间轴、不变对象身份及实际浏览器验证；帧时间、人工理解和迁移待验。
 
 ## 怎么筛选真正的“最小”
 

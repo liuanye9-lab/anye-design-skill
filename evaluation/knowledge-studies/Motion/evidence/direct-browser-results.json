@@ -1,0 +1,1359 @@
+{
+  "status": "pass",
+  "method": "Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "label": "desktop",
+      "requested": [
+        1440,
+        1050
+      ],
+      "image": [
+        1440,
+        1050
+      ],
+      "fullImage": [
+        1440,
+        1857
+      ],
+      "initial": {
+        "time": 0.25,
+        "rankTime": 0,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8008517265285442,
+            "v": 1.792334461243102,
+            "target": 0.22
+          },
+          {
+            "x": 0.8008517265285442,
+            "v": 0,
+            "target": 0.22
+          },
+          {
+            "x": 1,
+            "v": 0,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          80.0852,
+          80.0852,
+          100
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(0px)",
+            "value": 64
+          },
+          {
+            "id": "east",
+            "position": "translateY(48px)",
+            "value": 42
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 25
+          },
+          {
+            "id": "north",
+            "position": "translateY(0px)",
+            "value": 64
+          },
+          {
+            "id": "east",
+            "position": "translateY(48px)",
+            "value": 42
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 25
+          }
+        ],
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 1757
+      },
+      "changed": {
+        "time": 0.26,
+        "rankTime": 0.5,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8128861596269741,
+            "v": 0.6570553511125887,
+            "target": 0.22
+          },
+          {
+            "x": 0.8004435175773562,
+            "v": -0.08121877578041371,
+            "target": 0.22
+          },
+          {
+            "x": 0.9994518343195267,
+            "v": -0.10906508875739652,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          81.2886,
+          80.0444,
+          99.9452
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(24px)",
+            "value": 70
+          },
+          {
+            "id": "east",
+            "position": "translateY(24px)",
+            "value": 64
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 35
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 64
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 42
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 25
+          }
+        ],
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 1757
+      },
+      "finalRank": {
+        "time": 0.26,
+        "rankTime": 1,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8128861596269741,
+            "v": 0.6570553511125887,
+            "target": 0.22
+          },
+          {
+            "x": 0.8004435175773562,
+            "v": -0.08121877578041371,
+            "target": 0.22
+          },
+          {
+            "x": 0.9994518343195267,
+            "v": -0.10906508875739652,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          81.2886,
+          80.0444,
+          99.9452
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 1757
+      },
+      "reduced": {
+        "time": 1.15,
+        "rankTime": 1,
+        "reduced": true,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.2201727256836256,
+            "v": -0.001893956429230538,
+            "target": 0.22
+          },
+          {
+            "x": 0.21999999999999997,
+            "v": 0,
+            "target": 0.22
+          },
+          {
+            "x": 0.21999999999999997,
+            "v": 0,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          22,
+          22,
+          22
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 1757
+      },
+      "paused": {
+        "time": 0,
+        "rankTime": 1,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 1,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0,
+            "v": 0,
+            "target": 1
+          },
+          {
+            "x": 0,
+            "v": 0,
+            "target": 1
+          },
+          {
+            "x": 0,
+            "v": 0,
+            "target": 1
+          }
+        ],
+        "positions": [
+          0,
+          0,
+          0
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 1757
+      },
+      "interrupted": {
+        "time": 0.25,
+        "rankTime": 1,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 1,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8008517265285442,
+            "v": 1.792334461243102,
+            "target": 0.22
+          },
+          {
+            "x": 0.8008517265285442,
+            "v": 0,
+            "target": 0.22
+          },
+          {
+            "x": 1,
+            "v": 0,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          80.0852,
+          80.0852,
+          100
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          1410,
+          955
+        ],
+        "docWidth": 1395,
+        "docHeight": 1757
+      },
+      "errors": []
+    },
+    {
+      "label": "narrow",
+      "requested": [
+        600,
+        1050
+      ],
+      "image": [
+        600,
+        1050
+      ],
+      "fullImage": [
+        600,
+        2539
+      ],
+      "initial": {
+        "time": 0.25,
+        "rankTime": 0,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8008517265285442,
+            "v": 1.792334461243102,
+            "target": 0.22
+          },
+          {
+            "x": 0.8008517265285442,
+            "v": 0,
+            "target": 0.22
+          },
+          {
+            "x": 1,
+            "v": 0,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          80.0852,
+          80.0852,
+          100
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(0px)",
+            "value": 64
+          },
+          {
+            "id": "east",
+            "position": "translateY(48px)",
+            "value": 42
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 25
+          },
+          {
+            "id": "north",
+            "position": "translateY(0px)",
+            "value": 64
+          },
+          {
+            "id": "east",
+            "position": "translateY(48px)",
+            "value": 42
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 25
+          }
+        ],
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2439
+      },
+      "changed": {
+        "time": 0.26,
+        "rankTime": 0.5,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8128861596269741,
+            "v": 0.6570553511125887,
+            "target": 0.22
+          },
+          {
+            "x": 0.8004435175773562,
+            "v": -0.08121877578041371,
+            "target": 0.22
+          },
+          {
+            "x": 0.9994518343195267,
+            "v": -0.10906508875739652,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          81.2886,
+          80.0444,
+          99.9452
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(24px)",
+            "value": 70
+          },
+          {
+            "id": "east",
+            "position": "translateY(24px)",
+            "value": 64
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 35
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 64
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 42
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 25
+          }
+        ],
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2439
+      },
+      "finalRank": {
+        "time": 0.26,
+        "rankTime": 1,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8128861596269741,
+            "v": 0.6570553511125887,
+            "target": 0.22
+          },
+          {
+            "x": 0.8004435175773562,
+            "v": -0.08121877578041371,
+            "target": 0.22
+          },
+          {
+            "x": 0.9994518343195267,
+            "v": -0.10906508875739652,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          81.2886,
+          80.0444,
+          99.9452
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2439
+      },
+      "reduced": {
+        "time": 1.15,
+        "rankTime": 1,
+        "reduced": true,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.2201727256836256,
+            "v": -0.001893956429230538,
+            "target": 0.22
+          },
+          {
+            "x": 0.21999999999999997,
+            "v": 0,
+            "target": 0.22
+          },
+          {
+            "x": 0.21999999999999997,
+            "v": 0,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          22,
+          22,
+          22
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2439
+      },
+      "paused": {
+        "time": 0,
+        "rankTime": 1,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0,
+            "v": 0,
+            "target": 1
+          },
+          {
+            "x": 0,
+            "v": 0,
+            "target": 1
+          },
+          {
+            "x": 0,
+            "v": 0,
+            "target": 1
+          }
+        ],
+        "positions": [
+          0,
+          0,
+          0
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2439
+      },
+      "interrupted": {
+        "time": 0.25,
+        "rankTime": 1,
+        "reduced": false,
+        "playing": false,
+        "rankPlaying": false,
+        "frames": 0,
+        "rankFrames": 0,
+        "model": [
+          {
+            "x": 0.8008517265285442,
+            "v": 1.792334461243102,
+            "target": 0.22
+          },
+          {
+            "x": 0.8008517265285442,
+            "v": 0,
+            "target": 0.22
+          },
+          {
+            "x": 1,
+            "v": 0,
+            "target": 0.22
+          }
+        ],
+        "positions": [
+          80.0852,
+          80.0852,
+          100
+        ],
+        "jumps": {
+          "carry": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": 0
+          },
+          "reset": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 0.8008517265285442,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0,
+            "velocityJump": -1.792334461243102
+          },
+          "snap": {
+            "before": {
+              "x": 0.8008517265285442,
+              "v": 1.792334461243102
+            },
+            "after": {
+              "x": 1,
+              "v": 0,
+              "target": 0.22
+            },
+            "positionJump": 0.1991482734714558,
+            "velocityJump": -1.792334461243102
+          }
+        },
+        "rank": [
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          },
+          {
+            "id": "north",
+            "position": "translateY(48px)",
+            "value": 76
+          },
+          {
+            "id": "east",
+            "position": "translateY(0px)",
+            "value": 86
+          },
+          {
+            "id": "south",
+            "position": "translateY(96px)",
+            "value": 44
+          }
+        ],
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2439
+      },
+      "errors": []
+    }
+  ]
+}

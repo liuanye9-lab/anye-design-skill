@@ -112,3 +112,16 @@
 | S46 | W3C WCAG 2.2 [4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages)、[3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification)、[2.5.8 Target Size Minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) | A/B；官方解释与检索正文中的适用条件和例外；未作完整符合性审计。 | 状态可感知、错误识别、实际目标操作条件 |
 
 见 [UX01–05](studies/UX01-05-TASK-MODEL-LOOP.md)。真实用户研究、后端服务及跨场景迁移仍待验；本地交互模型仅证明实现了定义的状态和规则。
+
+## Motion M01–05 原理与应用研究（2026-12-27）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S47 | John Lasseter, 1987, [Principles of Traditional Animation Applied to 3D Computer Animation](https://doi.org/10.1145/37401.37407)，[公开课程 PDF](https://philipclaude.github.io/csci461f25/papers/Lasseter_1987_Principles_of_traditional_animation.pdf)，pp.35–44 | A；原文 timing、staging、slow in/out 相关段落与图注；不是整本 Williams 精读。 | 时间、间距、注意、动作表现力和不同媒介中的实施区别 |
+| S48 | Apple [HIG Motion](https://developer.apple.com/design/human-interface-guidelines/motion?changes=l_1) | A/B；官方索引正文含用途，反馈、不同输入方式、频繁交互、动态可选，未做系统级实屏原型测量。 | Apple 平台对目的性、响应、非唯一信息表达及克制的应用 |
+| S49 | Jeffrey Heer, George Robertson, 2007, [Animated Transitions in Statistical Data Graphics](https://idl.uw.edu/papers/animated-transitions)，[公开论文 PDF](https://sites.stat.columbia.edu/gelman/communication/HeerRobertson2007.pdf)，IEEE TVCG 13(6), 1240–1247 | A；原始论文关于对象连续、语义、两个实验和限制/反例 (Results/Discussion) 的段落；未复现被试实验。 | 动画帮助跟踪或估计的情境，简单编排与过渡复杂度的取舍；防止假因果和假对象连续 |
+| S50 | Apple [WWDC23 Animate with springs](https://developer.apple.com/videos/play/wwdc2023/10158/) | A；实际演讲文字有关阻尼衰减、手势初始速度及中途目标变化的讨论；本实验为独立临界阻尼公式。 | 位置连续与速度连续，打断、速度接续；不声称复现私有曲线 |
+| S51 | W3C [WCAG 2.2 SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)（亦核查 [公开解释](https://w3c.github.io/wcag/understanding/animation-from-interactions.html)） | A；实际官方解释中的 AAA、必要性例外以及与 SC 2.2.2 区分。 | 非必要交互动态可禁用，不误称 AA 或完整合规 |
+| S52 | MDN [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame)、[cancelAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/cancelAnimationFrame)、[Animation.cancel](https://developer.mozilla.org/en-US/docs/Web/API/Animation/cancel)、[Animation.currentTime](https://developer.mozilla.org/en-US/docs/Web/API/Animation/currentTime) | A/B；公开文档/检索正文中的时间戳、刷新率、隐藏状态、取消及时间属性边界。 | 时间驱动与控制实现，异步流程和性能测量边界 |
+
+见 [M01–05 · Temporal Intelligence](studies/M01-05-TEMPORAL-INTELLIGENCE.md)。研究解释和实验不得替代人类体验、真实帧时间和场景迁移。

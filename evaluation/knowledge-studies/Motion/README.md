@@ -1,0 +1,12 @@
+# Motion M01–05 · Continuity and control
+
+- [Original live lab](../../../kits/craft-studies/motion-continuity.html) • [source-led study](../../../references/knowledge-core/studies/M01-05-TEMPORAL-INTELLIGENCE.md)
+- `node --test tests/motion-continuity.test.mjs` — analytic derivative/endpoint test, retarget discontinuity test, rank identity and endpoints test; 3 passed.
+- `node evaluation/knowledge-studies/verify-direct.mjs Motion` — actual Edge direct browser control probe; set `CHROME_PATH` if necessary.
+- [Actual DOM results](evidence/direct-browser-results.json), [desktop full](evidence/direct-desktop-full.png), [390px iframe full](evidence/direct-narrow-full.png). Separate static renders at default time 0.25 s and rank progress 0; not a recording of moving frames.
+
+Measured at the exact 0.25 s retarget, normalized prior x=0.8008517265, v=1.7923344612/s. Carry Δx=0, Δv=0; reset Δx=0, Δv=−1.7923344612/s; old-target start Δx=0.1991482735, Δv=−1.7923344612/s. Actual DOM at the target change and later time checked against these policies. The first browser assertion comparing the positions at 0.30 s failed because the spring and smoothstep had already crossed; revised sample 0.26 s is correct and the mathematical difference is not claimed for all times. This is exactly why velocity continuity is not the same as faster movement.
+
+Both browser widths passed: manually scrubbing real range controls, comparing rank object IDs/terminal values, reduced motion switch updates to static final positions, play/pause and interruption controls, layout <= viewport, no captured script error. Active-play virtual-time probe observed one rAF callback but no elapsed progress; no real timeline playback quality/latency or fps assertion is made. Use an actual interactive browser to inspect live timing, reduced motion OS settings, device input and hardware—for real motion performance proof, record real timestamps and screen/video, not static screenshots. Narrow is a 390px same-origin iframe, not phone device simulation. The screenshots were inspected, wrapping and curve legibility improved, and final browser checks rerun. SS of static default only, actual data describes model not visual followability for participants.
+
+No claim of preference, user task speed, observer tracking accuracy, Apple private spring parameters, AAA conformance, or held-out Skill uplift. Rank crossing can occlude, and staged positions can temporarily disagree with values; both are explicit comparison limitations, not real data snapshots.

@@ -98,3 +98,17 @@
 | S39 | MDN [object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit)、[object-position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-position) | A；实际描述与示例；结合已有真实品牌裁剪测量数据重算。 | 裁剪的几何与主体证据区分 |
 
 见 [UI04](studies/UI04-FORM-OPTICAL-COHERENCE.md)、[UI05](studies/UI05-VISUAL-ENCODING.md)。新增来源只深化候选知识簇，不增加 Agent 每次必须执行的规则。
+
+## UX01–05 原理与应用研究（2026-12-27）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S40 | MIT 6.831 [Task analysis exercise](https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/pages/in-class-activities/task-analysis/) 及 S08 Lecture 6 | A/B；真实练习页与讲义索引的 essential/concrete task 相关片段，未完成现场任务观察。 | 用户、目标、情境、业务任务与实现的区别 |
+| S41 | Don Norman, [Opportunities and Challenges for Touch and Gesture-Based Systems](https://jnd.org/opportunities-and-challenges-for-touch-and-gesture-based-systems/)；[Affordances and Design](https://jnd.org/affordances-and-design/) | A/B；作者正文中动作可能性、线索、反馈、模型相关论述，后者作者索引。 | 可供性、示能信号、心智模型及反馈闭环 |
+| S42 | Ben Shneiderman, 1983, [Direct Manipulation: A Step Beyond Programming Languages](https://www.cs.umd.edu/~ben/papers/Shneiderman1983Direct.pdf), IEEE Computer 16(8) | A；公开原论文导论与机制相关段落；不将历史界面复制为现代范式。 | 可见对象、动作反馈、可逆性及操控边界 |
+| S43 | I. Scott MacKenzie, 1992, [Fitts' Law as a Research and Design Tool in Human-Computer Interaction](https://perso.lisn.upsaclay.fr/mbl/ENS/FundHCI/2021/papers/Mackenzie-HCI92.pdf) | B；公开研究摘要和相关研究索引，未复现实验。 | 运动时间关系、有效目标宽度与条件，不是统一尺寸规则 |
+| S44 | Apple HIG [Feedback](https://developer.apple.com/design/human-interface-guidelines/feedback?changes=_3__4) 与 [Undo and redo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo?changes=_5_2) | B；官方检索正文，适当反馈、重要动作、可逆性；未全量阅读或测量实际 Apple UI。 | 反馈的比例和恢复机制；平台指南不是通用定律 |
+| S45 | MIT 6.813 (2016) [User testing](https://web.mit.edu/6.813/www/sp16/classes/12-user-testing/)；NN/g [Task Scenarios for Usability Testing](https://www.nngroup.com/articles/task-scenarios-usability-testing/) | A；实际讲义和文章正文，关于形成性/受控研究、任务描述与行为观察；未进行被试实验。 | 非引导任务、区分行为、效率与偏好 |
+| S46 | W3C WCAG 2.2 [4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages)、[3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification)、[2.5.8 Target Size Minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) | A/B；官方解释与检索正文中的适用条件和例外；未作完整符合性审计。 | 状态可感知、错误识别、实际目标操作条件 |
+
+见 [UX01–05](studies/UX01-05-TASK-MODEL-LOOP.md)。真实用户研究、后端服务及跨场景迁移仍待验；本地交互模型仅证明实现了定义的状态和规则。

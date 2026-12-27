@@ -43,3 +43,5 @@ UX 的核心不只是好用，而是人在真实上下文中能有效、有把�
 **提示词：**验证真实任务和关键状态，报告证据与覆盖局限，用人类反馈修正假设。
 
 延伸：[Interaction foundations](../foundations/interaction.md)、[Studio](../foundations/studio.md)。UX04 可为 Motion 的语义和可中断机制提供依据。
+
+深入研究：[UX01–05 · 任务、心智模型与反馈闭环](studies/UX01-05-TASK-MODEL-LOOP.md)。含真实课程/原始研究依据、场景机制、反例、可运行交互实验与人工测试计划；本地模型及实屏通过不等于真实人本验收。

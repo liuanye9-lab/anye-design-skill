@@ -1,0 +1,1057 @@
+{
+  "status": "pass",
+  "method": "Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "label": "desktop",
+      "requested": [
+        1440,
+        1050
+      ],
+      "image": [
+        1440,
+        1050
+      ],
+      "fullImage": [
+        1440,
+        1336
+      ],
+      "initial": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "draft",
+          "error": null,
+          "token": 0,
+          "snapshot": null,
+          "events": [],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 1236
+      },
+      "blocked": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "all",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "draft",
+          "error": "scope",
+          "token": 0,
+          "snapshot": null,
+          "events": [
+            "edit:scope",
+            "review:blocked"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 1268
+      },
+      "reviewed": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "review",
+          "error": null,
+          "token": 0,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1406,
+        "docHeight": 953
+      },
+      "saving": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "saving",
+          "error": null,
+          "token": 1,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1406,
+        "docHeight": 953
+      },
+      "failed": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "failed",
+          "error": "network",
+          "token": 1,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 966
+      },
+      "scheduled": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "scheduled",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure",
+            "save:start",
+            "save:success"
+          ],
+          "commitCount": 1
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 966
+      },
+      "paused": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "paused",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure",
+            "save:start",
+            "save:success",
+            "schedule:pause"
+          ],
+          "commitCount": 1
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 966
+      },
+      "resumed": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "scheduled",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure",
+            "save:start",
+            "save:success",
+            "schedule:pause",
+            "schedule:resume"
+          ],
+          "commitCount": 1
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 966
+      },
+      "alternate": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "review",
+          "error": null,
+          "token": 0,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "review:ready"
+          ],
+          "commitCount": 0
+        },
+        "mode": "steps",
+        "step": 2,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1406,
+        "docHeight": 953
+      },
+      "canceled": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "review",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "review:ready",
+            "save:start",
+            "save:cancel"
+          ],
+          "commitCount": 0
+        },
+        "mode": "steps",
+        "step": 2,
+        "overflow": false,
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1406,
+        "docHeight": 953
+      },
+      "errors": []
+    },
+    {
+      "label": "narrow",
+      "requested": [
+        600,
+        1050
+      ],
+      "image": [
+        600,
+        1050
+      ],
+      "fullImage": [
+        600,
+        1917
+      ],
+      "initial": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "draft",
+          "error": null,
+          "token": 0,
+          "snapshot": null,
+          "events": [],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1817
+      },
+      "blocked": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "all",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "draft",
+          "error": "scope",
+          "token": 0,
+          "snapshot": null,
+          "events": [
+            "edit:scope",
+            "review:blocked"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1849
+      },
+      "reviewed": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "review",
+          "error": null,
+          "token": 0,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1433
+      },
+      "saving": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "saving",
+          "error": null,
+          "token": 1,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1182
+      },
+      "failed": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "failed",
+          "error": "network",
+          "token": 1,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure"
+          ],
+          "commitCount": 0
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1464
+      },
+      "scheduled": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "scheduled",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure",
+            "save:start",
+            "save:success"
+          ],
+          "commitCount": 1
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1464
+      },
+      "paused": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "paused",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure",
+            "save:start",
+            "save:success",
+            "schedule:pause"
+          ],
+          "commitCount": 1
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1464
+      },
+      "resumed": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "scheduled",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "edit:scope",
+            "review:blocked",
+            "edit:scope",
+            "review:ready",
+            "save:start",
+            "save:failure",
+            "save:start",
+            "save:success",
+            "schedule:pause",
+            "schedule:resume"
+          ],
+          "commitCount": 1
+        },
+        "mode": "goal",
+        "step": 0,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1464
+      },
+      "alternate": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "review",
+          "error": null,
+          "token": 0,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "review:ready"
+          ],
+          "commitCount": 0
+        },
+        "mode": "steps",
+        "step": 2,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1433
+      },
+      "canceled": {
+        "state": {
+          "settings": {
+            "time": "08:00",
+            "zone": "Asia/Shanghai",
+            "report": "sales",
+            "scope": "own",
+            "recipients": [
+              "north",
+              "south"
+            ],
+            "fresh": true
+          },
+          "phase": "review",
+          "error": null,
+          "token": 2,
+          "snapshot": [
+            {
+              "recipient": "林店长",
+              "store": "北岸店",
+              "storeId": "north",
+              "orders": 172,
+              "sales": 16480,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            },
+            {
+              "recipient": "周店长",
+              "store": "南桥店",
+              "storeId": "south",
+              "orders": 136,
+              "sales": 12720,
+              "time": "08:00",
+              "zone": "Asia/Shanghai"
+            }
+          ],
+          "events": [
+            "review:ready",
+            "save:start",
+            "save:cancel"
+          ],
+          "commitCount": 0
+        },
+        "mode": "steps",
+        "step": 2,
+        "overflow": false,
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 1433
+      },
+      "errors": []
+    }
+  ]
+}

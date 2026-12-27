@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晨报 · 任务与反馈研究</title>
+<style>
+:root{color-scheme:light;--ink:#252c28;--muted:#5a675e;--line:#dce3db;--paper:#f3f5f0;--white:#fff;--green:#27583d;--green-light:#e5eee3;--red:#9a372b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #407d9b;outline-offset:3px}button,.input{min-height:42px}button{border:1px solid #a9b7aa;background:white;padding:9px 15px;border-radius:6px;line-height:1.3;white-space:normal}button.primary{background:var(--green);border-color:var(--green);color:white;font-weight:600}button.link{border-color:transparent;background:transparent;color:var(--green);padding-inline:6px}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}main{max-width:1160px;margin:auto;padding:0 32px 64px}header{background:#fff;border-bottom:1px solid var(--line);padding:14px 32px;display:flex;justify-content:space-between;gap:14px;align-items:center}.brand{display:flex;align-items:center;gap:8px;font-weight:650;font-size:17px}.mark{width:26px;height:26px;background:var(--green);color:white;border-radius:7px;display:grid;place-items:center;font-weight:500;font-family:Georgia,serif}.demo{font-size:12px;color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-weight:600;font-size:36px;line-height:1.25;margin:34px 0 8px}h2{font-size:19px;font-weight:600;line-height:1.4}h3{font-size:15px;font-weight:600}.sub{color:var(--muted);max-width:70ch}.mode{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0;border-bottom:1px solid var(--line);padding:0 0 14px}.mode button{font-size:13px}.mode>div{display:flex;gap:7px}.task{font-size:13px;color:var(--muted);max-width:56ch}.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.9fr);gap:24px;align-items:start}.mainpanel{background:white;border:1px solid var(--line);border-radius:10px;min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line);gap:10px}.panel-body{padding:0 24px 24px}.section{padding:20px 0;border-bottom:1px solid var(--line);min-width:0}.section:last-child{border-bottom:0}.field{margin-top:12px;display:grid;gap:6px}.field label,.labelline{font-size:13px;font-weight:550}.field select,.field input[type=time]{width:100%;padding:9px 11px;border:1px solid #adb9ac;background:#fff;border-radius:5px;min-height:44px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row{display:flex;align-items:center;gap:9px;min-height:44px}.row input{accent-color:var(--green);width:18px;height:18px;flex:none}.small{font-size:12px;color:var(--muted)}.info{font-size:13px;color:var(--muted);margin-top:9px}.error{color:var(--red);font-size:13px;margin-top:6px}.actions{display:flex;justify-content:flex-end;gap:8px;align-items:center;flex-wrap:wrap;padding-top:18px}.stepnav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.stepnav button{font-size:13px;flex:1 1 80px}.summary{background:#e8eee6;border-radius:10px;padding:22px;min-width:0}.summary .line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #d0dbd0;padding:13px 0}.summary .line:last-of-type{border-bottom:0}.summary dt{color:var(--muted);font-size:13px}.summary dd{margin:0;text-align:right;font-weight:550;font-size:14px;overflow-wrap:anywhere}.notice{margin-top:18px;padding:12px;background:#f8faf7;border:1px solid #cbd8ca;border-radius:6px;color:#365541;font-size:13px}.preview{padding:14px 0;border-bottom:1px solid var(--line)}.preview:last-child{border-bottom:0}.preview dl{display:flex;justify-content:space-between;gap:8px;margin:12px 0 0}.preview dt{font-size:12px;color:var(--muted)}.preview dd{margin:0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.state{padding:15px 16px;background:#f0f5ee;border-left:3px solid var(--green);margin-top:20px;color:#335742}.state.bad{background:#f9edea;border-color:var(--red);color:var(--red)}.state h3{font-size:16px}.state p{font-size:13px;margin-top:4px}.foot{border-top:1px solid var(--line);margin-top:28px;padding:18px 0;color:var(--muted);font-size:12px}.fake{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--muted);margin-top:15px}.fake input{width:18px;height:18px;accent-color:var(--green)}.phase{color:var(--muted);font-size:12px}.phase:before{content:"";display:inline-block;background:#7a8d7b;width:7px;height:7px;border-radius:50%;margin-right:6px}.phase.scheduled:before{background:#397d50}.phase.failed:before{background:var(--red)}@media(max-width:780px){main{padding:0 16px 44px}header{padding:14px 16px}h1{font-size:31px;margin-top:26px}.grid{grid-template-columns:1fr;gap:16px}.panel-head{padding:18px}.panel-body{padding:0 18px 18px}.summary{padding:18px}.mode{align-items:flex-start}.two{grid-template-columns:1fr}.preview dd{font-size:19px}.actions button{flex:1 1 128px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true">R</span>晨报 · Relay</div><span class="demo">离线实验 · 不发送真实消息</span></header>
+<main><h1>定时门店日报</h1><p class="sub">为两家虚构门店设置每日销售日报。成功不是“保存了配置”，而是每位店长只收到自己门店的指定日报。</p>
+<div class="mode"><div aria-label="选择构建方式"><button id="goalMode" aria-pressed="true">按任务组织</button><button id="stepMode" aria-pressed="false">分步配置</button></div><p class="task">实验场景：每天北京时间 08:00，北岸店和南桥店店长分别收到本店昨日经营数据。</p></div>
+<div class="grid"><section class="mainpanel" aria-label="日报配置"><div class="panel-head"><h2 id="panelTitle" tabindex="-1">创建日报</h2><span id="phase" class="phase">草稿</span></div><div id="body" class="panel-body"></div></section>
+<aside class="summary" aria-label="交付结果摘要"><h2>交付结果</h2><dl id="summary"></dl><p class="notice" id="notice">核对每个接收人的数据预览，而不只看配置是否有效。</p></aside></div>
+<div class="foot">这是 UX 原理实验。数据、身份、保存与故障均为本地模拟，不接入真实数据源；需要人工任务测试验证两种信息结构的实际效率和理解差异。</div></main>
+<script>
+// Deterministic, fictional local scheduling exercise. No network, no real deliveries or authorization claims.
+const stores=[{id:"north",name:"北岸店",manager:"林店长",sales:16480,orders:172},{id:"south",name:"南桥店",manager:"周店长",sales:12720,orders:136}];
+function draft(){return {time:"08:00",zone:"Asia/Shanghai",report:"sales",scope:"own",recipients:["north","south"],fresh:true}}
+function initialState(){return {settings:draft(),phase:"draft",error:null,token:0,snapshot:null,events:[],commitCount:0}}
+function validate(c){
+ const issues=[];
+ if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(c.time))issues.push("time");
+ if(c.zone!=="Asia/Shanghai")issues.push("zone");
+ if(c.report!=="sales")issues.push("report");
+ if(!c.recipients.length||new Set(c.recipients).size!==c.recipients.length||c.recipients.some(id=>!stores.some(x=>x.id===id)))issues.push("recipient");
+ if(c.scope!=="own")issues.push("scope");
+ if(!c.fresh)issues.push("fresh");
+ return issues
+}
+function preview(c){
+ if(validate(c).length)return [];
+ return c.recipients.map(id=>{const s=stores.find(x=>x.id===id);return {recipient:s.manager,store:s.name,storeId:s.id,orders:s.orders,sales:s.sales,time:c.time,zone:c.zone}});
+}
+const event=(state,name,changes={})=>({...state,...changes,events:[...state.events,name]});
+function transition(state,action){
+ switch(action.type){
+  case "edit":
+   if(!["draft","failed","review"].includes(state.phase))return state;
+   if(!Object.keys(state.settings).includes(action.key))return state;
+   return event(state,"edit:"+action.key,{settings:{...state.settings,[action.key]:action.value},phase:"draft",error:null,snapshot:null});
+  case "review":{
+   if(!["draft","failed"].includes(state.phase))return state;
+   const issues=validate(state.settings);
+   return issues.length?event(state,"review:blocked",{phase:"draft",error:issues.join(",")}):event(state,"review:ready",{phase:"review",error:null,snapshot:preview(state.settings)})
+  }
+  case "back":
+   if(state.phase!=="review")return state;
+   return event(state,"review:back",{phase:"draft",snapshot:null});
+  case "start":
+   if(!["review","failed"].includes(state.phase)||validate(state.settings).length||!state.snapshot)return state;
+   return event(state,"save:start",{phase:"saving",error:null,token:state.token+1});
+  case "settle":
+   if(state.phase!=="saving"||action.token!==state.token)return state;
+   return action.ok?event(state,"save:success",{phase:"scheduled",commitCount:state.commitCount+1}):event(state,"save:failure",{phase:"failed",error:"network"});
+  case "cancel":
+   if(state.phase!=="saving")return state;
+   return event(state,"save:cancel",{phase:"review",token:state.token+1,error:null});
+  case "pause":
+   if(state.phase!=="scheduled")return state;
+   return event(state,"schedule:pause",{phase:"paused"});
+  case "resume":
+   if(state.phase!=="paused")return state;
+   return event(state,"schedule:resume",{phase:"scheduled"});
+  default:return state
+ }
+}
+
+let state=initialState(),mode="goal",step=0,failNext=false;
+const $=id=>document.getElementById(id),labels={time:"发送时间无效。",zone:"请选择北京时间。",report:"请选择销售日报。",recipient:"至少选择一位有效的店长。",scope:"店长只能查看自己的门店，请调整数据范围。",fresh:"日报数据尚未准备好，请确认后重试。"};
+const titles={draft:"创建日报",review:"核对将要收到的内容",saving:"正在保存",failed:"保存未完成",scheduled:"日程已建立（模拟）",paused:"日程已暂停（模拟）"};
+const phaseLabel={draft:"草稿",review:"待确认",saving:"保存中",failed:"失败",scheduled:"已安排",paused:"已暂停"};
+function esc(s){return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+function errors(key){return state.error?.split(",").includes(key)?'<p id="'+key+'-error" class="error" role="alert">'+labels[key]+'</p>':""}
+function attrs(key){return state.error?.split(",").includes(key)?'aria-invalid="true" aria-describedby="'+key+'-error"':""}
+function fields(which){const c=state.settings;
+ if(which===0)return '<div class="section"><h3>'+(mode==="goal"?"发送什么":"报表和数据")+'</h3><div class="field"><label for="report">日报内容</label><select id="report" '+attrs("report")+'><option value="sales" selected>昨日销售日报</option></select>'+errors("report")+'</div><label class="row"><input id="fresh" type="checkbox" '+(c.fresh?"checked":"")+' '+attrs("fresh")+'/>日报数据已准备（模拟）</label>'+errors("fresh")+'</div>';
+ if(which===1)return '<div class="section"><h3>'+(mode==="goal"?"谁收到什么":"数据范围和接收人")+'</h3><div class="field"><label for="scope">每位接收人能看到的数据</label><select id="scope" '+attrs("scope")+'><option value="own" '+(c.scope==="own"?"selected":"")+'>仅查看本人负责门店</option><option value="all" '+(c.scope==="all"?"selected":"")+'>所有门店合计（不允许给店长）</option></select>'+errors("scope")+'</div><div class="field"><span class="labelline" id="recipientLabel">接收人</span><div role="group" aria-labelledby="recipientLabel" '+attrs("recipient")+'>'+stores.map(s=>'<label class="row"><input id="'+s.id+'" type="checkbox" '+(c.recipients.includes(s.id)?"checked":"")+'/> <span>'+s.manager+' <span class="small"> · '+s.name+'</span></span></label>').join("")+'</div>'+errors("recipient")+'</div></div>';
+ return '<div class="section"><h3>'+(mode==="goal"?"什么时候收到":"定时计划")+'</h3><div class="two"><div class="field"><label for="time">每日发送时间</label><input id="time" type="time" value="'+esc(c.time)+'" '+attrs("time")+'/>'+errors("time")+'</div><div class="field"><label for="zone">时区</label><select id="zone" '+attrs("zone")+'><option value="Asia/Shanghai">北京时间 · UTC+8</option></select>'+errors("zone")+'</div></div><p class="info">保存的是每日定时规则，不是发送实时消息。</p></div>';
+}
+const view=(p)=>p.map(x=>'<div class="preview"><h3>'+x.recipient+' · '+x.store+'</h3><dl><div><dt>昨日销售额（元，虚构）</dt><dd>'+x.sales.toLocaleString("zh-CN")+'</dd></div><div><dt>昨日订单</dt><dd>'+x.orders+'</dd></div></dl><p class="small">仅 '+x.store+' · 每天 '+x.time+' 北京时间</p></div>').join("");
+const btn=(id,label,primary=false)=>'<button id="'+id+'" '+(primary?'class="primary"':'')+'>'+label+'</button>';
+function render(){
+ $("goalMode").setAttribute("aria-pressed",String(mode==="goal"));$("stepMode").setAttribute("aria-pressed",String(mode==="steps"));$("panelTitle").textContent=titles[state.phase];$("phase").textContent=phaseLabel[state.phase];$("phase").className="phase "+state.phase;
+ const c=state.settings;let html="";
+ if(state.phase==="draft"){
+  if(mode==="steps"){html='<nav class="stepnav" aria-label="配置步骤">'+["报表","数据和接收人","计划"].map((v,i)=>'<button id="step'+i+'" aria-pressed="'+(step===i)+'">'+v+'</button>').join("")+'</nav>'+fields(step)+'<div class="actions">'+(step>0?btn("prev","上一步"):"")+(step<2?btn("next","下一步",true):btn("review","预览每位店长收到的内容",true))+"</div>"}
+  else html=[fields(0),fields(1),fields(2)].join("")+'<div class="actions">'+btn("review","预览每位店长收到的内容",true)+"</div>";
+ }else if(state.phase==="review"){
+  html='<p class="info">以下是即将配置的模拟交付结果，确认门店和数据范围后再保存。</p>'+view(state.snapshot)+'<label class="fake"><input id="failNext" type="checkbox" '+(failNext?"checked":"")+'/> 实验：模拟下一次保存失败</label><div class="actions">'+btn("back","返回修改")+btn("save","建立每日计划",true)+"</div>";
+ }else if(state.phase==="saving"){html='<div class="state"><h3>正在保存定时规则</h3><p>尚未确认成功；重复提交已阻止。</p></div><div class="actions">'+btn("cancel","取消保存")+"</div>"}
+ else if(state.phase==="failed"){html='<div class="state bad" role="alert"><h3>网络模拟失败，计划未建立</h3><p>已保留核对结果。你可以重试或返回配置，不需要重新填写。</p></div>'+view(state.snapshot)+'<div class="actions">'+btn("adjust","返回修改")+btn("retry","重试建立计划",true)+"</div>"}
+ else{html='<div class="state"><h3>'+(state.phase==="scheduled"?"每日定时计划已保存（模拟）":"计划暂停，不会运行（模拟）")+'</h3><p>每天 '+c.time+' 北京时间；尚未执行任何实际发送。</p></div>'+view(state.snapshot)+'<div class="actions">'+(state.phase==="scheduled"?btn("pause","暂停计划"):btn("resume","恢复计划",true))+"</div>"}
+ $("body").innerHTML=html;
+ $("summary").innerHTML='<div class="line"><dt>内容</dt><dd>昨日销售日报</dd></div><div class="line"><dt>接收人</dt><dd>'+c.recipients.length+' 位店长</dd></div><div class="line"><dt>数据范围</dt><dd>'+(c.scope==="own"?"各自门店":"所有门店（不允许）")+'</dd></div><div class="line"><dt>发送时间</dt><dd>每日 '+esc(c.time)+' / UTC+8</dd></div><div class="line"><dt>计划</dt><dd>'+phaseLabel[state.phase]+'</dd></div>';
+ $("notice").textContent=state.phase==="scheduled"?"两份独立的数据预览已被核对。此处只保存了模拟计划，未发送消息。":c.scope==="own"?"每位店长的数据独立预览，检查各自门店及日报内容。":"当前数据范围不符合店长独立查看要求，核对不会通过。";
+ // Bind only controls present in current view; focus is restored separately.
+ const bind=(id,event,handler)=>$(id)?.addEventListener(event,handler);
+ for(const id of ["scope","time","zone","report"])bind(id,"change",e=>dispatch({type:"edit",key:id,value:e.target.value},id));
+ bind("fresh","change",e=>dispatch({type:"edit",key:"fresh",value:e.target.checked},"fresh"));
+ for(const s of stores)bind(s.id,"change",e=>{const next=new Set(state.settings.recipients);if(e.target.checked)next.add(s.id);else next.delete(s.id);dispatch({type:"edit",key:"recipients",value:stores.filter(x=>next.has(x.id)).map(x=>x.id)},s.id)});
+ for(let i=0;i<3;i++)bind("step"+i,"click",()=>{step=i;render();$("step"+i)?.focus()});
+ bind("prev","click",()=>{step--;render();$("step"+step)?.focus()});bind("next","click",()=>{step++;render();$("step"+step)?.focus()});
+ bind("review","click",()=>{dispatch({type:"review"});if(state.phase==="draft"){const k=state.error?.split(",")[0];if(mode==="steps"){step=["report","fresh"].includes(k)?0:["scope","recipient"].includes(k)?1:2;render()}($(k==="recipient"?"north":k)||$("panelTitle")).focus()}});
+ bind("back","click",()=>dispatch({type:"back"}));bind("failNext","change",e=>{failNext=e.target.checked});bind("save","click",start);bind("retry","click",start);bind("cancel","click",()=>dispatch({type:"cancel"}));bind("adjust","click",()=>dispatch({type:"edit",key:"time",value:state.settings.time}));bind("pause","click",()=>dispatch({type:"pause"}));bind("resume","click",()=>dispatch({type:"resume"}));
+}
+function dispatch(action,restore){const old=state.phase,next=transition(state,action);if(next===state)return;state=next;render();if(restore)$(restore)?.focus();else if(old!==state.phase)$("panelTitle").focus();const live=$("live");if(live)live.textContent=titles[state.phase];}
+function start(){dispatch({type:"start"});if(state.phase!=="saving")return;const token=state.token,ok=!failNext;failNext=false;setTimeout(()=>dispatch({type:"settle",token,ok}),360)}
+$("goalMode").addEventListener("click",()=>{mode="goal";render()});$("stepMode").addEventListener("click",()=>{mode="steps";step=0;render()});
+window.lab={inspect:()=>JSON.parse(JSON.stringify({state,mode,step,overflow:document.documentElement.scrollWidth>innerWidth})),reset:()=>{state=initialState();mode="goal";step=0;failNext=false;render()}};
+render();
+</script><div id="live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div></body></html>

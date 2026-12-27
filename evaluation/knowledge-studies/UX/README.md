@@ -1,0 +1,10 @@
+# UX01–05 · Task and feedback lab
+
+- Original local demonstrator: [task-and-feedback.html](../../../kits/craft-studies/task-and-feedback.html).
+- Source-led study: [task, mental model, feedback loop](../../../references/knowledge-core/studies/UX01-05-TASK-MODEL-LOOP.md).
+- Deterministic model: `scripts/lib/task-state.mjs`; `node --test tests/task-state.test.mjs`.
+- Direct Chromium/Edge browser probe: `node evaluation/knowledge-studies/verify-direct.mjs UX`. Set `CHROME_PATH` to a usable browser if necessary.
+
+Actual direct-browser results: [JSON](evidence/direct-browser-results.json), [desktop full](evidence/direct-desktop-full.png), [390px iframe full](evidence/direct-narrow-full.png). Screenshots are default-state render; the DOM probe separately exercises transitions. Both viewport probes passed: draft blocked for disallowed scope, review previews two distinct store managers' data, saving → failure (zero commits and preserved snapshot) → retry → scheduled (one commit), paused → resumed, alternate structure produced identical preview, cancel ignored stale result (zero commits). Actual widths 1406px and 390px; no reported script errors or horizontal overflow in measured states. The narrow screenshot contains a 390px embedded frame, not full mobile device emulation. Browser infrastructure stderr is not an accessibility/performance audit.
+
+Self-review: both full default screenshots inspected. The task layout is legible/conventional; the narrow layout is long and summary follows the form, with preview later. This is a deliberate experimental prototype, not a premium visual-quality sample, human research, benchmark winner, real delivery service, server-side authorization or proven accessibility conformance. A two-recipient task requires both recipients, although the reusable simulator accepts one or more valid recipients; the initial prefill makes the current script unsuitable as a human efficiency comparison. Test non-prefilled scenarios with representative participants for UX efficacy. No fake human scores.

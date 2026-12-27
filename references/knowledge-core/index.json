@@ -203,7 +203,8 @@
         "S02",
         "S06",
         "S07",
-        "S08"
+        "S08",
+        "S40"
       ],
       "prerequisites": [
         "C1",
@@ -213,9 +214,16 @@
       "retrieval": [
         "用户任务",
         "task analysis",
-        "context"
+        "context",
+        "essential task",
+        "task model",
+        "domain model",
+        "交付结果",
+        "user role"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UX01-05-TASK-MODEL-LOOP.md",
+      "evidence": "Selected actual MIT/Norman/Shneiderman/W3C sources and specific indexed guidance. Original local task simulator and desktop/390px direct DOM probes passed: separate previews, state outcomes, failure, retry, cancel and route equivalence. No representative-user outcome, real backend or held-out transfer evidence."
     },
     {
       "id": "UX02",
@@ -225,7 +233,9 @@
       "source_ids": [
         "S06",
         "S07",
-        "S08"
+        "S08",
+        "S41",
+        "S42"
       ],
       "prerequisites": [
         "C3",
@@ -235,9 +245,16 @@
         "mental model",
         "affordance",
         "signifier",
-        "mapping"
+        "mapping",
+        "conceptual model",
+        "gulf of execution",
+        "gulf of evaluation",
+        "预测",
+        "可发现性"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UX01-05-TASK-MODEL-LOOP.md",
+      "evidence": "Selected actual MIT/Norman/Shneiderman/W3C sources and specific indexed guidance. Original local task simulator and desktop/390px direct DOM probes passed: separate previews, state outcomes, failure, retry, cancel and route equivalence. No representative-user outcome, real backend or held-out transfer evidence."
     },
     {
       "id": "UX03",
@@ -248,7 +265,9 @@
         "S02",
         "S04",
         "S07",
-        "S08"
+        "S08",
+        "S42",
+        "S43"
       ],
       "prerequisites": [
         "C2",
@@ -259,9 +278,16 @@
         "信息架构",
         "navigation",
         "recognition",
-        "cognitive load"
+        "cognitive load",
+        "direct manipulation",
+        "Fitts",
+        "认知负担",
+        "external memory",
+        "渐进展示"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UX01-05-TASK-MODEL-LOOP.md",
+      "evidence": "Selected actual MIT/Norman/Shneiderman/W3C sources and specific indexed guidance. Original local task simulator and desktop/390px direct DOM probes passed: separate previews, state outcomes, failure, retry, cancel and route equivalence. No representative-user outcome, real backend or held-out transfer evidence."
     },
     {
       "id": "UX04",
@@ -270,7 +296,11 @@
       "doc": "UX.md",
       "source_ids": [
         "S06",
-        "S08"
+        "S08",
+        "S41",
+        "S42",
+        "S44",
+        "S46"
       ],
       "prerequisites": [
         "C3",
@@ -281,9 +311,18 @@
         "反馈",
         "state",
         "error recovery",
-        "constraints"
+        "constraints",
+        "state machine",
+        "idempotency",
+        "async",
+        "pending",
+        "取消",
+        "失败恢复",
+        "真实状态"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UX01-05-TASK-MODEL-LOOP.md",
+      "evidence": "Selected actual MIT/Norman/Shneiderman/W3C sources and specific indexed guidance. Original local task simulator and desktop/390px direct DOM probes passed: separate previews, state outcomes, failure, retry, cancel and route equivalence. No representative-user outcome, real backend or held-out transfer evidence."
     },
     {
       "id": "UX05",
@@ -294,7 +333,9 @@
         "S02",
         "S06",
         "S07",
-        "S08"
+        "S08",
+        "S45",
+        "S46"
       ],
       "prerequisites": [
         "C1",
@@ -303,9 +344,16 @@
       "retrieval": [
         "usability",
         "accessibility",
-        "user testing"
+        "user testing",
+        "formative testing",
+        "非引导任务",
+        "behavioral evidence",
+        "status message",
+        "target size"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UX01-05-TASK-MODEL-LOOP.md",
+      "evidence": "Selected actual MIT/Norman/Shneiderman/W3C sources and specific indexed guidance. Original local task simulator and desktop/390px direct DOM probes passed: separate previews, state outcomes, failure, retry, cancel and route equivalence. No representative-user outcome, real backend or held-out transfer evidence."
     },
     {
       "id": "M01",

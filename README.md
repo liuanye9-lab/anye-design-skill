@@ -41,6 +41,7 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 
 - [UI04 形态、嵌套和胶囊几何](references/knowledge-core/studies/UI04-FORM-OPTICAL-COHERENCE.md) · [实屏证据](evaluation/knowledge-studies/UI04/README.md)
 - [UI05 视觉编码与表现](references/knowledge-core/studies/UI05-VISUAL-ENCODING.md) · [实屏证据](evaluation/knowledge-studies/UI05/README.md)
+- [UX01–05 任务、心智模型与反馈闭环](references/knowledge-core/studies/UX01-05-TASK-MODEL-LOOP.md) · [实屏与状态证据](evaluation/knowledge-studies/UX/README.md)。两种信息架构交付等价、异步失败/重试/取消真实本地交互；用户比较与后台验证待验。
 
 ## 文件入口
 

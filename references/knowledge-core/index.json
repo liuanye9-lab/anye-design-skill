@@ -40,7 +40,13 @@
         "S01",
         "S03",
         "S04",
-        "S05"
+        "S05",
+        "S18",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25"
       ],
       "prerequisites": [
         "C1",
@@ -49,9 +55,14 @@
       "retrieval": [
         "视觉焦点",
         "hierarchy",
-        "figure ground"
+        "figure ground",
+        "salience",
+        "task-driven attention",
+        "visual priority"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UI01-VISUAL-HIERARCHY.md",
+      "evidence": "Selected MIT lecture, visual-search model and figure-ground research passages, official product/specification and notification examples. Original runnable lab and balanced model checks implemented; real render and human transfer pending."
     },
     {
       "id": "UI02",

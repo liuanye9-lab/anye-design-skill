@@ -1,6 +1,6 @@
 # 验证最小知识集，而不是验证术语数量
 
-本文件定义如何把候选知识变成可复用的 know-how。**已完成教材结构映射，并深化 UI02 的部分原始理论与案例，开发实验；未完成 20 个概念的原著精读、实际渲染、人工实测与迁移验证。**
+本文件定义如何把候选知识变成可复用的 know-how。**已完成教材结构映射，并深化 UI01、UI02 的部分原始理论与案例，开发实验；未完成 20 个概念的原著精读、实际渲染、人工实测与迁移验证。**
 
 ## 证据状态
 
@@ -19,7 +19,7 @@
 - [曲率、胶囊与间距实验](../../kits/craft-studies/continuous-corners.html) 与 [实际验证](../../evaluation/CRAFT-STUDY.md)：几何构造、光学净距、响应式样本有证据；不证明所有连续圆角、所有基数或所有视觉调整更美。对应 UI02、UI04。
 - [品牌首次对照](../../evaluation/brand-study/README.md) 两份作品都未达人工审美要求；无 Skill 的方案初次被相对偏好，后续讨论另一方案。不得把相对偏好解释为 Skill 已有增益。
 - [主体物与三档亮度修复](../../evaluation/brand-study/quality-study/README.md)：实测主体裁切错误、真实场景素材与真实程序化三维之间的具体取舍与交互状态。对应 UI05、UX04、P02；仅是项目中观察，不是品牌审美的肯定，不是动效实验。
-- 19 个知识簇仍标记 source-mapped-candidate；UI02 标为 explained（通过限定范围的讲义、研究与官方案例解释），已实现实验，静态检查通过，浏览器实屏检查受环境阻塞，人工参与及迁移仍未验证。见 [UI02 研究](studies/UI02-SPATIAL-GROUPING.md) 和 [证据状态](../../evaluation/knowledge-studies/UI02/README.md)。
+- 18 个知识簇仍标记 source-mapped-candidate；UI01、UI02 标为 explained（通过限定范围的讲义、研究与官方案例解释），原始实验已实现，代码静态/模型检查通过，实屏验证受环境阻塞，人工参与及迁移仍未验证。见 [UI01 研究](studies/UI01-VISUAL-HIERARCHY.md)、[UI01 证据状态](../../evaluation/knowledge-studies/UI01/README.md)、[UI02 研究](studies/UI02-SPATIAL-GROUPING.md) 和 [UI02 证据状态](../../evaluation/knowledge-studies/UI02/README.md)。
 
 ## 最小实验计划（UI 已实现、实屏未验；其他尚未实现）
 

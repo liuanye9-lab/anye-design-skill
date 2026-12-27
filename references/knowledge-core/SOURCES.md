@@ -58,3 +58,15 @@
 | S20 | GOV.UK [Summary list](https://design-system.service.gov.uk/components/summary-list/) | A；核实正式组件页面的适用边界、例子与 HTML 片段。 | 键值关系、共同区域与对齐；不应代替数据比较表 |
 
 详细解释和实验：[UI02: Spatial grouping](studies/UI02-SPATIAL-GROUPING.md)。上述研究和实践资源用于深化已有核心概念，而不是把知识集扩增为 25 个概念。
+
+## UI01 深读与案例来源（2026-12-27）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S21 | Jeremy M. Wolfe, 2021, [Guided Search 6.0](https://doi.org/10.3758/s13423-020-01859-9)，Psychonomic Bulletin & Review 28, 1060–1092；[作者公开 PDF](https://search.bwh.harvard.edu/new/pubs/Wolfe2021_GS6.pdf) | A；核实摘要及第1063–1064页中刺激驱动和任务引导的相关论述，未全文逐页精读。 | 区分显著性与任务驱动的注意优先级 |
+| S22 | Wagemans et al., 2012, [A Century of Gestalt Psychology in Visual Perception I](https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/)，Psychological Bulletin 138(6), 1172–1217 | A/B；公开检索原文及研究综述关于感知分组、图底与边界归属的相关段落。 | 图底组织不是视觉显著性的同义词 |
+| S23 | Apple [MacBook Air 产品页](https://www.apple.com/sg/macbook-air/) 与 [同产品技术规格页](https://support.apple.com/en-sg/126320) | A；真实公开网页正文、章节顺序及产品图像描述；未做实屏布局/眼动测量。 | 相同对象，不同目标下的内容层级表达 |
+| S24 | GOV.UK [Notification banner](https://design-system.service.gov.uk/components/notification-banner/) | A；核实官方正文关于通知适用情境、主内容中的信息、数量与优先级。 | 焦点的任务相关性、通知竞争及适用场景 |
+| S25 | W3C [WCAG 2.2 Understanding SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) | A；查阅标准解释关于最低文本对比度、适用条件与例外。 | 层级减弱不能以必要文本的可读性为代价；不是审美评分 |
+
+详细研究：[UI01 Visual Hierarchy](studies/UI01-VISUAL-HIERARCHY.md)。这些来源深化已有概念，不增添新概念数。

@@ -1,0 +1,34 @@
+import {launchBrowser} from "../../../scripts/lib/cdp.mjs";
+import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {dirname,join} from "node:path";
+import assert from "node:assert/strict";
+const dir=dirname(fileURLToPath(import.meta.url));
+const html=readFileSync(join(dir,"../../../kits/craft-studies/visual-hierarchy.html"),"utf8");
+const out=join(dir,"evidence");mkdirSync(out,{recursive:true});
+const browser=await launchBrowser();const results=[];
+try{
+ for(const [name,width,height] of [["desktop",1440,1050],["tablet",768,1024],["mobile",390,844]]){
+  const page=await browser.openPage({width,height,mobile:name==="mobile"});
+  const frame=await page.send("Page.getFrameTree");await page.send("Page.setDocumentContent",{frameId:frame.frameTree.frame.id,html});
+  await new Promise(r=>setTimeout(r,350));
+  const initial=await page.evalJS("(()=>{const specimens=Array.from(document.querySelectorAll('.specimen'),p=>{const board=p.querySelector('.board'),origin=board.getBoundingClientRect();return{variant:p.dataset.variant,tiles:Array.from(board.querySelectorAll('.tile'),t=>{const r=t.getBoundingClientRect(),style=getComputedStyle(t),metric=getComputedStyle(t.querySelector('.metric'));return{id:t.dataset.metric,text:t.textContent,highlight:t.dataset.highlight,rect:[r.x-origin.x,r.y-origin.y,r.width,r.height].map(n=>Math.round(n*100)/100),font:metric.fontSize,bg:style.backgroundColor}})}});return {viewport:[innerWidth,innerHeight],overflow:document.documentElement.scrollWidth>innerWidth,specimens}})()");
+  assert.equal(initial.overflow,false);
+  assert.deepEqual(initial.specimens.map(p=>p.tiles.filter(t=>t.highlight==="true").map(t=>t.id)),[[],["pending"],["duration"]]);
+  const geometry=spec=>spec.tiles.map(t=>[t.id,t.text,t.rect,t.font]);
+  assert.deepEqual(geometry(initial.specimens[0]),geometry(initial.specimens[1]));assert.deepEqual(geometry(initial.specimens[0]),geometry(initial.specimens[2]));
+  await page.screenshot(join(out,name+".png"),{fullPage:true});
+  const controls=await page.evalJS("(()=>{document.querySelector('#taskDuration').click();document.querySelector('#explain').click();document.querySelector('#blur').click();return {title:document.querySelector('#taskTitle').textContent,hypothesis:document.querySelector('#interpretation').textContent,blur:getComputedStyle(document.querySelector('.previewboard')).filter,explainVisible:!document.querySelector('#interpretation').hidden}})()");
+  assert.ok(controls.title.includes("采集时长"));assert.ok(controls.hypothesis.includes("C / 采集优先"));assert.ok(controls.blur.includes("blur"));assert.equal(controls.explainVisible,true);
+  await page.screenshot(join(out,name+"-coarse.png"),{fullPage:true});
+  const pilot=await page.evalJS("(()=>{document.querySelector('#start').click();for(let i=0;i<12;i++){const s=lab.getState();document.querySelector('#reveal').click();document.querySelector('#trialBoard [data-metric='+s.trials[s.index].taskId+']').click()}const state=lab.getState();return{finished:!state.active,count:state.answers.length,allSyntheticCorrect:state.answers.every(a=>a.correct),visible:!document.querySelector('#results').hidden,export:!document.querySelector('#export').hidden,conditionCounts:lab.summarize(state.answers).map(s=>[s.condition,s.count])}})()");
+  assert.equal(pilot.finished,true);assert.equal(pilot.count,12);assert.equal(pilot.allSyntheticCorrect,true);assert.equal(pilot.visible,true);assert.equal(pilot.export,true);
+  assert.deepEqual(pilot.conditionCounts,[["neutral",4],["matched",4],["conflict",4]]);
+  const reset=await page.evalJS("(()=>{document.querySelector('#start').click();document.querySelector('#stop').click();return {complete:!lab.getState().active,count:lab.getState().answers.length,exportHidden:document.querySelector('#export').hidden}})()");
+  assert.deepEqual(reset,{complete:true,count:0,exportHidden:true});
+  const errors=page.getErrors();assert.deepEqual(errors,[]);
+  results.push({name,initial,controls,pilot:{count:12,conditionCounts:pilot.conditionCounts,source:"synthetic click-path only, not participant"},reset,errors});await page.close()
+ }
+ writeFileSync(join(out,"results.json"),JSON.stringify({date:"2026-12-27",status:"render and interactions verified; no participant data",results},null,2)+"\n");
+ console.log(JSON.stringify(results.map(r=>({name:r.name,viewport:r.initial.viewport,overflow:r.initial.overflow,pilot:r.pilot})),null,2))
+}finally{await browser.close()}

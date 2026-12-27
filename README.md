@@ -34,6 +34,7 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [曲率、胶囊与间距互动研究](kits/craft-studies/continuous-corners.html)：原始、可运行的数学及视觉样本；[实际桌面/手机验证证据](evaluation/CRAFT-STUDY.md)，不是苹果私有曲线或质量认证。
 - [Studio protocol](references/foundations/studio.md)：把机制变成原创视觉与可追溯评审，人工审美决定独立于工程通过。
 
+- [UI01 深读与任务相关视觉焦点实验](references/knowledge-core/studies/UI01-VISUAL-HIERARCHY.md)：视觉搜索研究、图底、两个任务与三种显著性条件（实屏与人工验收待完成）。
 - [UI02 深读与间距关系实验](references/knowledge-core/studies/UI02-SPATIAL-GROUPING.md)：从原始研究、Apple 和其他正式设计资源到可运行控制变量实验（实屏与人工验收待完成）。
 
 ## 文件入口

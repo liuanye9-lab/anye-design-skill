@@ -1,0 +1,47 @@
+{
+  "status": "pass",
+  "scope": "inline script syntax, control IDs, 40 seeded model simulations, selected declared color pair ratios; not a real DOM render, accessibility audit, or human observation",
+  "uniqueIds": 21,
+  "domRefs": 20,
+  "simulations": 40,
+  "trialsPerSession": 12,
+  "balancedBlocks": 4,
+  "positions": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "nominalContrast": [
+    {
+      "fg": "tile-ink",
+      "bg": "tile",
+      "ratio": 12.61
+    },
+    {
+      "fg": "tile-label",
+      "bg": "tile",
+      "ratio": 7.11
+    },
+    {
+      "fg": "focus-ink",
+      "bg": "focus",
+      "ratio": 11.56
+    },
+    {
+      "fg": "focus-label",
+      "bg": "focus",
+      "ratio": 9.09
+    },
+    {
+      "fg": "ink",
+      "bg": "background",
+      "ratio": 13.76
+    },
+    {
+      "fg": "muted",
+      "bg": "background",
+      "ratio": 6.03
+    }
+  ]
+}

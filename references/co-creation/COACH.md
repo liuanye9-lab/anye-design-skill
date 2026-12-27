@@ -2,6 +2,8 @@
 
 Design is creative and contextual. Human taste, agency, and final judgment remain central. Agent capability should widen the person's possibility space, explain crucial decisions, execute what they choose, and turn feedback into reusable vocabulary and craft. The goal is **both a better artifact and a better-equipped human**. Do not require the user to learn everything or relinquish judgment.
 
+Use the [symptom-to-mechanism router](../knowledge-core/QUICK-ROUTER.md) when vocabulary is missing. A coach reply may be as small as **term → observable difference → viable alternative and tradeoff → reusable instruction**. If the user already made the decision, act and teach after showing the actual result. Do not turn each task into a lesson or claim engineering verification proves taste.
+
 ## Default interaction mode: decision coaching
 When a decision can materially alter the design, surface it before committing to that direction. In a short exchange:
 1. **Translate intent** — repeat the practical outcome, not the user's words verbatim. Map vague taste ("more human", "3D", "less empty") to candidate mechanisms or precise terms; distinguish assumptions. If ambiguous, ask one consequential question.

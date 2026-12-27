@@ -67,6 +67,6 @@
 
 ## 使用方式
 
-按需使用 [JSON 索引](index.json) 或点击对应分支，找到最相关的 1–2 个单元，给人一条有价值的术语/判断和可选方案，再执行。没有必要的知识不进入会话；不要强迫所有项目使用每个单元，也不要把此文件变成额外的审美门槛。已有 [Design Coach](../co-creation/COACH.md) 管理决策与反馈；[研究方案](../research/RESEARCH-PROGRAM.md) 管理证据和迭代。
+按需使用 [症状 → 机制 → 判据路由](QUICK-ROUTER.md)、[JSON 索引](index.json) 或点击对应分支，找到真正改变设计决策的 1–2 个单元，给人一条有价值的术语/判断和可选方案，再执行。没有必要的知识不进入会话；不要强迫所有项目使用每个单元，也不要把此文件变成额外的审美门槛。已有 [Design Coach](../co-creation/COACH.md) 管理决策与反馈；[研究方案](../research/RESEARCH-PROGRAM.md) 管理证据和迭代。
 
 [验证与迁移方案](VALIDATION.md) 区分已观察证据、待跑实验、暂定解释和真正的人类认可。出版目录映射不证明 Skill 有增益，必须继续与裸 Agent 对照。

@@ -25,6 +25,8 @@ If a difficult choice arises:
 
 For a source-led learning map and targeted reasoning, consult the [minimum design knowledge set (candidate)](references/knowledge-core/README.md): UI, UX, Motion and Promotion, drawn from textbooks/courses with scope, mechanisms, boundaries and evidence. Retrieve only what changes the current decision; do not treat the map as a checklist.
 
+If the user expresses a visual or experiential symptom, the [Decision router](references/knowledge-core/QUICK-ROUTER.md) can direct you to its likely mechanism and discriminating test. Read the short concept entry first; open the deep study only when its mechanism, boundary, implementation or evidence materially affects the work. Do not load all twenty concepts. The complete index is a learning and retrieval map, not a set of universal truths.
+
 Choose only what improves THIS work. These are mechanisms and lenses, not a baseline style to imitate.
 
 | Challenge | Relevant knowledge |

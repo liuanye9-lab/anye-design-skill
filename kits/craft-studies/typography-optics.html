@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>排版与光学阅读 · Anye Design Lab</title>
+<style>
+:root{color-scheme:light;--paper:#f4f2ec;--ink:#242520;--muted:#595b52;--rule:#c9c8bc;--surface:#fffefa;--accent:#714b35;--font:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 var(--font);font-variant-numeric:tabular-nums}main{max-width:1240px;margin:0 auto;padding:28px 52px 68px}h1,h2,h3,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #3b5fa8;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:15px;font-size:12px;font-weight:600;letter-spacing:.06em}header span:last-child{color:var(--muted);letter-spacing:0;font-weight:400}
+.hero{padding:50px 0 40px;display:grid;grid-template-columns:1.35fr .85fr;gap:40px;align-items:end}.eyebrow{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:14px;letter-spacing:.09em}h1{font-size:clamp(42px,5.7vw,76px);font-weight:650;letter-spacing:-.05em;line-height:1.12}.lead{color:var(--muted);font-size:16px;line-height:1.85;max-width:430px}
+section{border-top:1px solid var(--rule);padding:32px 0 40px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}h2{font-size:28px;line-height:1.3;font-weight:650;letter-spacing:-.035em}h3{line-height:1.35;font-size:16px;font-weight:600}.note{font-size:13px;color:var(--muted);margin-top:7px;max-width:74ch}
+input[type=range]{accent-color:var(--accent);width:100%;min-height:38px}select{padding:8px 28px 8px 11px;background:transparent;border:1px solid #96978c;border-radius:3px;min-height:42px;max-width:100%}.btn{padding:8px 13px;min-height:40px;background:transparent;border:1px solid #96978c;border-radius:3px;white-space:normal}.btn[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.field{min-width:140px}.field label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}.field output{color:var(--ink);font-weight:600}
+.metrics-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.75fr);gap:24px}.data-sheet{padding:22px;background:var(--surface);border:1px solid var(--rule);min-width:0}.data-head{display:grid;grid-template-columns:minmax(148px,1fr) 1.5fr 56px;gap:12px;color:var(--muted);font-size:11px;padding-bottom:9px;border-bottom:1px solid var(--rule)}.row{display:grid;grid-template-columns:minmax(148px,1fr) 1.5fr 56px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #e4e2d9}.row:last-child{border:0;padding-bottom:0}.font-label{font-weight:550;font-size:13px;overflow-wrap:anywhere}.track{height:10px;background:#efede5;position:relative}.fill{height:100%;background:#714b35;min-width:1px}.num{text-align:right;font:13px/1.4 var(--font);white-space:nowrap}.axis-note{font-size:12px;color:var(--muted);margin-top:12px}
+.insight{padding:22px 0 8px 12px}.big{font-family:Georgia,"Songti SC",serif;font-size:46px;line-height:1.05;letter-spacing:-.05em}.big small{font-family:var(--font);font-size:15px;letter-spacing:0}.insight h3{margin-top:13px}.insight p{color:var(--muted);font-size:14px;margin-top:12px}
+.widths{margin-top:22px}.widths table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface)}th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:var(--muted);line-height:1.35}.widths h3{margin-bottom:10px}
+.controls{display:flex;gap:14px 20px;align-items:end;flex-wrap:wrap;margin-bottom:18px}.control{flex:1 1 130px;min-width:0}.control label{display:block;color:var(--muted);font-size:13px;margin-bottom:4px}.control select{width:100%}.control output{font-weight:600;color:var(--ink)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.specimen{border:1px solid var(--rule);background:var(--surface);padding:16px;min-width:0}.spec-title{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:8px}.spec-title span{font-size:12px;color:var(--muted)}canvas{display:block;width:100%;height:180px}.specimen .readout{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:10px;overflow-wrap:anywhere;min-height:28px}
+.read-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.reading{min-width:0;padding:23px;background:var(--surface);border:1px solid var(--rule)}.reading h3{margin-bottom:14px}.reading p{font-size:var(--size,18px);line-height:var(--leading,1.65);width:min(100%,var(--measure,360px));overflow-wrap:break-word;text-align:start}.reading p[lang=zh-CN]{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;line-break:strict}.reading p[lang=en]{font-family:Georgia,"Times New Roman",serif}.reading.override p{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important;margin:0 0 2em!important}.measured{font-size:12px;color:var(--muted);margin-top:16px;border-top:1px solid var(--rule);padding-top:9px}
+footer{border-top:1px solid var(--rule);font-size:12px;color:var(--muted);padding-top:16px}a{color:#714b35;text-underline-offset:3px}
+@media(max-width:900px){main{padding:24px 27px 50px}.hero{gap:24px}.section-head{flex-wrap:wrap;align-items:start}.metrics-layout{grid-template-columns:1fr}.insight{padding:3px 0}.big{font-size:40px}.compare{gap:10px}.specimen{padding:12px}}
+@media(max-width:650px){main{padding:19px 16px 44px}.hero{display:block;padding:43px 0 30px}.lead{margin-top:22px}h1{font-size:46px}h2{font-size:24px}.compare,.read-grid{grid-template-columns:1fr}.data-sheet{padding:13px}.data-head,.row{grid-template-columns:minmax(100px,1.2fr) 1fr 48px;gap:6px}.font-label{font-size:12px}.num{font-size:12px}.widths table{font-size:11px}th,td{padding:8px 4px}.controls{gap:12px}.reading{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body><main>
+<header><span>ANYE / DESIGN LAB</span><span>UI03 · 排版与光学阅读</span></header>
+<div class="hero"><div><p class="eyebrow">TYPOGRAPHY / OPTICAL READING</p><h1>字号是数值，<br>字形才是视觉。</h1></div><p class="lead">相同的字号，并不意味着相同的字形高度、基线或阅读舒适度。从实际字体测量出发，再观察它们如何进入界面。</p></div>
+<section>
+<div class="section-head"><div><h2>同字号的真实字形度量</h2><p class="note">以下来自仓库 InterVariable.woff2 和本机 Windows 字体文件的默认实例度量，不是模拟数据或浏览器截图。</p></div><div class="field"><label for="nominal">名义字号 <output id="numSize">32 px</output></label><input id="nominal" type="range" min="12" max="64" value="32" step="2"></div></div>
+<div class="metrics-layout"><div class="data-sheet"><div class="data-head"><span>字体文件</span><span>x-height（小写 x 高）</span><span style="text-align:right">px</span></div><div id="bars"></div><p class="axis-note">条形以 1 em 为共同标尺；数值来自 OS/2 度量或标明的可用轮廓。缩放是设计单位换算，不等同于实际栅格像素或感知大小。</p></div>
+<div class="insight"><div class="big" id="delta">22% <small>相对差异</small></div><h3>Verdana 与 Times New Roman</h3><p id="sizes"></p><p>字体内部比例影响实际字符高度。选择新字体时不能只继承旧字号；需要重新观察英文、汉字、数字以及阅读角色。</p><p>Inter Variable 还包含 opsz（14–32）与 wght 轴；这些只是默认实例度量，不代表不同光学尺寸的实际字形完全一样。</p></div></div>
+<div class="widths"><h3>对齐了 x-height，宽度仍可能不一致</h3><p class="note" style="margin:0 0 10px">下表为单字默认 advance 换算（非 shaping 后的串宽）。第三列是按 Inter / Arial 的 x-height 比值做的同一比例补偿。</p><table aria-label="Inter 与 Arial 单字 advance"><thead><tr><th>字符</th><th>Inter</th><th>Arial</th><th>Arial 按 x-height 补偿后</th></tr></thead><tbody id="advanceRows"></tbody></table></div>
+</section>
+<section>
+<div class="section-head"><div><h2>布局框居中 vs 可见字形边界居中</h2><p class="note">使用当前浏览器的 Canvas TextMetrics 实时计算。字体名是请求的本地字体栈，浏览器可能发生回退；这不是字体文件身份检测。墨迹外接框居中是几何候选，不等于最终光学平衡。</p></div></div>
+<div class="controls"><div class="control"><label for="face">请求字体</label><select id="face"><option value="Arial, sans-serif">Arial</option><option value="Verdana, sans-serif">Verdana</option><option value="Georgia, serif">Georgia</option><option value="'Times New Roman', serif">Times New Roman</option><option value="'Microsoft YaHei', sans-serif">微软雅黑</option><option value="SimSun, serif">宋体</option></select></div><div class="control"><label for="glyph">字符样本</label><select id="glyph"><option>H</option><option>x</option><option>g</option><option>Hg</option><option>01</option><option>中英</option><option>中H</option></select></div><div class="control"><label for="liveSize">字号 <output id="liveOut">48 px</output></label><input id="liveSize" type="range" min="16" max="64" value="48" step="4"></div></div>
+<div class="compare"><div class="specimen"><div class="spec-title"><h3>字体度量框居中</h3><span>font box</span></div><canvas id="fontBox" role="img" aria-label="字体度量框中心和字形基线"></canvas><p class="readout" id="fontReadout" aria-live="polite">等待测量</p></div><div class="specimen"><div class="spec-title"><h3>字形外接框居中</h3><span>ink bounds</span></div><canvas id="inkBox" role="img" aria-label="按实际字形外接框计算中心"></canvas><p class="readout" id="inkReadout" aria-live="polite">等待测量</p></div></div>
+<p class="note">细红线是容器中心，蓝线是字形基线，虚线方框表示当前字符的 Canvas 外接框。Canvas font metrics 与 CSS 行盒不是同一个概念；没有实际墨迹测量支持时不会伪造数值。</p>
+</section>
+<section>
+<div class="section-head"><div><h2>阅读节奏不仅由字号决定</h2><p class="note">相同的阅读任务，不同文字系统需要合理的行距、行长与断行。即时改变参数，观察内容高度和实际换行，而非选一个全平台通用值。</p></div></div>
+<div class="controls"><div class="control"><label for="readingSize">字号 <output id="readSizeOut">18 px</output></label><input id="readingSize" type="range" min="14" max="28" value="18" step="1"></div><div class="control"><label for="leading">行高系数 <output id="leadOut">1.65</output></label><input id="leading" type="range" min="1.15" max="2.1" value="1.65" step=".05"></div><div class="control"><label for="measure">列宽上限 <output id="measureOut">360 px</output></label><input id="measure" type="range" min="180" max="520" value="360" step="10"></div><button type="button" id="override" class="btn" aria-pressed="false">测试文本间距覆盖</button></div>
+<div class="read-grid" id="readGrid"><div class="reading"><h3>中文及混排</h3><p lang="zh-CN" id="zh">阅读不是逐字识别，而是在内容中不断建立联系。设计文字界面时，先让读者看清重要信息，再让视线顺着行距与段落继续移动。即使一个标签都写成 16 px，中文、Latin 字母和数字 0123 也未必拥有相同的视觉高度。</p><div class="measured" id="zhMeasured"></div></div><div class="reading"><h3>拉丁文字</h3><p lang="en" id="en">Reading is not only identifying one letter at a time. It is a continuous act of finding meaning. A useful text layout gives readers enough room to distinguish letters, follow a line, and return to the next line without losing the thread of a sentence.</p><div class="measured" id="enMeasured"></div></div></div>
+<p class="note" id="overrideNote">覆盖测试使用 WCAG 2.2 1.4.12 的四项间距值作为压力条件，不要求所有默认页面始终使用这些值。不同语言/文字系统按实际适用属性判断。</p>
+</section>
+<footer>来源：<a href="https://developer.apple.com/videos/play/wwdc2020/10175/">Apple · The details of UI typography</a> · <a href="https://doi.org/10.1167/11.5.8">Legge & Bigelow · Print size</a> · <a href="https://www.w3.org/TR/2023/DNOTE-clreq-20230501/">W3C · CLReq</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/text-spacing">W3C · Text Spacing</a></footer>
+</main>
+<script>
+"use strict";
+// BEGIN DATA
+const measuredFonts=[{"family":"Inter Variable","x":0.5459,"cap":0.7275,"han":null},{"family":"Arial","x":0.5186,"cap":0.7163,"han":null},{"family":"Verdana","x":0.5454,"cap":0.7271,"han":null},{"family":"Times New Roman","x":0.4473,"cap":0.6621,"han":null},{"family":"Georgia","x":0.4814,"cap":0.6929,"han":null},{"family":"Microsoft YaHei","x":0.54,"cap":0.7563,"han":0.9688},{"family":"SimSun","x":0.4531,"cap":0.6836,"han":0.918}];
+const measuredAdvances=[{"char":"H","inter":0.7432,"arial":0.7222,"adjusted":0.760216608},{"char":"x","inter":0.5459,"arial":0.5,"adjusted":0.52632},{"char":"0","inter":0.6309,"arial":0.5562,"adjusted":0.5854783680000001},{"char":"1","inter":0.4067,"arial":0.5562,"adjusted":0.5854783680000001}];
+// END DATA
+const $=id=>document.getElementById(id);
+function renderNumbers(){
+ const n=Number($("nominal").value);$("numSize").textContent=n+" px";$("bars").replaceChildren();
+ for(const f of measuredFonts){const row=document.createElement("div");row.className="row";const name=document.createElement("span");name.className="font-label";name.textContent=f.family;const track=document.createElement("div");track.className="track";const fill=document.createElement("div");fill.className="fill";fill.style.width=f.x*100+"%";track.append(fill);const value=document.createElement("span");value.className="num";value.textContent=(f.x*n).toFixed(2);row.append(name,track,value);$("bars").append(row)}
+ const v=measuredFonts.find(f=>f.family==="Verdana").x,t=measuredFonts.find(f=>f.family==="Times New Roman").x;const delta=(v/t-1)*100;
+ $("delta").innerHTML=delta.toFixed(0)+"% <small>相对差异</small>";$("sizes").textContent=n+"px 名义字号时，两个字体的 x-height 约为 "+(v*n).toFixed(2)+"px 与 "+(t*n).toFixed(2)+"px。";
+ $("advanceRows").replaceChildren();for(const row of measuredAdvances){const tr=document.createElement("tr");for(const value of [row.char,(row.inter*n).toFixed(2),(row.arial*n).toFixed(2),(row.adjusted*n).toFixed(2)]){const td=document.createElement("td");td.textContent=value;tr.append(td)}$("advanceRows").append(tr)}
+}
+function getCanvas(canvas){const w=Math.max(1,canvas.clientWidth),h=180,dpr=Math.min(devicePixelRatio||1,3);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext("2d");if(!ctx)return null;ctx.scale(dpr,dpr);return {ctx,w,h}}
+function line(ctx,x1,y1,x2,y2,color,dash=[]){ctx.save();ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()}
+// BEGIN GEOMETRY
+function baselineFor(center,ascent,descent){return center+(ascent-descent)/2}
+function inkCenterFor(baseline,ascent,descent){return baseline+(descent-ascent)/2}
+// END GEOMETRY
+function renderCanvas(id,mode,size,face,glyph){
+ const canvas=$(id),setup=getCanvas(canvas),out=$(mode==="font"?"fontReadout":"inkReadout");if(!setup){out.textContent="Canvas 不可用";return null}
+ const {ctx,w,h}=setup;ctx.font=size+"px "+face;ctx.textBaseline="alphabetic";ctx.textAlign="center";
+ const m=ctx.measureText(glyph),a=m.actualBoundingBoxAscent,d=m.actualBoundingBoxDescent,fa=m.fontBoundingBoxAscent,fd=m.fontBoundingBoxDescent;
+ const ok=[a,d,m.actualBoundingBoxLeft,m.actualBoundingBoxRight].every(Number.isFinite),fontOK=[fa,fd].every(Number.isFinite);
+ ctx.fillStyle="#f5f3ed";ctx.fillRect(8,8,w-16,h-16);line(ctx,8,h/2,w-8,h/2,"#ae6e55");
+ if(!ok||(mode==="font"&&!fontOK)){out.textContent="当前浏览器未提供所需 TextMetrics，不能计算";return null}
+ const baseline=mode==="font"?baselineFor(h/2,fa,fd):baselineFor(h/2,a,d);
+ const x=w/2;ctx.fillStyle="#272921";ctx.fillText(glyph,x,baseline);
+ line(ctx,8,baseline,w-8,baseline,"#527ba0");
+ ctx.save();ctx.strokeStyle="#527ba0";ctx.setLineDash([4,4]);ctx.strokeRect(x-m.actualBoundingBoxLeft,baseline-a,m.actualBoundingBoxLeft+m.actualBoundingBoxRight,a+d);ctx.restore();
+ const inkCenter=inkCenterFor(baseline,a,d);
+ out.textContent="基线 "+baseline.toFixed(1)+"px · 字形中心相对容器 "+(inkCenter-h/2).toFixed(1)+"px（向下为正）";
+ return {mode,baseline,inkCenter,containerCenter:h/2,ascent:a,descent:d,fontAscent:fontOK?fa:null,fontDescent:fontOK?fd:null}
+}
+function renderLive(){const size=Number($("liveSize").value),face=$("face").value,glyph=$("glyph").value;$("liveOut").textContent=size+" px";return {font:renderCanvas("fontBox","font",size,face,glyph),ink:renderCanvas("inkBox","ink",size,face,glyph)}}
+let isOverride=false;
+function readMetrics(){
+ const size=Number($("readingSize").value),leading=Number($("leading").value),measure=Number($("measure").value);
+ $("readSizeOut").textContent=size+" px";$("leadOut").textContent=leading.toFixed(2);$("measureOut").textContent=measure+" px";const r=$("readGrid");r.style.setProperty("--size",size+"px");r.style.setProperty("--leading",leading);r.style.setProperty("--measure",measure+"px");
+ const results={};
+ for(const id of ["zh","en"]){const e=$(id);e.closest(".reading").classList.toggle("override",isOverride);const box=e.getBoundingClientRect(),lh=getComputedStyle(e).lineHeight;$(id+"Measured").textContent="实际布局框："+box.width.toFixed(1)+" × "+box.height.toFixed(1)+"px · 行高 "+lh;results[id]={width:box.width,height:box.height,lineHeight:lh}}
+ return results
+}
+$("nominal").addEventListener("input",renderNumbers);
+for(const id of ["face","glyph","liveSize"])$(id).addEventListener("input",renderLive);
+for(const id of ["readingSize","leading","measure"])$(id).addEventListener("input",readMetrics);
+$("override").addEventListener("click",()=>{isOverride=!isOverride;$("override").setAttribute("aria-pressed",String(isOverride));$("override").textContent=isOverride?"恢复作者设置":"测试文本间距覆盖";readMetrics()});
+window.addEventListener("resize",()=>{renderLive();readMetrics()});document.fonts.ready.then(()=>{renderLive();readMetrics()});
+renderNumbers();renderLive();readMetrics();
+window.lab={renderNumbers,renderLive,readMetrics,getOverride:()=>isOverride};
+</script>
+</body></html>

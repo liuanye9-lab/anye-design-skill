@@ -70,3 +70,16 @@
 | S25 | W3C [WCAG 2.2 Understanding SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) | A；查阅标准解释关于最低文本对比度、适用条件与例外。 | 层级减弱不能以必要文本的可读性为代价；不是审美评分 |
 
 详细研究：[UI01 Visual Hierarchy](studies/UI01-VISUAL-HIERARCHY.md)。这些来源深化已有概念，不增添新概念数。
+
+## UI03 深读与实验来源（2026-12-27）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S26 | Gordon E. Legge & Charles A. Bigelow, 2011, [Does print size matter for reading? A review of findings from vision science and typography](https://doi.org/10.1167/11.5.8), Journal of Vision 11(5):8 | B；摘要及检索原文片段关于 x-height、印刷尺度、视觉角与阅读，原文直接打开受验证码阻塞；未全文精读。 | 名义字号、实际字形尺度和观看条件的区分；不把印刷实验结果直接套给 CSS 或 CJK |
+| S27 | Apple [WWDC20 The details of UI typography](https://developer.apple.com/videos/play/wwdc2020/10175/) 与 [HIG Typography](https://developer.apple.com/design/human-interface-guidelines/typography) | A/B；读取真实演讲文字中 SF Text/Display、optical size、tracking/kerning 等段落；HIG 官方索引关于动态文字与截断，未做像素测量。 | 光学字号、适应阅读尺度、语义角色与动态文字；不复制 Apple 设计资产 |
+| S28 | W3C [Requirements for Chinese Text Layout, 2023 Note](https://www.w3.org/TR/2023/DNOTE-clreq-20230501/)，3.2.2 | A；实际正文中西文混排、字框、衔接间距与地区差异；属排版需求说明，并非所有网页必须实施同一规则。 | 不能把拉丁 x-height、tracking 或固定空格策略当成中文视觉尺度 |
+| S29 | W3C [WCAG 2.2 Understanding SC 1.4.12 Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing) | A；成功准则解释、适用脚本和例外；间距值用于用户覆盖压力检查，不是作者默认版式。 | 文本放大、间距改变时保留内容和功能 |
+| S30 | Microsoft [OpenType OS/2 table](https://learn.microsoft.com/en-us/typography/opentype/spec/os2) 与 W3C [WOFF2](https://www.w3.org/TR/WOFF2/) | A；核实字形尺度、vertical metrics 及 WOFF2 目录/转换机制，与实际数据读取相互核对。 | 可复现文件度量；区别字体表、实例化/字形和最终屏幕 |
+| S31 | MDN [TextMetrics](https://developer.mozilla.org/en-US/docs/Web/API/TextMetrics) 与 [size-adjust](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust) | A；核实 Canvas 墨迹/字体 bounding box 的定义和 CSS 补偿语义；浏览器运行验证待完成。 | 基线与几何对齐诊断、回退尺度校正的实际边界 |
+
+详细研究：[UI03 Typography & optical reading](studies/UI03-TYPOGRAPHY-OPTICS.md)。S05 第20讲 p.23–24 也已查阅文本块密度、行间距与行长相关材料。新增来源深化同一个 UI03 概念；并未新增强制规则或证明实际阅读更好。

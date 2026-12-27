@@ -100,7 +100,13 @@
       "source_ids": [
         "S03",
         "S04",
-        "S05"
+        "S05",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31"
       ],
       "prerequisites": [
         "C2",
@@ -109,9 +115,17 @@
       "retrieval": [
         "排版",
         "typography",
-        "optical alignment"
+        "optical alignment",
+        "x-height",
+        "baseline",
+        "optical sizing",
+        "font fallback",
+        "CJK",
+        "tracking"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UI03-TYPOGRAPHY-OPTICS.md",
+      "evidence": "Selected MIT lecture, vision science summary/excerpts, Apple typography transcript, W3C/MDN/OpenType sources; seven actual font-file measurements and deterministic checks passed. Original lab and scoped Arial metric hypothesis; real rendering, reading/CLS and human transfer pending."
     },
     {
       "id": "UI04",

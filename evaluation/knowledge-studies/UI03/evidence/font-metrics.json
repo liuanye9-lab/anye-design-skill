@@ -1,0 +1,830 @@
+{
+  "schema": "anye-open-type-geometry-v1",
+  "sizePx": 32,
+  "fontCount": 7,
+  "method": "OpenType head/OS/2/hhea/fvar and available cmap/glyf/hmtx; only untransformed WOFF2 tables, TTC first face; no copies of font binaries or glyph outlines.",
+  "fonts": [
+    {
+      "file": "InterVariable.woff2",
+      "format": "woff2",
+      "face": 0,
+      "family": "Inter Variable",
+      "subfamily": "Regular",
+      "fontVersion": "Version 4.001;git-9221beed3",
+      "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+      "unitsPerEm": 2048,
+      "osVersion": 4,
+      "nominalSizePx": 32,
+      "axes": [
+        {
+          "tag": "opsz",
+          "min": 14,
+          "default": 14,
+          "max": 32
+        },
+        {
+          "tag": "wght",
+          "min": 100,
+          "default": 400,
+          "max": 900
+        }
+      ],
+      "metrics": {
+        "xHeight": {
+          "em": 0.5459,
+          "px": 17.469,
+          "source": "OS/2"
+        },
+        "capHeight": {
+          "em": 0.7275,
+          "px": 23.281,
+          "source": "OS/2"
+        },
+        "typo": {
+          "ascentEm": 0.9688,
+          "descentEm": -0.2412,
+          "lineGapEm": 0,
+          "useTypoMetrics": true
+        },
+        "hhea": {
+          "ascentEm": 0.9688,
+          "descentEm": -0.2412,
+          "lineGapEm": 0
+        },
+        "win": {
+          "ascentEm": 0.9688,
+          "descentEm": 0.2412
+        }
+      },
+      "glyphs": {
+        "0": {
+          "glyphId": 1341,
+          "advanceEm": 0.6309,
+          "advancePx": 20.188
+        },
+        "1": {
+          "glyphId": 1342,
+          "advanceEm": 0.4067,
+          "advancePx": 13.016
+        },
+        "H": {
+          "glyphId": 161,
+          "advanceEm": 0.7432,
+          "advancePx": 23.781
+        },
+        "x": {
+          "glyphId": 993,
+          "advanceEm": 0.5459,
+          "advancePx": 17.469
+        },
+        "g": {
+          "glyphId": 658,
+          "advanceEm": 0.6133,
+          "advancePx": 19.625
+        },
+        "O": {
+          "glyphId": 321,
+          "advanceEm": 0.7646,
+          "advancePx": 24.469
+        },
+        "中": null,
+        "汉": null,
+        "国": null,
+        "，": null
+      },
+      "note": "Default design-unit geometry scaled to nominal CSS px; no hinting, shaping, optical-axis change, browser line box or perceived-size measurement."
+    },
+    {
+      "file": "arial.ttf",
+      "format": "sfnt",
+      "face": 0,
+      "family": "Arial",
+      "subfamily": "Regular",
+      "fontVersion": "Version 7.07",
+      "sha256": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404",
+      "unitsPerEm": 2048,
+      "osVersion": 3,
+      "nominalSizePx": 32,
+      "axes": [],
+      "metrics": {
+        "xHeight": {
+          "em": 0.5186,
+          "px": 16.594,
+          "source": "OS/2"
+        },
+        "capHeight": {
+          "em": 0.7163,
+          "px": 22.922,
+          "source": "OS/2"
+        },
+        "typo": {
+          "ascentEm": 0.728,
+          "descentEm": -0.2104,
+          "lineGapEm": 0.1499,
+          "useTypoMetrics": false
+        },
+        "hhea": {
+          "ascentEm": 0.9053,
+          "descentEm": -0.2119,
+          "lineGapEm": 0.0327
+        },
+        "win": {
+          "ascentEm": 0.9053,
+          "descentEm": 0.2119
+        }
+      },
+      "glyphs": {
+        "0": {
+          "glyphId": 19,
+          "advanceEm": 0.5562,
+          "advancePx": 17.797,
+          "yMinEm": -0.0122,
+          "yMaxEm": 0.7188,
+          "heightEm": 0.731,
+          "inkHeightPx": 23.391
+        },
+        "1": {
+          "glyphId": 20,
+          "advanceEm": 0.5562,
+          "advancePx": 17.797,
+          "yMinEm": 0,
+          "yMaxEm": 0.7188,
+          "heightEm": 0.7188,
+          "inkHeightPx": 23
+        },
+        "H": {
+          "glyphId": 43,
+          "advanceEm": 0.7222,
+          "advancePx": 23.109,
+          "yMinEm": 0,
+          "yMaxEm": 0.7158,
+          "heightEm": 0.7158,
+          "inkHeightPx": 22.906
+        },
+        "x": {
+          "glyphId": 91,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0,
+          "yMaxEm": 0.5186,
+          "heightEm": 0.5186,
+          "inkHeightPx": 16.594
+        },
+        "g": {
+          "glyphId": 74,
+          "advanceEm": 0.5562,
+          "advancePx": 17.797,
+          "yMinEm": -0.2104,
+          "yMaxEm": 0.5303,
+          "heightEm": 0.7407,
+          "inkHeightPx": 23.703
+        },
+        "O": {
+          "glyphId": 50,
+          "advanceEm": 0.7778,
+          "advancePx": 24.891,
+          "yMinEm": -0.0122,
+          "yMaxEm": 0.7285,
+          "heightEm": 0.7407,
+          "inkHeightPx": 23.703
+        },
+        "中": null,
+        "汉": null,
+        "国": null,
+        "，": null
+      },
+      "note": "Default design-unit geometry scaled to nominal CSS px; no hinting, shaping, optical-axis change, browser line box or perceived-size measurement."
+    },
+    {
+      "file": "verdana.ttf",
+      "format": "sfnt",
+      "face": 0,
+      "family": "Verdana",
+      "subfamily": "Regular",
+      "fontVersion": "Version 5.33",
+      "sha256": "6a8481fe107ee547893c018b13dba291c2020bec3de5da6525d9ac09f6bc2105",
+      "unitsPerEm": 2048,
+      "osVersion": 3,
+      "nominalSizePx": 32,
+      "axes": [],
+      "metrics": {
+        "xHeight": {
+          "em": 0.5454,
+          "px": 17.453,
+          "source": "OS/2"
+        },
+        "capHeight": {
+          "em": 0.7271,
+          "px": 23.266,
+          "source": "OS/2"
+        },
+        "typo": {
+          "ascentEm": 0.7646,
+          "descentEm": -0.2065,
+          "lineGapEm": 0.0986,
+          "useTypoMetrics": false
+        },
+        "hhea": {
+          "ascentEm": 1.0054,
+          "descentEm": -0.21,
+          "lineGapEm": 0
+        },
+        "win": {
+          "ascentEm": 1.0054,
+          "descentEm": 0.21
+        }
+      },
+      "glyphs": {
+        "0": {
+          "glyphId": 19,
+          "advanceEm": 0.6357,
+          "advancePx": 20.344,
+          "yMinEm": -0.0151,
+          "yMaxEm": 0.7417,
+          "heightEm": 0.7568,
+          "inkHeightPx": 24.219
+        },
+        "1": {
+          "glyphId": 20,
+          "advanceEm": 0.6357,
+          "advancePx": 20.344,
+          "yMinEm": 0,
+          "yMaxEm": 0.7295,
+          "heightEm": 0.7295,
+          "inkHeightPx": 23.344
+        },
+        "H": {
+          "glyphId": 43,
+          "advanceEm": 0.7515,
+          "advancePx": 24.047,
+          "yMinEm": 0,
+          "yMaxEm": 0.7271,
+          "heightEm": 0.7271,
+          "inkHeightPx": 23.266
+        },
+        "x": {
+          "glyphId": 91,
+          "advanceEm": 0.5918,
+          "advancePx": 18.938,
+          "yMinEm": 0,
+          "yMaxEm": 0.5454,
+          "heightEm": 0.5454,
+          "inkHeightPx": 17.453
+        },
+        "g": {
+          "glyphId": 74,
+          "advanceEm": 0.623,
+          "advancePx": 19.938,
+          "yMinEm": -0.2065,
+          "yMaxEm": 0.5605,
+          "heightEm": 0.7671,
+          "inkHeightPx": 24.547
+        },
+        "O": {
+          "glyphId": 50,
+          "advanceEm": 0.7871,
+          "advancePx": 25.188,
+          "yMinEm": -0.0151,
+          "yMaxEm": 0.7422,
+          "heightEm": 0.7573,
+          "inkHeightPx": 24.234
+        },
+        "中": null,
+        "汉": null,
+        "国": null,
+        "，": null
+      },
+      "note": "Default design-unit geometry scaled to nominal CSS px; no hinting, shaping, optical-axis change, browser line box or perceived-size measurement."
+    },
+    {
+      "file": "times.ttf",
+      "format": "sfnt",
+      "face": 0,
+      "family": "Times New Roman",
+      "subfamily": "Regular",
+      "fontVersion": "Version 7.13",
+      "sha256": "0bf1b21b27b370039b60eca23d532c3fe3fb308750d8f13816db70a6cb666804",
+      "unitsPerEm": 2048,
+      "osVersion": 4,
+      "nominalSizePx": 32,
+      "axes": [],
+      "metrics": {
+        "xHeight": {
+          "em": 0.4473,
+          "px": 14.313,
+          "source": "OS/2"
+        },
+        "capHeight": {
+          "em": 0.6621,
+          "px": 21.188,
+          "source": "OS/2"
+        },
+        "typo": {
+          "ascentEm": 0.6934,
+          "descentEm": -0.2158,
+          "lineGapEm": 0.1499,
+          "useTypoMetrics": false
+        },
+        "hhea": {
+          "ascentEm": 0.8911,
+          "descentEm": -0.2163,
+          "lineGapEm": 0.0425
+        },
+        "win": {
+          "ascentEm": 0.8911,
+          "descentEm": 0.2163
+        }
+      },
+      "glyphs": {
+        "0": {
+          "glyphId": 19,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": -0.0117,
+          "yMaxEm": 0.6758,
+          "heightEm": 0.6875,
+          "inkHeightPx": 22
+        },
+        "1": {
+          "glyphId": 20,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0,
+          "yMaxEm": 0.6758,
+          "heightEm": 0.6758,
+          "inkHeightPx": 21.625
+        },
+        "H": {
+          "glyphId": 43,
+          "advanceEm": 0.7222,
+          "advancePx": 23.109,
+          "yMinEm": 0,
+          "yMaxEm": 0.6621,
+          "heightEm": 0.6621,
+          "inkHeightPx": 21.188
+        },
+        "x": {
+          "glyphId": 91,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0,
+          "yMaxEm": 0.4473,
+          "heightEm": 0.4473,
+          "inkHeightPx": 14.313
+        },
+        "g": {
+          "glyphId": 74,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": -0.2158,
+          "yMaxEm": 0.4604,
+          "heightEm": 0.6763,
+          "inkHeightPx": 21.641
+        },
+        "O": {
+          "glyphId": 50,
+          "advanceEm": 0.7222,
+          "advancePx": 23.109,
+          "yMinEm": -0.0151,
+          "yMaxEm": 0.6772,
+          "heightEm": 0.6924,
+          "inkHeightPx": 22.156
+        },
+        "中": null,
+        "汉": null,
+        "国": null,
+        "，": null
+      },
+      "note": "Default design-unit geometry scaled to nominal CSS px; no hinting, shaping, optical-axis change, browser line box or perceived-size measurement."
+    },
+    {
+      "file": "georgia.ttf",
+      "format": "sfnt",
+      "face": 0,
+      "family": "Georgia",
+      "subfamily": "Regular",
+      "fontVersion": "Version 5.59",
+      "sha256": "38dffcaf1fac89492f7c56c600a14daf36ae42f7c21985cd4134ae113124a58f",
+      "unitsPerEm": 2048,
+      "osVersion": 3,
+      "nominalSizePx": 32,
+      "axes": [],
+      "metrics": {
+        "xHeight": {
+          "em": 0.4814,
+          "px": 15.406,
+          "source": "OS/2"
+        },
+        "capHeight": {
+          "em": 0.6929,
+          "px": 22.172,
+          "source": "OS/2"
+        },
+        "typo": {
+          "ascentEm": 0.7563,
+          "descentEm": -0.2168,
+          "lineGapEm": 0.0967,
+          "useTypoMetrics": false
+        },
+        "hhea": {
+          "ascentEm": 0.917,
+          "descentEm": -0.2192,
+          "lineGapEm": 0
+        },
+        "win": {
+          "ascentEm": 0.917,
+          "descentEm": 0.2192
+        }
+      },
+      "glyphs": {
+        "0": {
+          "glyphId": 19,
+          "advanceEm": 0.6138,
+          "advancePx": 19.641,
+          "yMinEm": -0.0156,
+          "yMaxEm": 0.5396,
+          "heightEm": 0.5552,
+          "inkHeightPx": 17.766
+        },
+        "1": {
+          "glyphId": 20,
+          "advanceEm": 0.4297,
+          "advancePx": 13.75,
+          "yMinEm": 0,
+          "yMaxEm": 0.5396,
+          "heightEm": 0.5396,
+          "inkHeightPx": 17.266
+        },
+        "H": {
+          "glyphId": 43,
+          "advanceEm": 0.8149,
+          "advancePx": 26.078,
+          "yMinEm": 0,
+          "yMaxEm": 0.6929,
+          "heightEm": 0.6929,
+          "inkHeightPx": 22.172
+        },
+        "x": {
+          "glyphId": 91,
+          "advanceEm": 0.5049,
+          "advancePx": 16.156,
+          "yMinEm": 0,
+          "yMaxEm": 0.4814,
+          "heightEm": 0.4814,
+          "inkHeightPx": 15.406
+        },
+        "g": {
+          "glyphId": 74,
+          "advanceEm": 0.5093,
+          "advancePx": 16.297,
+          "yMinEm": -0.2168,
+          "yMaxEm": 0.4951,
+          "heightEm": 0.7119,
+          "inkHeightPx": 22.781
+        },
+        "O": {
+          "glyphId": 50,
+          "advanceEm": 0.7441,
+          "advancePx": 23.813,
+          "yMinEm": -0.0166,
+          "yMaxEm": 0.7095,
+          "heightEm": 0.7261,
+          "inkHeightPx": 23.234
+        },
+        "中": null,
+        "汉": null,
+        "国": null,
+        "，": null
+      },
+      "note": "Default design-unit geometry scaled to nominal CSS px; no hinting, shaping, optical-axis change, browser line box or perceived-size measurement."
+    },
+    {
+      "file": "msyh.ttc",
+      "format": "ttc",
+      "face": 0,
+      "family": "Microsoft YaHei",
+      "subfamily": "Regular",
+      "fontVersion": "Version 6.31",
+      "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f",
+      "unitsPerEm": 2048,
+      "osVersion": 3,
+      "nominalSizePx": 32,
+      "axes": [],
+      "metrics": {
+        "xHeight": {
+          "em": 0.54,
+          "px": 17.281,
+          "source": "OS/2"
+        },
+        "capHeight": {
+          "em": 0.7563,
+          "px": 24.203,
+          "source": "OS/2"
+        },
+        "typo": {
+          "ascentEm": 0.812,
+          "descentEm": -0.2534,
+          "lineGapEm": 0.0044,
+          "useTypoMetrics": false
+        },
+        "hhea": {
+          "ascentEm": 1.0581,
+          "descentEm": -0.2617,
+          "lineGapEm": 0
+        },
+        "win": {
+          "ascentEm": 1.0581,
+          "descentEm": 0.2617
+        }
+      },
+      "glyphs": {
+        "0": {
+          "glyphId": 22,
+          "advanceEm": 0.5864,
+          "advancePx": 18.766,
+          "yMinEm": -0.0127,
+          "yMaxEm": 0.769,
+          "heightEm": 0.7817,
+          "inkHeightPx": 25.016
+        },
+        "1": {
+          "glyphId": 23,
+          "advanceEm": 0.5864,
+          "advancePx": 18.766,
+          "yMinEm": 0,
+          "yMaxEm": 0.7729,
+          "heightEm": 0.7729,
+          "inkHeightPx": 24.734
+        },
+        "H": {
+          "glyphId": 46,
+          "advanceEm": 0.7734,
+          "advancePx": 24.75,
+          "yMinEm": 0,
+          "yMaxEm": 0.7563,
+          "heightEm": 0.7563,
+          "inkHeightPx": 24.203
+        },
+        "x": {
+          "glyphId": 94,
+          "advanceEm": 0.5068,
+          "advancePx": 16.219,
+          "yMinEm": 0,
+          "yMaxEm": 0.54,
+          "heightEm": 0.54,
+          "inkHeightPx": 17.281
+        },
+        "g": {
+          "glyphId": 77,
+          "advanceEm": 0.6396,
+          "advancePx": 20.469,
+          "yMinEm": -0.2544,
+          "yMaxEm": 0.5527,
+          "heightEm": 0.8071,
+          "inkHeightPx": 25.828
+        },
+        "O": {
+          "glyphId": 53,
+          "advanceEm": 0.8149,
+          "advancePx": 26.078,
+          "yMinEm": -0.0127,
+          "yMaxEm": 0.769,
+          "heightEm": 0.7817,
+          "inkHeightPx": 25.016
+        },
+        "中": {
+          "glyphId": 1048,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.1353,
+          "yMaxEm": 0.8335,
+          "heightEm": 0.9688,
+          "inkHeightPx": 31
+        },
+        "汉": {
+          "glyphId": 2126,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.1313,
+          "yMaxEm": 0.8062,
+          "heightEm": 0.9375,
+          "inkHeightPx": 30
+        },
+        "国": {
+          "glyphId": 1442,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.1313,
+          "yMaxEm": 0.7808,
+          "heightEm": 0.9121,
+          "inkHeightPx": 29.188
+        },
+        "，": {
+          "glyphId": 875,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.1392,
+          "yMaxEm": 0.1211,
+          "heightEm": 0.2603,
+          "inkHeightPx": 8.328
+        }
+      },
+      "note": "Default design-unit geometry scaled to nominal CSS px; no hinting, shaping, optical-axis change, browser line box or perceived-size measurement."
+    },
+    {
+      "file": "simsun.ttc",
+      "format": "ttc",
+      "face": 0,
+      "family": "SimSun",
+      "subfamily": "Regular",
+      "fontVersion": "Version 5.24",
+      "sha256": "1526ac24375f51f6eb73bc2d3f8072dbe4a80a3a65217677c9d9a84f67dab2ab",
+      "unitsPerEm": 256,
+      "osVersion": 3,
+      "nominalSizePx": 32,
+      "axes": [],
+      "metrics": {
+        "xHeight": {
+          "em": 0.4531,
+          "px": 14.5,
+          "source": "OS/2"
+        },
+        "capHeight": {
+          "em": 0.6836,
+          "px": 21.875,
+          "source": "OS/2"
+        },
+        "typo": {
+          "ascentEm": 0.8594,
+          "descentEm": -0.1406,
+          "lineGapEm": 0.1406,
+          "useTypoMetrics": false
+        },
+        "hhea": {
+          "ascentEm": 0.8594,
+          "descentEm": -0.1406,
+          "lineGapEm": 0.1406
+        },
+        "win": {
+          "ascentEm": 0.8594,
+          "descentEm": 0.1406
+        }
+      },
+      "glyphs": {
+        "0": {
+          "glyphId": 19,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0.0078,
+          "yMaxEm": 0.6914,
+          "heightEm": 0.6836,
+          "inkHeightPx": 21.875
+        },
+        "1": {
+          "glyphId": 20,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0.0156,
+          "yMaxEm": 0.6953,
+          "heightEm": 0.6797,
+          "inkHeightPx": 21.75
+        },
+        "H": {
+          "glyphId": 43,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0.0156,
+          "yMaxEm": 0.6836,
+          "heightEm": 0.668,
+          "inkHeightPx": 21.375
+        },
+        "x": {
+          "glyphId": 91,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0.0156,
+          "yMaxEm": 0.4531,
+          "heightEm": 0.4375,
+          "inkHeightPx": 14
+        },
+        "g": {
+          "glyphId": 74,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": -0.1328,
+          "yMaxEm": 0.4609,
+          "heightEm": 0.5938,
+          "inkHeightPx": 19
+        },
+        "O": {
+          "glyphId": 50,
+          "advanceEm": 0.5,
+          "advancePx": 16,
+          "yMinEm": 0.0078,
+          "yMaxEm": 0.6914,
+          "heightEm": 0.6836,
+          "inkHeightPx": 21.875
+        },
+        "中": {
+          "glyphId": 1117,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.0977,
+          "yMaxEm": 0.8203,
+          "heightEm": 0.918,
+          "inkHeightPx": 29.375
+        },
+        "汉": {
+          "glyphId": 8825,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.0898,
+          "yMaxEm": 0.7734,
+          "heightEm": 0.8633,
+          "inkHeightPx": 27.625
+        },
+        "国": {
+          "glyphId": 3373,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.0859,
+          "yMaxEm": 0.8086,
+          "heightEm": 0.8945,
+          "inkHeightPx": 28.625
+        },
+        "，": {
+          "glyphId": 712,
+          "advanceEm": 1,
+          "advancePx": 32,
+          "yMinEm": -0.0391,
+          "yMaxEm": 0.2344,
+          "heightEm": 0.2734,
+          "inkHeightPx": 8.75
+        }
+      },
+      "note": "Default design-unit geometry scaled to nominal CSS px; no hinting, shaping, optical-axis change, browser line box or perceived-size measurement."
+    }
+  ],
+  "matches": [
+    {
+      "target": "Inter Variable",
+      "fallback": "Arial",
+      "scalePercent": 105.264,
+      "ascentOverridePercent": 92.035,
+      "descentOverridePercent": 22.914,
+      "lineGapOverridePercent": 0,
+      "selectedTargetMetric": "OS/2 typo (bit 7 set)",
+      "note": "One-default-instance x-height estimate only; not matching advances, other glyphs, variable optical-size axis, browser line metrics, or layout shift. Must verify actual loaded files and rendered text before use."
+    },
+    {
+      "target": "Inter Variable",
+      "fallback": "Verdana",
+      "scalePercent": 100.092,
+      "ascentOverridePercent": 96.791,
+      "descentOverridePercent": 24.098,
+      "lineGapOverridePercent": 0,
+      "selectedTargetMetric": "OS/2 typo (bit 7 set)",
+      "note": "One-default-instance x-height estimate only; not matching advances, other glyphs, variable optical-size axis, browser line metrics, or layout shift. Must verify actual loaded files and rendered text before use."
+    },
+    {
+      "target": "Inter Variable",
+      "fallback": "Times New Roman",
+      "scalePercent": 122.043,
+      "ascentOverridePercent": 79.382,
+      "descentOverridePercent": 19.763,
+      "lineGapOverridePercent": 0,
+      "selectedTargetMetric": "OS/2 typo (bit 7 set)",
+      "note": "One-default-instance x-height estimate only; not matching advances, other glyphs, variable optical-size axis, browser line metrics, or layout shift. Must verify actual loaded files and rendered text before use."
+    },
+    {
+      "target": "Inter Variable",
+      "fallback": "Georgia",
+      "scalePercent": 113.398,
+      "ascentOverridePercent": 85.433,
+      "descentOverridePercent": 21.27,
+      "lineGapOverridePercent": 0,
+      "selectedTargetMetric": "OS/2 typo (bit 7 set)",
+      "note": "One-default-instance x-height estimate only; not matching advances, other glyphs, variable optical-size axis, browser line metrics, or layout shift. Must verify actual loaded files and rendered text before use."
+    },
+    {
+      "target": "Inter Variable",
+      "fallback": "Microsoft YaHei",
+      "scalePercent": 101.093,
+      "ascentOverridePercent": 95.833,
+      "descentOverridePercent": 23.859,
+      "lineGapOverridePercent": 0,
+      "selectedTargetMetric": "OS/2 typo (bit 7 set)",
+      "note": "One-default-instance x-height estimate only; not matching advances, other glyphs, variable optical-size axis, browser line metrics, or layout shift. Must verify actual loaded files and rendered text before use."
+    },
+    {
+      "target": "Inter Variable",
+      "fallback": "SimSun",
+      "scalePercent": 120.481,
+      "ascentOverridePercent": 80.411,
+      "descentOverridePercent": 20.02,
+      "lineGapOverridePercent": 0,
+      "selectedTargetMetric": "OS/2 typo (bit 7 set)",
+      "note": "One-default-instance x-height estimate only; not matching advances, other glyphs, variable optical-size axis, browser line metrics, or layout shift. Must verify actual loaded files and rendered text before use."
+    }
+  ]
+}

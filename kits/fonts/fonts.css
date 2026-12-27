@@ -1,28 +1,27 @@
-/* ==========================================================================
-   Anye Cross-Platform Typography Strategy (Solves Windows YaHei fallback!)
-   1. Loads self-hosted Inter Variable WOFF2 if fetched via scripts/fetch-fonts.mjs
-   2. Provides metric-matched fallback (@font-face size-adjust) to prevent CLS
-   3. Pairs Inter/Geist (Latin) with MiSans / HarmonyOS Sans / Noto Sans SC (CJK)
-   ========================================================================== */
-
+/* Cross-platform typography. Bundled Inter is the reproducible reference face;
+   local / platform fallbacks still depend on installed font versions and shaping. */
 @font-face {
   font-family: "Inter Variable";
   src:
-    local("Inter Variable"),
-    local("Inter"),
-    url("./InterVariable.woff2") format("woff2");
+    url("./InterVariable.woff2") format("woff2"),
+    local("Inter Variable");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
-/* Metric-matched local fallback so layout never shifts while WOFF2 loads */
+/* Arial-only, regular default-instance x-height candidate, measured against the
+   bundled Inter file (UI03 evidence). This is not a width match or a zero-CLS
+   guarantee. Do not reuse these descriptors for other local font families.
+   Variable optical sizes, weight, OS/browser and CJK fallback require real checks. */
 @font-face {
   font-family: "Inter Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Segoe UI");
-  size-adjust: 107%;
-  ascent-override: 90%;
-  descent-override: 22%;
+  src: local("Arial");
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 105.3%;
+  ascent-override: 92.0%;
+  descent-override: 22.9%;
   line-gap-override: 0%;
 }
 

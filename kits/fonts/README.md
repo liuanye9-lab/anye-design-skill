@@ -1,13 +1,22 @@
-# Anye Cross-Platform Font Strategy
+# Anye cross-platform font strategy
 
-Windows machines do not have `SF Pro` or `PingFang SC` installed, which causes macOS-centric font stacks to fall back to Microsoft YaHei / Segoe UI and lose optical refinement.
+Fonts are a design decision, not a generic style signature. Use the existing project's type system first. An English/Latin font stack does not define Chinese glyphs, punctuation, line breaking, or reading rhythm.
 
-## Bundled Open-Source Latin Variable Font
-- **`InterVariable.woff2`** (SIL Open Font License 1.1, by Rasmus Andersson): bundled directly in this folder (344 KB) so Latin text & tabular numerals render identically on Windows, macOS, and Linux.
-- Re-fetch or update anytime via `node scripts/fetch-fonts.mjs`.
+## Bundled Latin variable font
 
-## Recommended CJK Pairings (Self-Host or System)
-For crisp Chinese/CJK rendering across Windows & Linux without shipping multi-megabyte font blobs in Git:
-1. **MiSans** (Xiaomi, free for commercial use) or **HarmonyOS Sans SC** (Huawei, free for commercial use) — geometric neutral stroke weights closely matching Inter / SF Pro.
-2. **Noto Sans SC / Source Han Sans** — subsetted WOFF2 via Google Fonts or `fonttools`/`cn-font-split`.
-3. `fonts.css` defines a metric-matched `@font-face` fallback (`Inter Fallback` with `size-adjust: 107%`) so CLS stays near `0` during font loading.
+- `InterVariable.woff2` (SIL Open Font License 1.1, by Rasmus Andersson), bundled in this folder. The bundled file is the reproducible font identity; OS rasterization, font shaping, optical sizing and device resolution may still differ.
+- Re-fetch or update via `node scripts/fetch-fonts.mjs`. Re-check typography metrics after replacing the binary. On platforms where assets are absent, legitimate local/platform fonts remain fallbacks.
+
+## Scoped metric fallback
+
+The previous `Inter Fallback` rule applied 107% size, 90% ascent, and 22% descent overrides to three different fonts and asserted no layout shift. The [UI03 study](../../references/knowledge-core/studies/UI03-TYPOGRAPHY-OPTICS.md) measures seven actual font files and demonstrates why that assertion was unsupported.
+
+`fonts.css` now uses the bundled variable font first and restricts the approximate metric override to the **Arial regular** local face. A default-instance x-height calculation gives approximately 105.3%, with 92.0% ascent / 22.9% descent / 0% line gap estimates for Inter's selected target metrics. These are **preview candidates**, not a browser-validated layout-shift optimization. They match neither all character advances nor Inter's optical-size and weight variations. Real rendered text, long copy, swap behavior and zoom must still be checked. If the installed Arial is absent, other font families use their natural metrics.
+
+## CJK and mixed-language use
+
+Choose a Chinese font with appropriate regional characters, punctuation, stroke distribution, and license (e.g. evaluate Noto Sans SC / Source Han Sans or available platform families). Prefer self-hosted assets when consistent identity is needed and licenses allow it. Do not forcibly replace the user's language or font choices.
+
+- Use semantic roles, actual glyph metrics and line measure rather than copying a Latin type scale into Chinese without review.
+- Test browser/system fallback, language metadata, long labels, wrapping, text enlargement and spacing overrides.
+- Use [font measurement script](../../evaluation/knowledge-studies/UI03/font-metrics.mjs) when comparing font identities. Those measurements are geometric evidence only, not an accessibility or visual-quality guarantee.

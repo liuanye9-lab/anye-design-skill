@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "scope": "actual font-file table evidence and deterministic geometry, lab data and JS syntax; no real canvas rendering or browser layout shift measurement",
+  "fontCount": 7,
+  "localFontSnapshotSizePx": 32,
+  "bundledFontSHA256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+  "bundledFontGitBlob": "5a8d3e72ad7ffb62af3b146e1b1f54ab5813a212",
+  "bundledFontHalfSizeXHeightPx": 8.734,
+  "latinXHeightRelativeDifferencePercent": 21.94,
+  "xHeightErrorAt32Px": {
+    "legacy107Percent": 0.287,
+    "arialCandidate1053Percent": 0.004
+  },
+  "oneGlyphAdvanceResidualAt32Px": 5.724,
+  "algebraTests": 4,
+  "staticIds": 27,
+  "domRefs": 18,
+  "paletteOrBrowserClaims": "not evaluated"
+}

@@ -125,7 +125,7 @@
       ],
       "status": "explained",
       "study": "studies/UI03-TYPOGRAPHY-OPTICS.md",
-      "evidence": "Selected MIT lecture, vision science summary/excerpts, Apple typography transcript, W3C/MDN/OpenType sources; seven actual font-file measurements and deterministic checks passed. Original lab and scoped Arial metric hypothesis; real rendering, reading/CLS and human transfer pending."
+      "evidence": "Actual font-file geometry, deterministic checks, selected MIT/Apple/W3C/MDN/OpenType sources, direct Edge desktop and 390px iframe real rendering/controls passed. Reading, font swap CLS, human transfer pending."
     },
     {
       "id": "UI04",
@@ -134,7 +134,11 @@
       "doc": "UI.md",
       "source_ids": [
         "S01",
-        "S03"
+        "S03",
+        "S32",
+        "S33",
+        "S34",
+        "S35"
       ],
       "prerequisites": [
         "C2"
@@ -143,9 +147,16 @@
         "圆角",
         "capsule",
         "curvature",
-        "geometry"
+        "geometry",
+        "normal offset",
+        "concentricity",
+        "G2",
+        "curvature continuity",
+        "optical geometry"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UI04-FORM-OPTICAL-COHERENCE.md",
+      "evidence": "MIT geometric continuity/offset, Apple actual transcript, Figma/MDN and original geometry; measured browser controls and full screenshots. No human aesthetic transfer."
     },
     {
       "id": "UI05",
@@ -156,7 +167,11 @@
         "S01",
         "S03",
         "S04",
-        "S05"
+        "S05",
+        "S36",
+        "S37",
+        "S38",
+        "S39"
       ],
       "prerequisites": [
         "C1",
@@ -167,9 +182,17 @@
         "主体",
         "裁剪",
         "visual encoding",
-        "representation"
+        "representation",
+        "visual variable",
+        "graphical perception",
+        "data encoding",
+        "object-fit",
+        "focal integrity",
+        "representation fidelity"
       ],
-      "status": "source-mapped-candidate"
+      "status": "explained",
+      "study": "studies/UI05-VISUAL-ENCODING.md",
+      "evidence": "Selected Cleveland/McGill actual sections, Heer/Bostock abstract, Apple/W3C/MDN; original math and prior measured brand crop data, new browser probes/full screenshots. No participant estimates or held-out design gain."
     },
     {
       "id": "UX01",

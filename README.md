@@ -37,7 +37,10 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [UI01 深读与任务相关视觉焦点实验](references/knowledge-core/studies/UI01-VISUAL-HIERARCHY.md)：视觉搜索研究、图底、两个任务与三种显著性条件（实屏与人工验收待完成）。
 - [UI02 深读与间距关系实验](references/knowledge-core/studies/UI02-SPATIAL-GROUPING.md)：从原始研究、Apple 和其他正式设计资源到可运行控制变量实验（实屏与人工验收待完成）。
 
-- [UI03 深读与光学排版实验](references/knowledge-core/studies/UI03-TYPOGRAPHY-OPTICS.md)：Apple optical sizing、真实 OpenType 度量和中文混排；[真实字体文件几何证据](evaluation/knowledge-studies/UI03/README.md)，实屏与人工阅读待验。
+- [UI03 深读与光学排版实验](references/knowledge-core/studies/UI03-TYPOGRAPHY-OPTICS.md)：Apple optical sizing、真实 OpenType 度量和中文混排；[真实字体文件几何证据](evaluation/knowledge-studies/UI03/README.md)，桌面及 390px iframe 实际布局/控件验证通过，人工阅读待验。
+
+- [UI04 形态、嵌套和胶囊几何](references/knowledge-core/studies/UI04-FORM-OPTICAL-COHERENCE.md) · [实屏证据](evaluation/knowledge-studies/UI04/README.md)
+- [UI05 视觉编码与表现](references/knowledge-core/studies/UI05-VISUAL-ENCODING.md) · [实屏证据](evaluation/knowledge-studies/UI05/README.md)
 
 ## 文件入口
 

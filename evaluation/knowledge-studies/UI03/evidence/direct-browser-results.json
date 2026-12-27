@@ -1,0 +1,215 @@
+{
+  "status": "pass",
+  "method": "Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "label": "desktop",
+      "requested": [
+        1440,
+        1050
+      ],
+      "image": [
+        1440,
+        1050
+      ],
+      "fullImage": [
+        1440,
+        2701
+      ],
+      "initial": {
+        "rows": 7,
+        "metrics": {
+          "font": {
+            "mode": "font",
+            "baseline": 106.5,
+            "inkCenter": 89,
+            "containerCenter": 90,
+            "ascent": 35,
+            "descent": 0,
+            "fontAscent": 43,
+            "fontDescent": 10
+          },
+          "ink": {
+            "mode": "ink",
+            "baseline": 107.5,
+            "inkCenter": 90,
+            "containerCenter": 90,
+            "ascent": 35,
+            "descent": 0,
+            "fontAscent": 43,
+            "fontDescent": 10
+          }
+        },
+        "reading": {
+          "zh": {
+            "width": 360,
+            "height": 148.4375,
+            "lineHeight": "29.7px"
+          },
+          "en": {
+            "width": 360,
+            "height": 178.125,
+            "lineHeight": "29.7px"
+          }
+        },
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 2601
+      },
+      "changed": {
+        "rows": 7,
+        "metrics": {
+          "font": {
+            "mode": "font",
+            "baseline": 112,
+            "inkCenter": 102,
+            "containerCenter": 90,
+            "ascent": 34,
+            "descent": 14,
+            "fontAscent": 58,
+            "fontDescent": 14
+          },
+          "ink": {
+            "mode": "ink",
+            "baseline": 100,
+            "inkCenter": 90,
+            "containerCenter": 90,
+            "ascent": 34,
+            "descent": 14,
+            "fontAscent": 58,
+            "fontDescent": 14
+          }
+        },
+        "reading": {
+          "zh": {
+            "width": 180,
+            "height": 882,
+            "lineHeight": "42px"
+          },
+          "en": {
+            "width": 180,
+            "height": 1134,
+            "lineHeight": "42px"
+          }
+        },
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 3597,
+        "override": true,
+        "value": "64 px"
+      },
+      "errors": []
+    },
+    {
+      "label": "narrow",
+      "requested": [
+        600,
+        1050
+      ],
+      "image": [
+        600,
+        1050
+      ],
+      "fullImage": [
+        600,
+        3984
+      ],
+      "initial": {
+        "rows": 7,
+        "metrics": {
+          "font": {
+            "mode": "font",
+            "baseline": 106.5,
+            "inkCenter": 89,
+            "containerCenter": 90,
+            "ascent": 35,
+            "descent": 0,
+            "fontAscent": 43,
+            "fontDescent": 10
+          },
+          "ink": {
+            "mode": "ink",
+            "baseline": 107.5,
+            "inkCenter": 90,
+            "containerCenter": 90,
+            "ascent": 35,
+            "descent": 0,
+            "fontAscent": 43,
+            "fontDescent": 10
+          }
+        },
+        "reading": {
+          "zh": {
+            "width": 305,
+            "height": 178.125,
+            "lineHeight": "29.7px"
+          },
+          "en": {
+            "width": 305,
+            "height": 207.8125,
+            "lineHeight": "29.7px"
+          }
+        },
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 3884
+      },
+      "changed": {
+        "rows": 7,
+        "metrics": {
+          "font": {
+            "mode": "font",
+            "baseline": 112,
+            "inkCenter": 102,
+            "containerCenter": 90,
+            "ascent": 34,
+            "descent": 14,
+            "fontAscent": 58,
+            "fontDescent": 14
+          },
+          "ink": {
+            "mode": "ink",
+            "baseline": 100,
+            "inkCenter": 90,
+            "containerCenter": 90,
+            "ascent": 34,
+            "descent": 14,
+            "fontAscent": 58,
+            "fontDescent": 14
+          }
+        },
+        "reading": {
+          "zh": {
+            "width": 180,
+            "height": 882,
+            "lineHeight": "42px"
+          },
+          "en": {
+            "width": 180,
+            "height": 1134,
+            "lineHeight": "42px"
+          }
+        },
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 5594,
+        "override": true,
+        "value": "64 px"
+      },
+      "errors": []
+    }
+  ]
+}

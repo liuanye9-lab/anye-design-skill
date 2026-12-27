@@ -1,0 +1,135 @@
+{
+  "status": "pass",
+  "method": "Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "label": "desktop",
+      "requested": [
+        1440,
+        1050
+      ],
+      "image": [
+        1440,
+        1050
+      ],
+      "fullImage": [
+        1440,
+        2060
+      ],
+      "initial": {
+        "model": {
+          "maxResidual": 2.2020164996258997,
+          "minRegularity": 0.6135481762205492,
+          "capsule": {
+            "start": 38,
+            "end": 140,
+            "available": 102,
+            "requiredWidth": 128,
+            "fits": true,
+            "edgeInset": 20,
+            "iconCenter": 20,
+            "iconHorizontalFits": true,
+            "note": "Horizontal rectangular ink envelope and icon-width model only; actual glyph shape, icon height, hit area and optical mass still need verification."
+          }
+        },
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 1960,
+        "paths": 12
+      },
+      "changed": {
+        "model": {
+          "maxResidual": 8.587864348541023,
+          "minRegularity": -0.507162112739858,
+          "capsule": {
+            "start": 38,
+            "end": 80,
+            "available": 42,
+            "requiredWidth": 128,
+            "fits": false,
+            "edgeInset": 20,
+            "iconCenter": 20,
+            "iconHorizontalFits": true,
+            "note": "Horizontal rectangular ink envelope and icon-width model only; actual glyph shape, icon height, hit area and optical mass still need verification."
+          }
+        },
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 1960,
+        "paths": 12
+      },
+      "errors": []
+    },
+    {
+      "label": "narrow",
+      "requested": [
+        600,
+        1050
+      ],
+      "image": [
+        600,
+        1050
+      ],
+      "fullImage": [
+        600,
+        2445
+      ],
+      "initial": {
+        "model": {
+          "maxResidual": 2.2020164996258997,
+          "minRegularity": 0.6135481762205492,
+          "capsule": {
+            "start": 38,
+            "end": 140,
+            "available": 102,
+            "requiredWidth": 128,
+            "fits": true,
+            "edgeInset": 20,
+            "iconCenter": 20,
+            "iconHorizontalFits": true,
+            "note": "Horizontal rectangular ink envelope and icon-width model only; actual glyph shape, icon height, hit area and optical mass still need verification."
+          }
+        },
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2345,
+        "paths": 12
+      },
+      "changed": {
+        "model": {
+          "maxResidual": 8.587864348541023,
+          "minRegularity": -0.507162112739858,
+          "capsule": {
+            "start": 38,
+            "end": 80,
+            "available": 42,
+            "requiredWidth": 128,
+            "fits": false,
+            "edgeInset": 20,
+            "iconCenter": 20,
+            "iconHorizontalFits": true,
+            "note": "Horizontal rectangular ink envelope and icon-width model only; actual glyph shape, icon height, hit area and optical mass still need verification."
+          }
+        },
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2368,
+        "paths": 12
+      },
+      "errors": []
+    }
+  ]
+}

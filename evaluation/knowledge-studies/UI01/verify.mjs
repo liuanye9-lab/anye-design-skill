@@ -26,7 +26,7 @@ try{
   assert.deepEqual(pilot.conditionCounts,[["neutral",4],["matched",4],["conflict",4]]);
   const reset=await page.evalJS("(()=>{document.querySelector('#start').click();document.querySelector('#stop').click();return {complete:!lab.getState().active,count:lab.getState().answers.length,exportHidden:document.querySelector('#export').hidden}})()");
   assert.deepEqual(reset,{complete:true,count:0,exportHidden:true});
-  const errors=page.getErrors();assert.deepEqual(errors,[]);
+  const errors=page.getErrors();assert.deepEqual(errors,{consoleErrors:[],pageExceptions:[]});
   results.push({name,initial,controls,pilot:{count:12,conditionCounts:pilot.conditionCounts,source:"synthetic click-path only, not participant"},reset,errors});await page.close()
  }
  writeFileSync(join(out,"results.json"),JSON.stringify({date:"2026-12-27",status:"render and interactions verified; no participant data",results},null,2)+"\n");

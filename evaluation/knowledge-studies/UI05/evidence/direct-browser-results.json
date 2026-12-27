@@ -1,0 +1,135 @@
+{
+  "status": "pass",
+  "method": "Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",
+  "browser": "msedge.exe",
+  "results": [
+    {
+      "label": "desktop",
+      "requested": [
+        1440,
+        1050
+      ],
+      "image": [
+        1440,
+        1050
+      ],
+      "fullImage": [
+        1440,
+        2088
+      ],
+      "initial": {
+        "model": {
+          "value": 25,
+          "correctAreaRatio": 0.25,
+          "wrongAreaRatio": 0.0625,
+          "crop": {
+            "scale": 1,
+            "x": -459.203125,
+            "y": 0,
+            "left": 459.203125,
+            "top": 0,
+            "right": 1212.796875,
+            "bottom": 941,
+            "sourceAreaFraction": 0.45071396531100477,
+            "note": "Visible source rectangle, not visual attention or subject recognition."
+          }
+        },
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 1988
+      },
+      "changed": {
+        "model": {
+          "value": 50,
+          "correctAreaRatio": 0.5000000000000001,
+          "wrongAreaRatio": 0.25,
+          "crop": {
+            "scale": 0.27550478214665247,
+            "x": -92.94095642933046,
+            "y": 0,
+            "left": 337.34788813886195,
+            "top": 0,
+            "right": 1607.7432594021216,
+            "bottom": 941,
+            "sourceAreaFraction": 0.7598058440569735,
+            "note": "Visible source rectangle, not visual attention or subject recognition."
+          }
+        },
+        "viewport": [
+          1406,
+          953
+        ],
+        "docWidth": 1391,
+        "docHeight": 1988
+      },
+      "errors": []
+    },
+    {
+      "label": "narrow",
+      "requested": [
+        600,
+        1050
+      ],
+      "image": [
+        600,
+        1050
+      ],
+      "fullImage": [
+        600,
+        2358
+      ],
+      "initial": {
+        "model": {
+          "value": 25,
+          "correctAreaRatio": 0.25,
+          "wrongAreaRatio": 0.0625,
+          "crop": {
+            "scale": 1,
+            "x": -459.203125,
+            "y": 0,
+            "left": 459.203125,
+            "top": 0,
+            "right": 1212.796875,
+            "bottom": 941,
+            "sourceAreaFraction": 0.45071396531100477,
+            "note": "Visible source rectangle, not visual attention or subject recognition."
+          }
+        },
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2258
+      },
+      "changed": {
+        "model": {
+          "value": 50,
+          "correctAreaRatio": 0.5000000000000001,
+          "wrongAreaRatio": 0.25,
+          "crop": {
+            "scale": 0.27550478214665247,
+            "x": -92.94095642933046,
+            "y": 0,
+            "left": 337.34788813886195,
+            "top": 0,
+            "right": 1607.7432594021216,
+            "bottom": 941,
+            "sourceAreaFraction": 0.7598058440569735,
+            "note": "Visible source rectangle, not visual attention or subject recognition."
+          }
+        },
+        "viewport": [
+          390,
+          900
+        ],
+        "docWidth": 375,
+        "docHeight": 2258
+      },
+      "errors": []
+    }
+  ]
+}

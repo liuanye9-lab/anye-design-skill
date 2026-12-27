@@ -83,3 +83,18 @@
 | S31 | MDN [TextMetrics](https://developer.mozilla.org/en-US/docs/Web/API/TextMetrics) 与 [size-adjust](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust) | A；核实 Canvas 墨迹/字体 bounding box 的定义和 CSS 补偿语义；浏览器运行验证待完成。 | 基线与几何对齐诊断、回退尺度校正的实际边界 |
 
 详细研究：[UI03 Typography & optical reading](studies/UI03-TYPOGRAPHY-OPTICS.md)。S05 第20讲 p.23–24 也已查阅文本块密度、行间距与行长相关材料。新增来源深化同一个 UI03 概念；并未新增强制规则或证明实际阅读更好。
+
+## UI04、UI05 原理与应用研究（2026-12-27）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S32 | Patrikalakis, Maekawa & Cho, MIT Hyperbook [Bézier curves](https://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node13.html)、[Offset curve singularities](https://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node220.html) | A；实际几何连续性段落与偏移奇异性索引段落；原创公式/采样独立实现。 | G1/G2 与 Ck 区分，偏移与局部奇异性 |
+| S33 | Apple [WWDC25 Get to know the new design system](https://developer.apple.com/videos/play/wwdc2025/356/) | A；实际演讲关于圆角/胶囊/同心布局、数学与光学对齐及独立 fallback 的段落。 | 形态关系随容器与设备情境变化，不是单独 radius |
+| S34 | Figma [Adjust corner radius and smoothing](https://help.figma.com/hc/en-us/articles/360050986854-Adjust-corner-radius-and-smoothing) | A；实际文档中 radius 与 smoothing 的区别、适用对象。 | 区分不同形态实现参数；不证明平台曲线相同 |
+| S35 | MDN [corner-shape](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape)，Apple [SwiftUI rect(cornerSize:style:)](https://developer.apple.com/documentation/swiftui/shape/rect%28cornersize%3Astyle%3A%29) | A/B；实际 MDN 正文的适用条件与有限兼容，Apple 官方 API 索引默认 continuous。 | 平台实现及适配，拒绝统一“苹果圆角”或浏览器支持的无条件保证 |
+| S36 | Cleveland & McGill, 1984, [Graphical Perception](https://doi.org/10.1080/01621459.1984.10478080)，[大学课程公开 PDF](https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf) | A；查阅实际正文 pp.536–537、实验描述和研究范围限制。 | 视觉变量和定量比较任务的关系 |
+| S37 | Heer & Bostock, 2010, [Crowdsourcing Graphical Perception](https://idl.uw.edu/papers/crowdsourcing-graphical-perception) | B；研究组摘要与材料索引，未逐页精读或复现其被试实验。 | 空间编码和亮度对比的重复研究及更多设计变量 |
+| S38 | Apple [HIG Charts](https://developer.apple.com/design/human-interface-guidelines/charts?changes=_8) 与 W3C [WCAG 2.2 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color) | A/B；Apple 官方检索正文中的 Health、形状/颜色及 accessibility labels，W3C 准则解释正文。 | 视觉冗余与真实语义，颜色不是唯一通道 |
+| S39 | MDN [object-fit](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit)、[object-position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-position) | A；实际描述与示例；结合已有真实品牌裁剪测量数据重算。 | 裁剪的几何与主体证据区分 |
+
+见 [UI04](studies/UI04-FORM-OPTICAL-COHERENCE.md)、[UI05](studies/UI05-VISUAL-ENCODING.md)。新增来源只深化候选知识簇，不增加 Agent 每次必须执行的规则。

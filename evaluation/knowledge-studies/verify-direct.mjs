@@ -1,0 +1,66 @@
+/** Direct Chromium/Edge file-based DOM and screenshot verification.
+ * No remote service; useful when regular headless rendering works but CDP sessions time out.
+ * Screenshots are default state; DOM probes exercise controls separately.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import {spawnSync} from "node:child_process";
+import assert from "node:assert/strict";
+import {findBrowserBinary} from "../../scripts/lib/cdp.mjs";
+import {sampleCorner,capsuleLayout} from "../../scripts/lib/contour-offset.mjs";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"../.."),browser=findBrowserBinary();
+const cases={
+ UI03:{file:"typography-optics.html",probe:`
+  const current=()=>({rows:document.querySelectorAll("#bars .row").length,metrics:lab.renderLive(),reading:lab.readMetrics(),viewport:[innerWidth,innerHeight],docWidth:document.documentElement.scrollWidth,docHeight:document.documentElement.scrollHeight});
+  const initial=current();
+  const s=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event("input"))};
+  s("nominal",64);s("glyph","g");s("liveSize",64);s("readingSize",28);s("measure",180);document.getElementById("override").click();
+  const changed={...current(),override:lab.getOverride(),value:document.getElementById("numSize").textContent};
+  return {initial,changed};
+ `,validate(r){assert.equal(r.initial.rows,7);assert.equal(r.changed.rows,7);assert.equal(r.changed.value,"64 px");assert.equal(r.changed.override,true);assert.ok(r.initial.metrics.font);for(const k of ["initial","changed"]){const x=r[k];assert.ok(x.docWidth<=x.viewport[0]);assert.ok(Math.abs(x.metrics.ink.inkCenter-x.metrics.ink.containerCenter)<.001);assert.ok(x.reading.zh.height>0&&x.reading.en.height>0)}assert.ok(parseFloat(r.changed.reading.zh.lineHeight)>=42-.01)}},
+ UI04:{file:"nested-contours.html",probe:`
+  const current=()=>({model:lab.render(),viewport:[innerWidth,innerHeight],docWidth:document.documentElement.scrollWidth,docHeight:document.documentElement.scrollHeight,paths:document.querySelectorAll("#cornerPlot polyline").length});
+  const initial=current();
+  const s=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event("input"))};
+  s("inset",39);s("pillWidth",100);const changed=current();
+  return {initial,changed};
+ `,validate(r){for(const k of ["initial","changed"]){assert.ok(r[k].docWidth<=r[k].viewport[0]);assert.ok(r[k].paths>3)}const ref=sampleCorner(40,10);assert.ok(Math.abs(r.initial.model.maxResidual-ref.maxResidual)<1e-8);assert.ok(r.changed.model.minRegularity<0);assert.equal(r.initial.model.capsule.fits,true);assert.equal(r.changed.model.capsule.fits,false)}},
+ UI05:{file:"visual-encoding.html",probe:`const current=()=>({model:lab.render(),viewport:[innerWidth,innerHeight],docWidth:document.documentElement.scrollWidth,docHeight:document.documentElement.scrollHeight});const initial=current();const p=document.getElementById("preset");p.value="newMobile";p.dispatchEvent(new Event("change"));const v=document.getElementById("value");v.value=50;v.dispatchEvent(new Event("input"));const changed=current();return {initial,changed};`,validate(r){for(const k of ["initial","changed"])assert.ok(r[k].docWidth<=r[k].viewport[0]);assert.ok(Math.abs(r.initial.model.correctAreaRatio-.25)<1e-8);assert.ok(Math.abs(r.initial.model.wrongAreaRatio-.0625)<1e-8);assert.ok(Math.abs(r.changed.model.correctAreaRatio-.5)<1e-8);assert.ok(r.changed.model.crop.sourceAreaFraction>r.initial.model.crop.sourceAreaFraction)}}
+};
+function launch(args,timeout=50000){
+ const profile=fs.mkdtempSync(path.join(os.tmpdir(),"anye-direct-render-"));
+ const res=spawnSync(browser,["--headless=new","--no-first-run","--disable-extensions","--disable-background-networking","--user-data-dir="+profile,...args],{encoding:"utf8",timeout,maxBuffer:12*1024*1024});
+ // Only delete the directory created for this exact invocation, not any user browser profile.
+ const temp=path.resolve(os.tmpdir()),target=path.resolve(profile);
+ if(path.dirname(target)===temp&&path.basename(target).startsWith("anye-direct-render-"))try{fs.rmSync(target,{recursive:true,force:true,maxRetries:1})}catch{}
+ if(res.status!==0)throw Error("Direct browser failed: "+res.status+" "+res.error?.message+" "+res.stderr?.slice(-300));
+ return res
+}
+const choose=process.argv.slice(2);for(const [name,item] of Object.entries(cases)){
+ if(choose.length&&!choose.includes(name))continue;
+ const out=path.join(root,"evaluation/knowledge-studies",name,"evidence");fs.mkdirSync(out,{recursive:true});
+ const real=path.join(root,"kits/craft-studies",item.file),source=fs.readFileSync(real,"utf8");
+ const errors='<script>window.anyeErrors=[];addEventListener("error",e=>anyeErrors.push(e.message||"error"));addEventListener("unhandledrejection",e=>anyeErrors.push(String(e.reason)))</script>';
+ const probe='<script>setTimeout(()=>{try{const result=(()=>{'+item.probe+'})();const e=document.createElement("pre");e.id="anye-probe";e.textContent=JSON.stringify({result,errors:window.anyeErrors});document.body.append(e)}catch(e){const p=document.createElement("pre");p.id="anye-probe";p.textContent=JSON.stringify({error:String(e)});document.body.append(p)}},180)</script>';
+ const temp=path.join(out,".probe-"+process.pid+".html");fs.writeFileSync(temp,source.replace("</head>",errors+"</head>").replace("</body>",probe+"</body>"));
+ const results=[];
+ const wrapper=path.join(out,".frame-"+process.pid+".html"),shotWrapper=path.join(out,".frame-shot-"+process.pid+".html");
+ const esc=s=>s.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+ const frame=(content,withProbe,height=900)=>'<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#deded9}iframe{display:block;margin:14px auto;width:390px;height:'+height+'px;border:0;background:#fff}</style><iframe title="390px viewport" id="frame" srcdoc="'+esc(content)+'"></iframe>'+(withProbe?'<script>setTimeout(()=>{const item=document.getElementById("frame").contentDocument.getElementById("anye-probe");if(item){const p=document.createElement("pre");p.id="anye-probe";p.textContent=item.textContent;document.body.append(p)}},850)</script>':'');
+ fs.writeFileSync(wrapper,frame(fs.readFileSync(temp,"utf8"),true));fs.writeFileSync(shotWrapper,frame(source,false));
+ try{for(const [label,width,height] of [["desktop",1440,1050],["narrow",600,1050]]){
+  const base=["--window-size="+width+","+height];
+  const r=launch([...base,"--dump-dom","--virtual-time-budget=1800",pathToFileURL(label==="narrow"?wrapper:temp).href]);
+  const raw=r.stdout.match(/<pre id="anye-probe">([^<]*)<\/pre>/)?.[1];assert.ok(raw,"DOM probe missing");
+  const data=JSON.parse(raw.replaceAll("&amp;","&").replaceAll("&lt;","<").replaceAll("&gt;",">"));
+  assert.ok(!data.error,data.error);assert.deepEqual(data.errors,[]);item.validate(data.result);if(label==="narrow")assert.equal(data.result.initial.viewport[0],390);
+  const screenshot=path.join(out,"direct-"+label+".png");launch([...base,"--screenshot="+screenshot,pathToFileURL(label==="narrow"?shotWrapper:real).href]);const bytes=fs.readFileSync(screenshot);assert.equal(bytes.subarray(1,4).toString(),"PNG");
+  const fullH=Math.min(4500,Math.ceil(data.result.initial.docHeight+100));
+  const full=path.join(out,"direct-"+label+"-full.png");if(label==="narrow")fs.writeFileSync(shotWrapper,frame(source,false,Math.min(4380,Math.ceil(data.result.initial.docHeight+10))));
+  launch(["--window-size="+width+","+fullH,"--screenshot="+full,pathToFileURL(label==="narrow"?shotWrapper:real).href]);const fullBytes=fs.readFileSync(full);assert.equal(fullBytes.subarray(1,4).toString(),"PNG");
+  results.push({label,requested:[width,height],image:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)],fullImage:[fullBytes.readUInt32BE(16),fullBytes.readUInt32BE(20)],...data.result,errors:data.errors});console.log(name,label,JSON.stringify({viewport:data.result.initial.viewport,image:results.at(-1).image,docWidth:data.result.initial.docWidth}))
+ }}finally{fs.unlinkSync(temp);fs.unlinkSync(wrapper);fs.unlinkSync(shotWrapper)}
+ fs.writeFileSync(path.join(out,"direct-browser-results.json"),JSON.stringify({status:"pass",method:"Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",browser:path.basename(browser),results},null,2)+"\n");
+}

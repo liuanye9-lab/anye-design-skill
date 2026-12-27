@@ -36,7 +36,7 @@ try{
   assert.deepEqual(Object.fromEntries(["equal","grouped","reversed"].map(id=>[id,pilot.result.answers.filter(a=>a.condition===id).length])),{equal:2,grouped:2,reversed:2});
   const restart=await page.evalJS("(()=>{document.querySelector('#start').click();return lab.getState()})()");
   assert.equal(restart.active,true);assert.equal(restart.answers.length,0);
-  const errors=page.getErrors();assert.deepEqual(errors,[]);
+  const errors=page.getErrors();assert.deepEqual(errors,{consoleErrors:[],pageExceptions:[]});
   results.push({name,check,measurement:{measured:interaction.measured,visibleRulers:interaction.rulers},unchangedDotGeometry:true,commonRegionEnabled:interaction.common,density:{compact:interaction.compact,relaxed:interaction.relaxed},pilot:{trials:6,conditions:"two per condition",completed:true,restart:true,source:"synthetic click-path test, not a human result"},errors});
   await page.close();
  }

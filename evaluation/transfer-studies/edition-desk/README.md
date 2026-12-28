@@ -49,3 +49,9 @@ After: [desktop initial](evidence/v2-desktop-initial.jpg) · [desktop valid](evi
 ## Quality boundary
 
 This is an authored experiment: it can establish reuse and verified interaction behavior, not independent improvement from enabling the skill. No subjective visual rating or user preference is inferred. Wait for actual viewport captures and inspect before describing the visual result; iterate problems and preserve the failure history.
+
+### Third iteration — actual review viewport and reproducible geometry audit
+
+[Run 52311022796](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52311022796) at `b8fd58e4abfa670c29b89a3c0b497ee785a01968`: **75 authored browser checks passed** and the locked open-source corner study reproduced all six assertions and seven paths with no generated-output diff. The four previous JPG captures exactly matched the retained second-pass data; the new [actual mobile review viewport](evidence/v3-mobile-lineup-viewport.jpg) shows the valid 4,050-word selection and entire Save lineup action above the fixed allocation summary. A native click on the Review lineup link was tested and its visible save geometry verified. The mobile summary no longer needs to be inferred from a full-page image. No obvious unintended clipping in the reviewed viewport. This remains self-authored validation, not human preference or causal gain from the skill.
+
+[Third CI archive](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52311022796/artifacts/18055313697) (1,242,913 bytes); runner SHA-256 for the new JPG: `a90d9eef6e363074d4bf52a07cf75bb15ee8fe13236de37070abc4c9f9792675`. The first four committed v2 JPGs were also fetched back from GitHub and matched the CI log transport byte-for-byte. The geometry study files were relocated unchanged from the initial UI01 staging path to their correct conceptual home, UI04.

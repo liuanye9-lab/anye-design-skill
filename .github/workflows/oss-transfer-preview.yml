@@ -11,8 +11,8 @@ on:
       - 'evaluation/transfer-studies/edition-desk/app.js'
       - 'evaluation/transfer-studies/edition-desk/verify.mjs'
       - 'evaluation/transfer-studies/edition-desk/package*.json'
-      - 'evaluation/knowledge-studies/UI01/oss-corners/verify.mjs'
-      - 'evaluation/knowledge-studies/UI01/oss-corners/package*.json'
+      - 'evaluation/knowledge-studies/UI04/oss-corners/verify.mjs'
+      - 'evaluation/knowledge-studies/UI04/oss-corners/package*.json'
       - 'scripts/lib/cdp.mjs'
   workflow_dispatch:
 
@@ -40,7 +40,7 @@ jobs:
           npm ls --depth=0
           test -f node_modules/@tanstack/table-core/build/umd/index.production.js
       - name: Reproduce open-source corner implementation boundary study
-        working-directory: evaluation/knowledge-studies/UI01/oss-corners
+        working-directory: evaluation/knowledge-studies/UI04/oss-corners
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           node verify.mjs

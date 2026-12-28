@@ -26,6 +26,13 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [研究计划](references/research/RESEARCH-PROGRAM.md) 与 [品牌产品叙事案例](references/research/BRAND-NARRATIVE-CASE.md)：真实观察、原理、迁移、反例、实验、人工验收。
 - [案例到创作的迁移](references/research/CASE-TO-CRAFT.md)：基于 Vitsœ、Legible London、DEMO 的设计机制，及 [LOW WATER 原创海报与邀请函](evaluation/transfer-studies/low-water/README.md) 的实际渲染与修订，以及 [响应式交互网站](evaluation/transfer-studies/low-water/site/README.md) 的真实 CI 截图和状态验证。它是应用样本，不是 Skill 增益证据。
 
+## 开源能力复用（不重复造轮子）
+
+- [开源能力路由与边界](references/research/OPEN-SOURCE-LEVERAGE.md)：优先既有系统、原生能力与成熟开源实现；分别标记真实代码集成、设计模式参考、待验证候选。开源项目不等于默认皮肤。
+- [Fieldnotes 原创编辑工作台](evaluation/transfer-studies/edition-desk/README.md)：锁定 TanStack Table + 两套开源字体、原生 HTML 语义和现有 CDP 工具；按真实任务完成三轮渲染，75 项实际浏览器检查通过。[桌面实际截图](evaluation/transfer-studies/edition-desk/evidence/v2-desktop-valid.jpg) · [手机真实选稿状态](evaluation/transfer-studies/edition-desk/evidence/v3-mobile-lineup-viewport.jpg)。第一轮视觉缺陷保留以便复盘，修复后截图复核完成。
+- [开源圆角机制边界](evaluation/knowledge-studies/UI04/oss-corners/README.md)：真实安装 figma-squircle 1.1.0，六项边界断言、七条实际输出路径；半高半径限制平滑空间，视觉平滑不能证明严格 G2。保留原有数学实验用于精确曲率连续的任务。
+- 这两项是原创应用与机制验证，不是独立 Skill 增益证据；不因组件成熟或技术测试通过而给出审美质量承诺。
+
 ## 第一性原理研究入口
 
 - [教材最小知识集 v0.1（候选）](references/knowledge-core/README.md)：UI、UX、Motion、Promotion 的共通根层与 20 个知识簇；从公认教材/公开课程提取、按需检索，附来源、机制、适用条件和验证状态。尚未证明集合最小或提升真实设计结果。

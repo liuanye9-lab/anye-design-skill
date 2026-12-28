@@ -44,3 +44,30 @@ The live screenshots confirm visible model positions and control state were diff
 3. Real screenshot review: the overlapping rank labels were visible but the note was remote; signal the current deliberate overlap beside the relevant comparison, including when staging also overlaps. Reduce introductory text and narrow-lane vertical spacing to put the comparable samples closer together without hiding important controls.
 
 The correction has been coded and targeted pure-model and index tests pass. A fresh CI run and corrected visual capture review are required before declaring these particular issues resolved. The original observations remain preserved rather than silently replaced.
+
+### Corrected real-time browser run and visual review
+
+[Run 52259223534](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52259223534) at `55943170beff6dd497a98a43a013b3aad3aec75f` passed all 54 general tests and the extended actual desktop/mobile browser motion checks. [Actual render archive 18035936027](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52259223534/artifacts/18035936027): 11,763,766 bytes; reported SHA-256 `faecc3b9aa2873fc49b785f78522b99b04ce62899c4fb482a95c4c1e70286d06`; initially expires Jan 4, 2027. The [actual log-derived corrected summary](evidence/live/after-summary.json) preserves both viewport measurements, drawing-path data, live capture clock ranges and checked file hashes.
+
+| Actual observed change | Desktop | Narrow 390 × 844 CDP |
+|---|---|---|
+| Start from selected 0.250 s | immediately 0.250 s; then 0.2589 s | immediately 0.250 s; then 0.2597 s |
+| Play button width, reset vs seek | 135 / 135 px | 135 / 135 px |
+| Path at the position jump | lineTo → separate moveTo at x≈257.09; y difference≈28.63 px | lineTo → separate moveTo at x≈95.78; y difference≈21.52 px |
+| Row overlap at equal progress 0.50 | direct yes; staged no | direct yes; staged no |
+| Row overlap at equal progress 0.25 | both yes | both yes |
+| Motion real elapsed, callbacks, p95 interval | 1164.4 ms, 71, 16.7 ms | 1160.2 ms, 71, 16.7 ms |
+| Rank real elapsed, callbacks, p95 interval | 1512.3 ms, 91, 16.7 ms | 1512.4 ms, 91, 16.7 ms |
+
+All three rendered mobile lane controls occupied the region approximately y=519.7–846.4 of the 844px viewport; the three actual knobs and their labels are visible in the corrected mobile capture. Compacting the lab was a narrow-layout choice to make simultaneous comparison more feasible, not a required vertical spacing token.
+
+| Actual JPEG review copies (before → after) | Before | After |
+|---|---|---|
+| Paused desktop | [1440 × 1757](evidence/live/before-desktop-retarget.jpg) | [1440 × 1725](evidence/live/after-desktop-retarget.jpg) |
+| Paused mobile | [390 × 2349](evidence/live/before-mobile-retarget.jpg) | [390 × 2265](evidence/live/after-mobile-retarget.jpg) |
+| Live desktop before actual event | [0.184 s](evidence/live/before-desktop-live-012.jpg) | [0.182 s](evidence/live/after-desktop-live-012.jpg) |
+| Live desktop after actual event | [0.534 s](evidence/live/before-desktop-live-048.jpg) | [0.532 s](evidence/live/after-desktop-live-048.jpg) |
+
+All eight before/after JPEG captures were recovered at their original dimensions, verified against actual runner byte count/SHA-256, and individually opened. The corrected chart no longer visibly connects the two one-sided orange values; open/filled markers clarify the discontinuity. The time readout and play state agree with the captured before/after live positions; the shortened intro, closer narrow lanes and overlap warnings are visible. A counterexample is intentionally left in the teaching specimen: two rank labels/numbers can still overlap in the simultaneous strategy at midpoint. A production design requiring precise reading would need an alternative (static comparison, separate labels, non-overlapping paths, etc.). The observed result at 0.25 also shows staged motion is not automatically better. Do not hide the defect or label this as a polished dashboard.
+
+The callback intervals remained similar before/after; do not claim a speed gain, 60fps display, human followability, or hardware touch/keyboard accessibility proof. Full time-series JSON and original PNGs have finite artifact retention; persistent log-derived summaries and recovered selected captures document the actual measurements and limitations. No independent baseline-generation result or human preference has been collected.

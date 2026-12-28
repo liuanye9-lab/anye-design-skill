@@ -44,4 +44,4 @@
 
 延伸：[Interaction](../foundations/interaction.md)、[3D/技术选择](../co-creation/tech-vocabulary.md)、[产品光线状态实验](../../evaluation/brand-study/quality-study/README.md)。该实验的真实帧率/完整动效审美尚未评估，不能视为 M01–M05 已全部验证。
 
-深入研究：[M01–05 · Temporal Intelligence](studies/M01-05-TEMPORAL-INTELLIGENCE.md)，含原始研究、数学和按需决策、真实控件/实屏证据；真实帧效能、用户理解与跨场景迁移待验。
+深入研究：[M01–05 · Temporal Intelligence](studies/M01-05-TEMPORAL-INTELLIGENCE.md)，含原始研究、数学和按需决策、真实控件/实屏证据；实际经过时间、回调轨迹、播放截图和打断修订已验证；真实呈现帧效能、用户理解与跨场景迁移待验。

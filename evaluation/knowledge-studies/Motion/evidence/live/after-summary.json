@@ -1,0 +1,316 @@
+{
+  "status": "observed actual Chromium behavior after corrected motion study",
+  "scope": "real rAF callback timings and browser Canvas command probe, not presented/display frames, human tracking or taste",
+  "revision": "55943170beff6dd497a98a43a013b3aad3aec75f",
+  "run": 52259223534,
+  "job": 161608721604,
+  "artifact": {
+    "id": 18035936027,
+    "size": 11763766,
+    "sha256": "faecc3b9aa2873fc49b785f78522b99b04ce62899c4fb482a95c4c1e70286d06",
+    "expires": "2027-01-04T08:46:19Z"
+  },
+  "summaries": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1440,
+        1050
+      ],
+      "motionElapsedMs": 1164.3999999999942,
+      "motionCadence": {
+        "callbackCount": 71,
+        "medianIntervalMs": 16.699999999999932,
+        "p95IntervalMs": 16.700000000000045,
+        "maxIntervalMs": 16.799999999999955,
+        "gapsOver50ms": 0
+      },
+      "rankElapsedMs": 1512.2999999999884,
+      "rankCadence": {
+        "callbackCount": 91,
+        "medianIntervalMs": 16.699999999999818,
+        "p95IntervalMs": 16.700000000000273,
+        "maxIntervalMs": 16.799999999999955,
+        "gapsOver50ms": 0
+      },
+      "resumeAtBreakpoint": {
+        "before": 0.25,
+        "immediate": 0.25,
+        "after": 0.25889999999998825,
+        "label": "从当前位置播放"
+      },
+      "controlWidths": [
+        135,
+        135
+      ],
+      "pausedTime": 0.17839999999999417,
+      "scrubbedTime": 0.61,
+      "rankPausedTime": 0.1968000000000041,
+      "beforeKnobs": [
+        0.7916898148148148,
+        0.7916898148148148,
+        0.7916898148148148
+      ],
+      "afterKnobs": [
+        0.8128703703703704,
+        0.8004398148148149,
+        0.9994444444444445
+      ],
+      "crossing": [
+        true,
+        false
+      ],
+      "stagedCrossing": [
+        true,
+        true
+      ],
+      "plotPath": {
+        "segments": 2,
+        "points": 232,
+        "prior": [
+          "lineTo",
+          257.0869565217391,
+          58.877564311521795
+        ],
+        "next": [
+          "moveTo",
+          257.0869565217391,
+          30.25
+        ],
+        "event": {
+          "carry": [
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            },
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            }
+          ],
+          "reset": [
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            },
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            }
+          ],
+          "snap": [
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            },
+            {
+              "t": 0.25,
+              "x": 1
+            }
+          ]
+        }
+      },
+      "laneGeometry": {
+        "from": 489.6875,
+        "to": 738.6875,
+        "span": 249
+      },
+      "liveCapture": [
+        {
+          "filename": "desktop-live-012.png",
+          "requestedThreshold": 0.12,
+          "before": {
+            "time": 0.13199999999999454,
+            "now": 4467.299999999988,
+            "playing": true
+          },
+          "after": {
+            "time": 0.23199999999999454,
+            "now": 4578.700000000012,
+            "playing": true
+          }
+        },
+        {
+          "filename": "desktop-live-026.png",
+          "requestedThreshold": 0.26,
+          "before": {
+            "time": 0.2652999999999938,
+            "now": 4600.899999999994,
+            "playing": true
+          },
+          "after": {
+            "time": 0.3652999999999938,
+            "now": 4712.700000000012,
+            "playing": true
+          }
+        },
+        {
+          "filename": "desktop-live-048.png",
+          "requestedThreshold": 0.48,
+          "before": {
+            "time": 0.48189999999999417,
+            "now": 4817.299999999988,
+            "playing": true
+          },
+          "after": {
+            "time": 0.5818999999999942,
+            "now": 4929.799999999988,
+            "playing": true
+          }
+        },
+        {
+          "filename": "desktop-live-076.png",
+          "requestedThreshold": 0.76,
+          "before": {
+            "time": 0.7651999999999943,
+            "now": 5100.899999999994,
+            "playing": true
+          },
+          "after": {
+            "time": 0.8652999999999939,
+            "now": 5212.600000000006,
+            "playing": true
+          }
+        }
+      ],
+      "reducedSettled": true,
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "name": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "motionElapsedMs": 1160.1999999999825,
+      "motionCadence": {
+        "callbackCount": 71,
+        "medianIntervalMs": 16.699999999999932,
+        "p95IntervalMs": 16.700000000000045,
+        "maxIntervalMs": 16.800000000000068,
+        "gapsOver50ms": 0
+      },
+      "rankElapsedMs": 1512.3999999999942,
+      "rankCadence": {
+        "callbackCount": 91,
+        "medianIntervalMs": 16.699999999999818,
+        "p95IntervalMs": 16.700000000000273,
+        "maxIntervalMs": 16.800000000000182,
+        "gapsOver50ms": 0
+      },
+      "resumeAtBreakpoint": {
+        "before": 0.25,
+        "immediate": 0.25,
+        "after": 0.2597000000000057,
+        "label": "从当前位置播放"
+      },
+      "controlWidths": [
+        135,
+        135
+      ],
+      "pausedTime": 0.17870000000001166,
+      "scrubbedTime": 0.61,
+      "rankPausedTime": 0.19739999999999994,
+      "beforeKnobs": [
+        0.791684144295302,
+        0.791684144295302,
+        0.791684144295302
+      ],
+      "afterKnobs": [
+        0.8128670302013423,
+        0.8004404362416108,
+        0.9994232382550335
+      ],
+      "crossing": [
+        true,
+        false
+      ],
+      "stagedCrossing": [
+        true,
+        true
+      ],
+      "plotPath": {
+        "segments": 2,
+        "points": 232,
+        "prior": [
+          "lineTo",
+          95.78260869565219,
+          47.479411687541216
+        ],
+        "next": [
+          "moveTo",
+          95.78260869565219,
+          25.964285714285722
+        ],
+        "event": {
+          "carry": [
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            },
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            }
+          ],
+          "reset": [
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            },
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            }
+          ],
+          "snap": [
+            {
+              "t": 0.25,
+              "x": 0.8008517265285442
+            },
+            {
+              "t": 0.25,
+              "x": 1
+            }
+          ]
+        }
+      },
+      "laneGeometry": {
+        "from": 519.71875,
+        "to": 846.390625,
+        "span": 326.671875
+      },
+      "liveCapture": [],
+      "reducedSettled": true,
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "evidence/live/after-desktop-retarget.jpg",
+      "sha256": "3d5023bb6c83e93de94ab4bc2858125062e13bacabd181f5d3c4db5e303120b2",
+      "bytes": 278417
+    },
+    {
+      "path": "evidence/live/after-mobile-retarget.jpg",
+      "sha256": "25eae195c1dc9a524dc369421de30c7e24c194d7563a0f71baf8fac905cc647e",
+      "bytes": 203715
+    },
+    {
+      "path": "evidence/live/after-desktop-live-012.jpg",
+      "sha256": "9ef0d3d7ba73ba6633e3825091679db1e8eda506606ba747ab63918d1d37d5d4",
+      "bytes": 164334
+    },
+    {
+      "path": "evidence/live/after-desktop-live-048.jpg",
+      "sha256": "cfb5f58307c8b9e3f6791bcaf73b329acc1089fb13b089ca4f382e8baf50a466",
+      "bytes": 165884
+    }
+  ]
+}

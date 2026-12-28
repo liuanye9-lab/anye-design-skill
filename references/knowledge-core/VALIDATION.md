@@ -19,13 +19,13 @@
 - [曲率、胶囊与间距实验](../../kits/craft-studies/continuous-corners.html) 与 [实际验证](../../evaluation/CRAFT-STUDY.md)：几何构造、光学净距、响应式样本有证据；不证明所有连续圆角、所有基数或所有视觉调整更美。对应 UI02、UI04。
 - [品牌首次对照](../../evaluation/brand-study/README.md) 两份作品都未达人工审美要求；无 Skill 的方案初次被相对偏好，后续讨论另一方案。不得把相对偏好解释为 Skill 已有增益。
 - [主体物与三档亮度修复](../../evaluation/brand-study/quality-study/README.md)：实测主体裁切错误、真实场景素材与真实程序化三维之间的具体取舍与交互状态。对应 UI05、UX04、P02；仅是项目中观察，不是品牌审美的肯定，不是动效实验。
-- 20 个候选知识簇标为 explained（限定范围原始研究、教材讲义、官方案例和独立解释）；不是证明知识集完备或最小。UI01/UI02 静态/模型检查重新通过；[真实浏览器 CI 验证](../../evaluation/knowledge-studies/CI-RENDER-EVIDENCE.md) 已通过三尺寸 CDP 和另两尺寸直接渲染，截图归档已生成，第三次实测的选定截图已取回并打开，发现标题断行/空闲区域瑕疵（第四次 CI 与修复后截图复核通过）；UI03–UI05、UX、Motion、Promotion 的直接浏览器桌面 / 390px iframe 实测已完成（真实帧时间除外）。所有概念的人工迁移仍待验。见 [知识研究入口](README.md)。
+- 20 个候选知识簇标为 explained（限定范围原始研究、教材讲义、官方案例和独立解释）；不是证明知识集完备或最小。UI01/UI02 静态/模型检查重新通过；[真实浏览器 CI 验证](../../evaluation/knowledge-studies/CI-RENDER-EVIDENCE.md) 已通过三尺寸 CDP 和另两尺寸直接渲染，截图归档已生成，第三次实测的选定截图已取回并打开，发现标题断行/空闲区域瑕疵（第四次 CI 与修复后截图复核通过）；UI03–UI05、UX、Motion、Promotion 的直接浏览器桌面 / 390px iframe 实测已完成；Motion 另行完成真实视口、真实回调时间、打断修复与播放中截图的检验（非真实显示帧测量），见下方证据。所有概念的人工迁移仍待验。见 [知识研究入口](README.md)。
 - [UX 状态/任务实验](../../evaluation/knowledge-studies/UX/README.md)：同一业务模型的两种信息组织方式、独立预览、失败恢复和取消的真实本地交互已通过两种宽度的浏览器检查，未进行人工任务比较、真实后台权限或调度验证。
 - UI03 实际读取 7 个字体文件，核对仓库字体哈希、同字号 x-height、字符 advance、基线模型与限定 Arial 回退的候选补偿；这是特定字体的几何证据；另外已执行实际浏览器布局/控件探针，但并非实际阅读速度、无位移或美学效果的证据。见 [研究](studies/UI03-TYPOGRAPHY-OPTICS.md) 和 [实际结果](../../evaluation/knowledge-studies/UI03/evidence/static-results.json)。
 
 - UI04：新的 [曲线与内容槽实验](../../evaluation/knowledge-studies/UI04/README.md)，具体曲线的法向偏移与同形缩小存在数值差异；实际 Edge 交互和全页截图已核实。
 - UI05：新的 [量值编码与裁剪实验](../../evaluation/knowledge-studies/UI05/README.md)，数学面积比及真实旧容器测量数据反推裁剪，实际 Edge 交互与全页截图；不能推导人类估计值或美学改进。
-- 新 [直接浏览器验证工具](../../evaluation/knowledge-studies/verify-direct.mjs) 解决本轮 CDP Page.enable 超时障碍，仅覆盖定向 DOM 交互和截图。早期本地一般 CDP E2E 审计失败；随后独立 GitHub CI 的 53/53 全部测试（含实际浏览器）通过。此证据只覆盖相应测试，不是整个设计质量/可访问性审计。
+- 新 [直接浏览器验证工具](../../evaluation/knowledge-studies/verify-direct.mjs) 解决本轮 CDP Page.enable 超时障碍，仅覆盖定向 DOM 交互和截图。早期本地一般 CDP E2E 审计失败；随后 GitHub CI 的 54/54 全部测试（含实际浏览器）通过。此证据只覆盖相应测试，不是整个设计质量/可访问性审计。
 
 ## 最小实验计划（四个分支均有原始教具；真人试验与迁移待验）
 
@@ -52,3 +52,5 @@
 相关：[来源台账](SOURCES.md)、[Skill 增益研究](../research/SKILL-LEVERAGE.md)、[Benchmark](../../evaluation/BENCHMARK.md)。
 
 - [新 held-out 对照包](../../evaluation/held-out/README.md)：冻结两类任务、同源原创场景图与预算条件，实际初始化 12 个待生成作品、12 个配对，绝对质量与相对偏好分离。尚无独立新作品及真人判断，资格检查明确 not-ready。
+
+- [Motion 实际前后证据](../../evaluation/knowledge-studies/Motion/README.md)：真实续播缺陷（回零）、数学路径在浮点采样时错误连线的风险及实际图表遮挡，实际修订和浏览器回归通过；回调间隔稳定并不表示真实帧呈现或使用者理解，0.25 处两种排序编排均实际发生遮挡。

@@ -383,7 +383,7 @@
       ],
       "status": "explained",
       "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
-      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. True viewport elapsed rAF callbacks, actual playback surface captures and corrected resume/plot regression; display-presented frames, human smoothness/understanding and transfer not established."
     },
     {
       "id": "M02",
@@ -413,7 +413,7 @@
       ],
       "status": "explained",
       "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
-      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. True viewport elapsed rAF callbacks, actual playback surface captures and corrected resume/plot regression; display-presented frames, human smoothness/understanding and transfer not established."
     },
     {
       "id": "M03",
@@ -442,7 +442,7 @@
       ],
       "status": "explained",
       "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
-      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. True viewport elapsed rAF callbacks, actual playback surface captures and corrected resume/plot regression; display-presented frames, human smoothness/understanding and transfer not established."
     },
     {
       "id": "M04",
@@ -471,7 +471,7 @@
       ],
       "status": "explained",
       "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
-      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. True viewport elapsed rAF callbacks, actual playback surface captures and corrected resume/plot regression; display-presented frames, human smoothness/understanding and transfer not established."
     },
     {
       "id": "M05",
@@ -502,7 +502,7 @@
       ],
       "status": "explained",
       "study": "studies/M01-05-TEMPORAL-INTELLIGENCE.md",
-      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. Actual playback smoothness/fps, participants and transfer not established."
+      "evidence": "Actual source excerpts (Lasseter, Heer/Robertson, Apple WWDC/HIG, W3C/MDN); original analytic model, desktop/390px direct DOM range and state controls, rank identity, reduced-motion, full screenshots. True viewport elapsed rAF callbacks, actual playback surface captures and corrected resume/plot regression; display-presented frames, human smoothness/understanding and transfer not established."
     },
     {
       "id": "P01",

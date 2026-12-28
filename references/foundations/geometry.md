@@ -12,6 +12,10 @@ For a parametric planar curve B(t), κ = det(B′, B″)/|B′|³ where B′ is 
 
 Use two mirrored cubics for a quarter turn. In normalized coordinates with the outer vertex at (0,0), P0=(0,1), P1=(0,0.68), P2=(0,0.44), P3=(0.22,0.22). The second segment is the reverse reflected across x=y: P0=(0.22,0.22), P1=(0.44,0), P2=(0.68,0), P3=(1,0). At the straight endpoint, first three control points are collinear, providing zero curvature. By reflection and the midpoint condition P2.y=2×P3.y, the midpoint tangent agrees; symmetry supplies matching signed curvature in the original consistent path orientation. This is an original illustrative construction, not an Apple path or a constant-normal offset. 0.68 and 0.22 are chosen design parameters, not measured Apple parameters. The extent e is distance from the vertex at which the corner starts, not a circle radius. The straight-to-curve and internal join properties are independently tested in the included [module](../../scripts/lib/continuous-corner.mjs). Inspect [the curve specimen](../../kits/craft-studies/continuous-corners.html).
 
+### Open-source implementation route (verified boundary)
+
+Prefer native or existing implementations where suitable. For SVG/clip-path shapes, [figma-squircle 1.1.0](https://github.com/phamfoo/figma-squircle) is an MIT-licensed option; our [actual package boundary experiment](../../evaluation/knowledge-studies/UI01/oss-corners/README.md) found that default smoothing becomes identical to a circular cap when the nominal radius exhausts the half-height budget. Its preserve-smoothing mode changes that shape, but one-sided cubic/arc curvature comparisons show approximate, not exact, G2 at sampled joins. Use the existing library for appropriate visual approximation; retain the analytic reference above for strict continuity. The two methods solve different problems. Do not apply circular capsule clearance formulas to a noncircular alternative without testing its actual contour.
+
 ## 2. Shape relationships: family, role, offset and hierarchy
 
 A shape system defines more than radius tokens:

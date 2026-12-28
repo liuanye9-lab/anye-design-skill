@@ -47,6 +47,12 @@ try{
   check(`${name}: keyboard selection`,await text(page,'selected-words'),'4,050');
   check(`${name}: valid save enabled`,await page.evalJS(`!document.querySelector('#save').disabled`),true);
   await page.screenshot(join(out,`${name}-valid.png`),{fullPage:true});
+  if(name==='mobile'){
+    await click(page,'.mobile-summary a');
+    await page.evalJS('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+    check('mobile: review link exposes entire save action above fixed summary',await page.evalJS(`(()=>{const s=document.querySelector('#save').getBoundingClientRect(),m=document.querySelector('.mobile-summary').getBoundingClientRect();return s.top>=0&&s.bottom<=m.top})()`),true);
+    await page.screenshot(join(out,'mobile-lineup-viewport.png'));
+  }
   await click(page,'#save');
   check(`${name}: saved locally`,await text(page,'save-status'),'Saved locally');
   await page.navigate(target);

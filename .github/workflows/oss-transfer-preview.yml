@@ -6,7 +6,13 @@ on:
       - design-harness-v2-preview
     paths:
       - '.github/workflows/oss-transfer-preview.yml'
-      - 'evaluation/transfer-studies/edition-desk/**'
+      - 'evaluation/transfer-studies/edition-desk/index.html'
+      - 'evaluation/transfer-studies/edition-desk/style.css'
+      - 'evaluation/transfer-studies/edition-desk/app.js'
+      - 'evaluation/transfer-studies/edition-desk/verify.mjs'
+      - 'evaluation/transfer-studies/edition-desk/package*.json'
+      - 'evaluation/knowledge-studies/UI01/oss-corners/verify.mjs'
+      - 'evaluation/knowledge-studies/UI01/oss-corners/package*.json'
       - 'scripts/lib/cdp.mjs'
   workflow_dispatch:
 
@@ -33,6 +39,12 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm ls --depth=0
           test -f node_modules/@tanstack/table-core/build/umd/index.production.js
+      - name: Reproduce open-source corner implementation boundary study
+        working-directory: evaluation/knowledge-studies/UI01/oss-corners
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node verify.mjs
+          git diff --exit-code -- results.json specimens.svg
       - name: Browser and genuine interaction verification
         shell: bash
         run: |
@@ -52,7 +64,7 @@ jobs:
           test -d "$dir" || exit 0
           if ! command -v magick && ! command -v convert; then sudo apt-get update && sudo apt-get install --yes --no-install-recommends imagemagick; fi
           conv="$(command -v magick || command -v convert)"
-          for name in desktop-initial desktop-valid mobile-viewport mobile-valid; do
+          for name in desktop-initial desktop-valid mobile-viewport mobile-valid mobile-lineup-viewport; do
             test -f "$dir/$name.png" || continue
             "$conv" "$dir/$name.png" -strip -sampling-factor 4:4:4 -quality 84 "$dir/$name.jpg"
             printf 'ANYE_CAPTURE_BEGIN %s %s\n' "$name" "$(sha256sum "$dir/$name.jpg" | cut -d' ' -f1)"

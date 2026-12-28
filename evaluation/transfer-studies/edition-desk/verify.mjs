@@ -21,6 +21,8 @@ try{
   await page.evalJS(`(()=>{try{localStorage.removeItem('fieldnotes-edition04-v1')}catch{};})()`);await page.navigate(target);
   check(`${name}: runtime loaded`,await page.evalJS(`document.documentElement.dataset.ready==='true'&&typeof TableCore.createTable==='function'`),true);
   check(`${name}: no overflow`,await page.evalJS('document.documentElement.scrollWidth<=innerWidth'),true);
+  check(`${name}: expanded checkbox hit area`,await page.evalJS(`Array.from(document.querySelectorAll('td.check-cell label')).every(el=>{const r=el.getBoundingClientRect();return r.width>=24&&r.height>=44})`),true);
+  if(name==='mobile')check('mobile: lineup aligns to inventory edges',await page.evalJS(`(()=>{const a=document.querySelector('.inventory').getBoundingClientRect(),b=document.querySelector('.lineup').getBoundingClientRect();return Math.abs(a.left-b.left)<1&&Math.abs(a.right-b.right)<1})()`),true);
   check(`${name}: exactly loaded declared typography`,await page.evalJS(`Array.from(document.fonts).filter(f=>f.status==='loaded').length`),4);
   check(`${name}: initial allocation`,await text(page,'selected-words'),'3,180');
   check(`${name}: initial count`,await text(page,'selection-count'),'2 / 3');

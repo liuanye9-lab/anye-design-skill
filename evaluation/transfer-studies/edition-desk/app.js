@@ -84,7 +84,7 @@
     document.querySelector('.meter').setAttribute('aria-valuetext',`${fmt(sum)} of 5,000 words${left<0?', over allocation':''}`);
     document.querySelector('.budget').classList.toggle('over',left<0);
     $('budget-status').textContent=left>=0?`${fmt(left)} words available`:`${fmt(-left)} words over allocation`;
-    $('selected-stories').innerHTML=selected.map((s,i)=>`<li><span class="index">${String(i+1).padStart(2,'0')}</span><div><p class="name">${esc(s.title)}</p><p class="length">${fmt(s.words)} words · ${esc(s.section)}</p></div><button type="button" data-remove="${s.id}" class="remove" aria-label="Remove ${esc(s.title)}">×</button></li>`).join('')+(count<3?`<li class="slot">${3-count===1?'1 story':' '+(3-count)+' stories'} still to choose</li>`:'');
+    $('selected-stories').innerHTML=selected.map((s,i)=>`<li><span class="index">${String(i+1).padStart(2,'0')}</span><div><p class="name">${esc(s.title)}</p><p class="length">${fmt(s.words)} words · ${esc(s.section)}</p></div><button type="button" data-remove="${s.id}" class="remove" aria-label="Remove ${esc(s.title)}">×</button></li>`).join('');
     const message=count>3?`Remove ${count-3} ${count-3===1?'story':'stories'} to make a three-story lineup.`:left<0?`Choose shorter stories to stay within the allocation.`:count<3?`Choose ${3-count} more ${3-count===1?'story':'stories'} to complete the lineup.`:'Three ready stories within the word allocation.';
     $('validation').textContent=message;$('validation').classList.toggle('error',count>3||left<0);
     $('save').disabled=!valid;

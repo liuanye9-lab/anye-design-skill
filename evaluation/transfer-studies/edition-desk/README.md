@@ -25,7 +25,11 @@ From the repository root with Chrome available:
 node evaluation/transfer-studies/edition-desk/verify.mjs
 ```
 
-The verifier uses the existing project's CDP engine instead of building another browser-testing tool. It tests actual row identity, filtered selections, sort, invalid/valid budget, keyboard, persistence, responsive overflow, font loading and screenshots. Render evidence pending actual CI. Initial local npm installation succeeded and syntax was checked, but the Windows browser process exited before CDP; the attempted local browser run is not counted as a pass.
+The verifier uses the existing project's CDP engine instead of building another browser-testing tool. It tests actual row identity, filtered selections, sort, invalid/valid budget, keyboard, persistence, responsive overflow, font loading and screenshots. Initial local npm installation succeeded and syntax was checked, but the Windows browser process exited before CDP; the attempted local browser run is not counted as a pass.
+
+### First real browser iteration, retained findings
+
+[Run 52309624454](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52309624454) at `d21a872b2fed026d4a3e0989dc66a7686f66a45b`: the three locked dependencies actually installed on the runner; **70 authored browser assertions passed** at 1440×1000, 820×1000, 390×844. The coordinator reviewed initial desktop, ready/sorted/selected desktop, mobile viewport and valid mobile full-page captures. The comparison inventory and selection survived sorting/filtering and reloaded local state, while the mobile fixed allocation strip kept selection/budget visible. The review found a one-word deck wrap on desktop, unnecessary repeated remaining-story message, and a narrow mobile lineup panel that failed to align with inventory. These are concrete visual/craft defects despite the functional pass. Second pass shortens the text, eliminates duplication, expands the touchable label, and aligns the mobile lineup; new geometry assertions are added. No independent rating is implied.
 
 ## Quality boundary
 

@@ -62,7 +62,7 @@
       ],
       "status": "explained",
       "study": "studies/UI01-VISUAL-HIERARCHY.md",
-      "evidence": "Selected MIT lecture, visual-search model and figure-ground research passages, official product/specification and notification examples. Original runnable lab and balanced model checks implemented; real render and human transfer pending."
+      "evidence": "Selected MIT lecture, visual-search model and figure-ground research passages, official product/specification and notification examples. Original runnable lab, balanced model checks and actual three-viewport browser verification; actual captured render reviewed by coordinator. Human observation and transfer pending."
     },
     {
       "id": "UI02",
@@ -90,7 +90,7 @@
       ],
       "status": "explained",
       "study": "studies/UI02-SPATIAL-GROUPING.md",
-      "evidence": "Selected MIT lecture/primary research excerpts and official resource examples; runnable experiment implemented; static check passed; real render unavailable and human transfer pending."
+      "evidence": "Selected MIT lecture/primary research excerpts and official resource examples; runnable experiment implemented and actual three-viewport browser verification passed; reviewed actual captured render. Human observation and transfer pending."
     },
     {
       "id": "UI03",

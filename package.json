@@ -1,7 +1,7 @@
 {
   "name": "anye-design-skill",
   "version": "2.0.0-rc.1",
-  "description": "Intent-led UI, UX and motion Design Harness with visual knowledge, design evidence contracts, blind benchmarks and zero-dependency browser audit.",
+  "description": "Design intelligence for UI, UX, motion and promotion: source-led principles, creative judgment, optional coaching, visual evidence and blinded transfer evaluation.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -26,7 +26,8 @@
     "benchmark:kit": "node scripts/anye-audit.mjs kits/apple-precision/showcase.html --stress --out .anye-audit/kit",
     "session": "node scripts/anye-session.mjs",
     "benchmark:plan": "node scripts/anye-benchmark.mjs init",
-    "benchmark:report": "node scripts/anye-benchmark.mjs report"
+    "benchmark:report": "node scripts/anye-benchmark.mjs report",
+    "benchmark:qualify": "node scripts/anye-qualification.mjs"
   },
   "keywords": [
     "design-system",

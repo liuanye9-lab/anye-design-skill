@@ -27,3 +27,13 @@ The second command requires Node 22+ and an installed Chrome/Chromium/Edge binar
 Start the 6-trial task on the lab page, optionally export the observation JSON locally after completion. Judge unannotated specimens first; inspect measured layout rectangles afterwards. Compare compact and relaxed inventory modes for the actual task (find all negative differences). Ask whether the added common region changes perceived rows/columns. If the primary hypothesis fails, record the competing cue and the scene instead of inventing a universal ratio.
 
 No record should be added to the evidence directory unless obtained from a real tester and they agree to publish it. A small pilot informs further study, not a statistical claim. The visual layout is a teaching experiment and not a reference-quality commercial site.
+
+## Recovery note (2026-12-28)
+
+The previous Windows execution directly rendered desktop and 390px iframe versions and exercised the planned synthetic controls; its final evidence upload was interrupted. No recovered screenshot or JSON is claimed for that run. The current workspace reran static tests successfully and reimplemented the direct verifier entry:
+
+```sh
+node evaluation/knowledge-studies/verify-direct.mjs UI02
+```
+
+The current Linux Chromium wrapper failed with exit 127 (missing executable), so new real-browser evidence remains pending. The UI01 geometry check allows a 0.05px subpixel tolerance, while text, IDs and fonts remain strict. This is not human evidence.

@@ -30,3 +30,13 @@ The second command uses Node 22+ and the existing Chrome/Chromium/Edge CDP harne
 4. Independent held-out application: create an original brand story / specification comparison and a task-focused professional dashboard, then evaluate whether this knowledge helps against the same-model no-skill baseline using identical briefs and assets. Do not conflate attention, task completion, brand preference, and conversion.
 
 Any observed performance result remains scoped to its task, device, visual cues, and participant sample. The fixture is instructional.
+
+## Recovery note (2026-12-28)
+
+The previous Windows execution directly rendered desktop and 390px iframe versions and exercised the planned synthetic controls; its final evidence upload was interrupted. No recovered screenshot or JSON is claimed for that run. The current workspace reran static tests successfully and reimplemented the direct verifier entry:
+
+```sh
+node evaluation/knowledge-studies/verify-direct.mjs UI01
+```
+
+The current Linux Chromium wrapper failed with exit 127 (missing executable), so new real-browser evidence remains pending. The UI01 geometry check allows a 0.05px subpixel tolerance, while text, IDs and fonts remain strict. This is not human evidence.

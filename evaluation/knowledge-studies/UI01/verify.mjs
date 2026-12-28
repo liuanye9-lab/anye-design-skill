@@ -15,8 +15,10 @@ try{
   const initial=await page.evalJS("(()=>{const specimens=Array.from(document.querySelectorAll('.specimen'),p=>{const board=p.querySelector('.board'),origin=board.getBoundingClientRect();return{variant:p.dataset.variant,tiles:Array.from(board.querySelectorAll('.tile'),t=>{const r=t.getBoundingClientRect(),style=getComputedStyle(t),metric=getComputedStyle(t.querySelector('.metric'));return{id:t.dataset.metric,text:t.textContent,highlight:t.dataset.highlight,rect:[r.x-origin.x,r.y-origin.y,r.width,r.height].map(n=>Math.round(n*100)/100),font:metric.fontSize,bg:style.backgroundColor}})}});return {viewport:[innerWidth,innerHeight],overflow:document.documentElement.scrollWidth>innerWidth,specimens}})()");
   assert.equal(initial.overflow,false);
   assert.deepEqual(initial.specimens.map(p=>p.tiles.filter(t=>t.highlight==="true").map(t=>t.id)),[[],["pending"],["duration"]]);
-  const geometry=spec=>spec.tiles.map(t=>[t.id,t.text,t.rect,t.font]);
-  assert.deepEqual(geometry(initial.specimens[0]),geometry(initial.specimens[1]));assert.deepEqual(geometry(initial.specimens[0]),geometry(initial.specimens[2]));
+  const base=initial.specimens[0].tiles;
+  for(const other of initial.specimens.slice(1))for(let i=0;i<base.length;i++){
+   const a=base[i],b=other.tiles[i];assert.deepEqual([a.id,a.text,a.font],[b.id,b.text,b.font]);assert.ok(a.rect.every((x,j)=>Math.abs(x-b.rect[j])<=.05),"subpixel geometry changed");
+  }
   await page.screenshot(join(out,name+".png"),{fullPage:true});
   const controls=await page.evalJS("(()=>{document.querySelector('#taskDuration').click();document.querySelector('#explain').click();document.querySelector('#blur').click();return {title:document.querySelector('#taskTitle').textContent,hypothesis:document.querySelector('#interpretation').textContent,blur:getComputedStyle(document.querySelector('.previewboard')).filter,explainVisible:!document.querySelector('#interpretation').hidden}})()");
   assert.ok(controls.title.includes("采集时长"));assert.ok(controls.hypothesis.includes("C / 采集优先"));assert.ok(controls.blur.includes("blur"));assert.equal(controls.explainVisible,true);

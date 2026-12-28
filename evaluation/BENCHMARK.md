@@ -27,3 +27,12 @@ Suggested release hypothesis (not measured): v2.1 wins more completed blind comp
 ## 2.1 craft-specific observation
 
 Require each comparison to include actual priority map/whole-scene observation, real size typography and spacing, shape/material details (when relevant), real motion or equivalent motion evidence for applicable scenes, and an explanation of tradeoffs. Judge the original artifact instead of a documentation count. If comparing two alternatives for a single prototype, call it an art-direction comparison, not a blind skill benchmark. Include at least one scene not used in writing these principles for generalization. Compare with actual human visual preferences independently of engineering scores, with no claim of "top-tier" before validation.
+
+
+## Candidate v2.2-dis: absolute craft and held-out transfer
+
+Use the separate [frozen transfer packet](held-out/README.md) and `--variants baseline,v2.1,v2.2-dis`. The historical suite remains unchanged. The user may prefer one artifact relatively and reject both absolutely. Record absoluteCraft.left/right as accepted/rejected with absoluteNote explaining a concrete visible or behavioral reason. Do not derive acceptance from relative preference.
+
+The run metrics include declared unique clean context, common brief/assets/tools hashes, model/version, pinned variant revision, fixed budget, measured elapsed time, actual runnable artifact and task evidence paths, distinct desktop/narrow image paths, and applicable state/motion evidence (or not-applicable). Engineering and UX are pass/fail; pending is not pass. Reviewers see the anonymous artifacts, not private variant identities.
+
+`node scripts/anye-qualification.mjs --dir .anye-held-out --candidate v2.2-dis` checks these records and artifact-file presence, human absolute acceptance and relative comparison separately. A completed comparison is not a release; even the result eligible-for-human-release-review still requires inspection of actual evidence and human judgment. File presence and declarations cannot establish authentic screenshots, context isolation or actual human observations. Small exploratory samples cannot prove general effects.

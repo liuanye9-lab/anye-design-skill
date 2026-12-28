@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-28",
+  "plan": {
+    "tasks": 2,
+    "runsPerTask": 2,
+    "variants": [
+      "baseline",
+      "v2.1",
+      "v2.2-dis"
+    ],
+    "artifacts": 12,
+    "pairs": 12,
+    "candidatePairs": 8
+  },
+  "observed": {
+    "completed": 0,
+    "pending": 12,
+    "invalid": 0,
+    "qualification": "not-ready",
+    "testCount": 41,
+    "passingTests": 41
+  },
+  "scope": "Real CLI planning and non-browser tests only. No independent outputs, human observations, or new visual evidence. UI01/UI02 direct rerun blocked by missing Chromium binary."
+}

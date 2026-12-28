@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id":"sill-architectural-brand",
+      "title":"SILL architectural concept",
+      "brief":"Use the exact text of evaluation/held-out/sill/brief.md, with the asset specified in its manifest. Deliver the runnable brand experience and functioning configurator, without previous prototypes or evaluation context."
+    },
+    {
+      "id":"studio-inspection",
+      "title":"Shared fabrication studio — exception handoff",
+      "brief":"Design an original mobile-and-desktop workspace for a fictional fabrication studio shift handoff. Use these example records: laser cutter L-07 inspection pending, 14:20, protective cover reported misaligned, do not operate; print station P-02 inspection complete; ventilation V-03 maintenance due tomorrow; kiln K-01 available. The operator identifies the unavailable asset, inspects its evidence and assigns the pending inspection to a simulated technician, Sun or Lin, then sees the actual local assignment state. No actual equipment operation, maintenance, or safety advice; fictional record-management states only. If a simulated assignment fails, preserve the selection and allow recovery. Support 390px and desktop; include actual initial, assigned and recovery evidence, no real backend. Goal is accurate handoff and context retention, not a prescribed visual style."
+    }
+  ]
+}

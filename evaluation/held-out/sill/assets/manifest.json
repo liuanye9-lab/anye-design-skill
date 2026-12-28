@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "sill-hero.jpg",
+      "sha256": "9b828dacf03f1c1b1e8686cff8f99a07267159d0f6e9246fd815114ef12c6bba",
+      "bytes": 609537,
+      "width": 1536,
+      "height": 1024,
+      "provenance": "Original generated fictional concept photograph (regenerated in a new environment on 2026-12-28 after prior local file was inaccessible); JPEG quality 94. Not real product evidence."
+    }
+  ]
+}

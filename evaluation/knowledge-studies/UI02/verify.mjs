@@ -20,6 +20,22 @@ try{
   assert.deepEqual(check.metrics.map(m=>m.outside),[[16,16],[28,28],[4,4]]);
   assert.deepEqual(check.metrics.map(m=>m.total),[80,80,80]);
   assert.equal(new Set(check.metrics.map(m=>m.contentHeight)).size,1);
+  // Regression for the orphaned Chinese heading glyph seen in actual 390px screenshots.
+  // This is intentionally scoped to these plain-text study headings; not a global typography scoring formula.
+  const headingLines=await page.evalJS(`Array.from(document.querySelectorAll('.sec-head h2'),h=>{
+    const node=h.firstChild, lines=new Map(), range=document.createRange();
+    for(let i=0;i<node.textContent.length;i++){
+      range.setStart(node,i);range.setEnd(node,i+1);
+      const r=range.getBoundingClientRect(),key=Math.round(r.top);
+      lines.set(key,(lines.get(key)||'')+node.textContent[i]);
+    }
+    return Array.from(lines.values());
+  })`);
+  for(const lines of headingLines)assert.ok(lines.length<2||lines.every(line=>line.trim().length>1),"Heading has a one-glyph line: "+JSON.stringify(lines));
+  if(name==="mobile"){
+    const idleHeight=await page.evalJS("document.querySelector('.testspace').getBoundingClientRect().height");
+    assert.ok(idleHeight<150,"Idle state still reserves an unused trial area");
+  }
   await page.screenshot(join(out,name+".png"),{fullPage:true});
   const interaction=await page.evalJS("(()=>{const positions=()=>Array.from(document.querySelectorAll('.dot'),d=>{const r=d.getBoundingClientRect();return [r.x,r.y,r.width,r.height]});const before=positions();document.querySelector('#rulers').click();let measured=lab.metrics();const rulers=[...document.querySelectorAll('.ruler')].filter(r=>getComputedStyle(r).display!=='none').length;document.querySelector('#region').click();const after=positions();const common=document.querySelector('#cueView').classList.contains('region-on');const relaxed=lab.density('open');const compact=lab.density('compact');return {before,after,common,relaxed,compact,measured,rulers}})()");
   assert.equal(interaction.rulers,15);
@@ -37,9 +53,9 @@ try{
   const restart=await page.evalJS("(()=>{document.querySelector('#start').click();return lab.getState()})()");
   assert.equal(restart.active,true);assert.equal(restart.answers.length,0);
   const errors=page.getErrors();assert.deepEqual(errors,{consoleErrors:[],pageExceptions:[]});
-  results.push({name,check,measurement:{measured:interaction.measured,visibleRulers:interaction.rulers},unchangedDotGeometry:true,commonRegionEnabled:interaction.common,density:{compact:interaction.compact,relaxed:interaction.relaxed},pilot:{trials:6,conditions:"two per condition",completed:true,restart:true,source:"synthetic click-path test, not a human result"},errors});
+  results.push({name,check,headingLines,measurement:{measured:interaction.measured,visibleRulers:interaction.rulers},unchangedDotGeometry:true,commonRegionEnabled:interaction.common,density:{compact:interaction.compact,relaxed:interaction.relaxed},pilot:{trials:6,conditions:"two per condition",completed:true,restart:true,source:"synthetic click-path test, not a human result"},errors});
   await page.close();
  }
  writeFileSync(join(out,"results.json"),JSON.stringify({date:new Date().toISOString(),result:"rendered and interaction verified; no human observation collected",results},null,2)+"\n");
- console.log(JSON.stringify(results.map(r=>({name:r.name,viewport:r.check.viewport,metrics:r.check.metrics,density:r.density,pilot:r.pilot})),null,2))
+ console.log(JSON.stringify(results.map(r=>({name:r.name,viewport:r.check.viewport,headingLines:r.headingLines,metrics:r.check.metrics,density:r.density,pilot:r.pilot})),null,2))
 }finally{await browser.close()}

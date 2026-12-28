@@ -20,7 +20,7 @@ h1{font-size:clamp(45px,5.3vw,78px);line-height:1.08;letter-spacing:-.055em;font
 .lead{font-size:17px;line-height:1.8;color:var(--muted);max-width:440px}
 section{border-top:1px solid var(--rule);padding:30px 0 38px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}
-h2{font-weight:650;font-size:28px;line-height:1.25;letter-spacing:-.025em}
+h2{text-wrap:balance;font-weight:650;font-size:28px;line-height:1.25;letter-spacing:-.025em}
 .note{font-size:13px;color:var(--muted);max-width:68ch;margin-top:8px}
 .controls{display:flex;flex-wrap:wrap;gap:6px}
 .btn{background:transparent;border:1px solid #8d9a8f;min-height:43px;border-radius:5px;padding:8px 15px;font-size:13px;font-weight:600;line-height:1.35}
@@ -71,6 +71,7 @@ a{color:#315b48;text-underline-offset:3px}
 @media(max-width:1100px){main{padding:24px 32px 52px}.hero{gap:28px}.comparison{gap:10px}.specimen{padding:13px}.tile{padding:10px;min-height:99px}.metric{font-size:26px}}
 @media(max-width:850px){main{padding:20px 22px 48px}.hero{display:block;padding:40px 0 32px}.lead{margin-top:20px;font-size:15px}.comparison{grid-template-columns:1fr}.specimen{padding:18px}.tile{min-height:110px;padding:13px}.metric{font-size:32px}.labgrid{grid-template-columns:1fr}.sec-head{align-items:start;flex-wrap:wrap}.after{flex-wrap:wrap}.taskbar{align-items:start}}
 @media(max-width:380px){main{padding-inline:15px}h1{font-size:44px}.specimen,.pilot{padding:14px}#trialBoard .tile{padding:12px;min-height:110px}#trialBoard .metric{font-size:28px}.metric{font-size:28px}}
+@media(max-width:730px){.pilot:has(#idle:not([hidden])){min-height:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>

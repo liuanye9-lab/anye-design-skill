@@ -47,4 +47,4 @@ Given the two final images, first say in your own words what they communicate. O
 
 ## Responsive web transfer
 
-A [runnable original website](site/index.html) extends the same identity across an exhibition landing area and an interactive programme; [design and verification notes](site/README.md). It is a self-authored transfer specimen, not part of the blinded trial. Actual browser/visual verification is pending.
+A [runnable original website](site/index.html) extends the same identity across an exhibition landing area and an interactive programme; [design and verification notes](site/README.md). It is a self-authored transfer specimen, not part of the blinded trial. Actual true-viewport browser tests and coordinator visual review of three retrieved captures passed for the inspected interactions and layout; see linked notes for the failed earlier iteration, exact screenshot links and remaining critique. No human aesthetic judgment or Skill comparative advantage is implied.

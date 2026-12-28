@@ -23,3 +23,25 @@ The separate direct browser verifier also ran at 1440 × 963 desktop and 390 × 
 ## What this establishes and what it does not
 
 The earlier local browser failure no longer blocks **actual rendering and interactive control checks**. The completed CI job and artifact metadata are observed live evidence. Its image files need to be retrieved and inspected at their actual sizes (including non-first-fold content and Chinese text) before making aesthetic/formatting claims. Those files do not prove visual superiority, usability with people, causal Skill gain or approval for publication. The CI workflow is read-only, preview-branch scoped; it does not merge main or deploy a public site.
+
+## Third actual CI iteration, retrieved and visually inspected (2026-12-28)
+
+[Run 52255489495](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52255489495) at `8e872379b1cc5dbae5987d4a56cc46bf710f9562` succeeded, including 53/53 actual tests, both lab CDP and direct verifiers, and the original [LOW WATER website](../transfer-studies/low-water/site/README.md) true desktop, tablet and mobile interaction checks. [Actual full PNG archive 18034790046](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52255489495/artifacts/18034790046), 9,387,833 bytes; GitHub archive SHA-256 `8bd3c23ecf2ff6c34afca2a1a4f8893cc1b87dab98230b9b057a19a089420139`, initial expiration 2027-01-04 UTC.
+
+The exact seven JPEG review copies below were recovered from the real Actions log transport. Every file's bytes and SHA-256 matched the runner's recorded byte count and digest. JPEG encoding preserved original dimensions and composition (not pixel-identical to source PNG); original PNGs remain in the CI artifact. All seven JPEGs were opened and reviewed by the coordinator; there were no independent participant judgments.
+
+| Actual capture | Dimensions | SHA-256 |
+|---|---:|---|
+| [UI01 desktop](UI01/evidence/ci-desktop.jpg) | 1440 × 1749 | `5ba3d89fceee3f00537598f00556622f6b0ff91d88d73e3589f0f51a374238e4` |
+| [UI01 mobile before revision](UI01/evidence/ci-mobile-before.jpg) | 390 × 3168 | `bb970d163129b282ab6528c038eaa90f298163190c2f5bce54e9cf46688b9a39` |
+| [UI02 desktop](UI02/evidence/ci-desktop.jpg) | 1440 × 2166 | `c70c8fc89df71cb88097c6db66a6c31d0e721780e667ffccddb4ab2e5e3ad296` |
+| [UI02 mobile before revision](UI02/evidence/ci-mobile-before.jpg) | 390 × 3625 | `1b5d4e32805d4838205a016cc7f17944c83d715bb8944e5550705d2e0d6f95e2` |
+| [LOW WATER desktop](../transfer-studies/low-water/evidence/site/ci-desktop-full.jpg) | 1440 × 2108 | `1c6aca93f99b0d794e2f75b9b6fa3f71a0f7fbfef18ee9ac6acffc839a09ee0c` |
+| [LOW WATER mobile](../transfer-studies/low-water/evidence/site/ci-mobile-full.jpg) | 390 × 2358 | `20a31bc4197abceeeeb7ffdff94885291fc2dddb089508f27a9bb668131ba975` |
+| [LOW WATER mobile programme state](../transfer-studies/low-water/evidence/site/ci-mobile-programme.jpg) | 390 × 844 | `fe6462b2c953dc870edb868e852982a1631bb4a5c950f079019a73307bf6102f` |
+
+### Observed defect despite 53/53 technical tests
+
+The Chinese glyphs were visible in the UI01 and UI02 actual captures; desktop specimen comparisons were aligned and visually distinct, and the tested narrow layouts had no apparent clipping. Nevertheless, two section headings on mobile broke with a one-glyph tail (UI01 “务”, UI02 “构”). The initial before-start experiment panels also reserved excessive blank vertical space in the narrow layout. Real screenshot review found these after automated overflow/interaction checks had passed. Both pages now implement balanced heading wrapping and collapse the reserved minimum height in the narrow idle state only, keeping active trials stable. Added browser regressions for the actual line boxes of these plain-text section headings and the specific idle-state geometry. **The updated CSS and regression checks require a fresh CI run and visual inspection**; the above captures are deliberately retained before the correction. Balance is a tool for appropriate short headings, not a universal typography rule; if semantic phrase boundaries or rhythm require a different wrap, edit the copy or composition.
+
+LOW WATER website captures show the complete small human subject in the actual mobile and desktop crops, a readable initial programme list and correct active/expanded mobile state. The subject is intentionally small to convey scale. The offset mark, large quiet areas and single image need separate human evaluation of recognition, intentionality and interest. Static screenshots do not establish the quality of transition timing, accessibility, or visitor comprehension.

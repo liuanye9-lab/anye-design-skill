@@ -19,6 +19,22 @@ try{
   for(const other of initial.specimens.slice(1))for(let i=0;i<base.length;i++){
    const a=base[i],b=other.tiles[i];assert.deepEqual([a.id,a.text,a.font],[b.id,b.text,b.font]);assert.ok(a.rect.every((x,j)=>Math.abs(x-b.rect[j])<=.05),"subpixel geometry changed");
   }
+  // Regression for the orphaned Chinese heading glyph seen in actual 390px screenshots.
+  // This is intentionally scoped to these plain-text study headings; not a global typography scoring formula.
+  const headingLines=await page.evalJS(`Array.from(document.querySelectorAll('.sec-head h2'),h=>{
+    const node=h.firstChild, lines=new Map(), range=document.createRange();
+    for(let i=0;i<node.textContent.length;i++){
+      range.setStart(node,i);range.setEnd(node,i+1);
+      const r=range.getBoundingClientRect(),key=Math.round(r.top);
+      lines.set(key,(lines.get(key)||'')+node.textContent[i]);
+    }
+    return Array.from(lines.values());
+  })`);
+  for(const lines of headingLines)assert.ok(lines.length<2||lines.every(line=>line.trim().length>1),"Heading has a one-glyph line: "+JSON.stringify(lines));
+  if(name==="mobile"){
+    const idleHeight=await page.evalJS("document.querySelector('.pilot').getBoundingClientRect().height");
+    assert.ok(idleHeight<150,"Idle state still reserves an unused trial area");
+  }
   await page.screenshot(join(out,name+".png"),{fullPage:true});
   const controls=await page.evalJS("(()=>{document.querySelector('#taskDuration').click();document.querySelector('#explain').click();document.querySelector('#blur').click();return {title:document.querySelector('#taskTitle').textContent,hypothesis:document.querySelector('#interpretation').textContent,blur:getComputedStyle(document.querySelector('.previewboard')).filter,explainVisible:!document.querySelector('#interpretation').hidden}})()");
   assert.ok(controls.title.includes("采集时长"));assert.ok(controls.hypothesis.includes("C / 采集优先"));assert.ok(controls.blur.includes("blur"));assert.equal(controls.explainVisible,true);
@@ -29,8 +45,8 @@ try{
   const reset=await page.evalJS("(()=>{document.querySelector('#start').click();document.querySelector('#stop').click();return {complete:!lab.getState().active,count:lab.getState().answers.length,exportHidden:document.querySelector('#export').hidden}})()");
   assert.deepEqual(reset,{complete:true,count:0,exportHidden:true});
   const errors=page.getErrors();assert.deepEqual(errors,{consoleErrors:[],pageExceptions:[]});
-  results.push({name,initial,controls,pilot:{count:12,conditionCounts:pilot.conditionCounts,source:"synthetic click-path only, not participant"},reset,errors});await page.close()
+  results.push({name,initial,headingLines,controls,pilot:{count:12,conditionCounts:pilot.conditionCounts,source:"synthetic click-path only, not participant"},reset,errors});await page.close()
  }
  writeFileSync(join(out,"results.json"),JSON.stringify({date:new Date().toISOString(),status:"render and interactions verified; no participant data",results},null,2)+"\n");
- console.log(JSON.stringify(results.map(r=>({name:r.name,viewport:r.initial.viewport,overflow:r.initial.overflow,pilot:r.pilot})),null,2))
+ console.log(JSON.stringify(results.map(r=>({name:r.name,viewport:r.initial.viewport,overflow:r.initial.overflow,headingLines:r.headingLines,pilot:r.pilot})),null,2))
 }finally{await browser.close()}

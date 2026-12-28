@@ -39,3 +39,7 @@ The output parent must already exist and be outside the repository. Choose the a
 ## Reliability interpretation
 
 One excellent individual screenshot is not evidence of stability. The minimum held-out pilot requires repeated independent attempts on each task, absolute quality and task/engineering acceptance on **each** candidate attempt, and positive comparative evidence rather than merely the best handpicked run. Inspect each poor result and the distribution of failures; don't average away a repeated bad scene, drop rejected or slow runs, or rerun only an unsuccessful arm. Treat this small pilot as a gate for human product evaluation, not a statistically reliable guarantee. After a candidate is revised, freeze a new version and test on fresh, materially different tasks; reuse old tasks for regression diagnosis, not as fresh transfer evidence. Long-term stability requires observation across different task types, difficulty and model/tool environments, while preserving the original no-Skill controls.
+
+## Separate supplemental motion scene
+
+[FORM INDEX](../held-out-motion/README.md) adds six actual preflight-checked input bundles for object continuity, interrupted transitions and restoration. It uses the same immutable candidate/archived revision and a separate frozen common task asset. No generated or reviewed outputs. Do not mutate either frozen plan based on a different cohort.

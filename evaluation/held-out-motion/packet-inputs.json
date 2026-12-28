@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "form-index-motion",
+      "briefFile": "brief.md",
+      "briefSha256": "51bca5feb87c44e4656c57d282580bcc639b783b5e76e22dc2a6ec56ec912210",
+      "assets": [
+        {
+          "source": "assets/form-collection.jpg",
+          "destination": "assets/form-collection.jpg",
+          "sha256": "8739070310c9fe5ed74d19bf2a789fb105592796763e574d865c71be3fcd50e9"
+        }
+      ]
+    }
+  ]
+}

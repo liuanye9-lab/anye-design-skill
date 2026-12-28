@@ -24,7 +24,7 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [Prompt refinement](references/co-creation/prompt-refinement.md)：自然表达 → 精确术语 → 可执行提示词 → 真实验证 → 反馈复用，提升人的判断力与 Agent 的设计能力。
 - [技术词汇与3D选择](references/co-creation/tech-vocabulary.md)：从想表达的效果反推真实技术（图片/预渲染/Three.js/Blender，而不盲选库）。
 - [研究计划](references/research/RESEARCH-PROGRAM.md) 与 [品牌产品叙事案例](references/research/BRAND-NARRATIVE-CASE.md)：真实观察、原理、迁移、反例、实验、人工验收。
-- [案例到创作的迁移](references/research/CASE-TO-CRAFT.md)：基于 Vitsœ、Legible London、DEMO 的设计机制，及 [LOW WATER 原创海报与邀请函](evaluation/transfer-studies/low-water/README.md) 的实际渲染与修订。它是应用样本，不是 Skill 增益证据。
+- [案例到创作的迁移](references/research/CASE-TO-CRAFT.md)：基于 Vitsœ、Legible London、DEMO 的设计机制，及 [LOW WATER 原创海报与邀请函](evaluation/transfer-studies/low-water/README.md) 的实际渲染与修订，以及 [响应式交互网站](evaluation/transfer-studies/low-water/site/README.md) 的真实 CI 截图和状态验证。它是应用样本，不是 Skill 增益证据。
 
 ## 第一性原理研究入口
 
@@ -35,8 +35,8 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [曲率、胶囊与间距互动研究](kits/craft-studies/continuous-corners.html)：原始、可运行的数学及视觉样本；[实际桌面/手机验证证据](evaluation/CRAFT-STUDY.md)，不是苹果私有曲线或质量认证。
 - [Studio protocol](references/foundations/studio.md)：把机制变成原创视觉与可追溯评审，人工审美决定独立于工程通过。
 
-- [UI01 深读与任务相关视觉焦点实验](references/knowledge-core/studies/UI01-VISUAL-HIERARCHY.md)：视觉搜索研究、图底、两个任务与三种显著性条件（CI 实际桌面/平板/手机布局及交互测试通过，截图视觉复核与人工验收待完成）。
-- [UI02 深读与间距关系实验](references/knowledge-core/studies/UI02-SPATIAL-GROUPING.md)：从原始研究、Apple 和其他正式设计资源到可运行控制变量实验（CI 实际桌面/平板/手机布局及交互测试通过，截图视觉复核与人工验收待完成）。
+- [UI01 深读与任务相关视觉焦点实验](references/knowledge-core/studies/UI01-VISUAL-HIERARCHY.md)：视觉搜索研究、图底、两个任务与三种显著性条件（CI 实际桌面/平板/手机布局及交互测试通过，截图视觉复核发现具体手机排版问题，修复后待复查；人工验收仍待完成）。
+- [UI02 深读与间距关系实验](references/knowledge-core/studies/UI02-SPATIAL-GROUPING.md)：从原始研究、Apple 和其他正式设计资源到可运行控制变量实验（CI 实际桌面/平板/手机布局及交互测试通过，截图视觉复核发现具体手机排版问题，修复后待复查；人工验收仍待完成）。
 
 - [UI03 深读与光学排版实验](references/knowledge-core/studies/UI03-TYPOGRAPHY-OPTICS.md)：Apple optical sizing、真实 OpenType 度量和中文混排；[真实字体文件几何证据](evaluation/knowledge-studies/UI03/README.md)，桌面及 390px iframe 实际布局/控件验证通过，人工阅读待验。
 

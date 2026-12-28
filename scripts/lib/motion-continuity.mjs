@@ -23,6 +23,15 @@ export function interruption(c=demo){
  const before=critical(0,0,1,c.omega,c.change);
  return Object.fromEntries(["carry","reset","snap"].map(mode=>{const after=sample(mode,c.change,c);return [mode,{before,after,positionJump:after.x-before.x,velocityJump:after.v-before.v}]}));
 }
+// Represent the two one-sided event values explicitly. Sampling a floating-point
+// grid and connecting across a discontinuity can invent a false motion path.
+export function curveSegments(mode,c=demo,steps=230){
+ if(!Number.isInteger(steps)||steps<2||!(c.change>0&&c.change<c.duration))throw RangeError("valid steps and interior event required");
+ const leftCount=Math.max(1,Math.round(steps*c.change/c.duration)),rightCount=Math.max(1,steps-leftCount);
+ const left=Array.from({length:leftCount+1},(_,i)=>{const t=i===leftCount?c.change:c.change*i/leftCount;return {t,x:critical(0,0,1,c.omega,t).x}});
+ const right=Array.from({length:rightCount+1},(_,i)=>{const t=i===rightCount?c.duration:c.change+(c.duration-c.change)*i/rightCount;return {t,x:sample(mode,t,c).x}});
+ return [left,right];
+}
 // Stable data identity: ID stays with its real value and label, not with row position.
 export const data=[{id:"north",label:"北岸",a:64,b:76},{id:"east",label:"东桥",a:42,b:86},{id:"south",label:"南桥",a:25,b:44}];
 export function rankFrame(progress,staged=false,items=data){

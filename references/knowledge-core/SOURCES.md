@@ -138,3 +138,10 @@
 | S58 | Patagonia [Product Care & Repair](https://www.patagonia.com/repairs/) | A；真实网页正文和指南/服务入口，未使用或独立核实具体服务履约。 | 认知/理念在实际触点变为可走通的信息与服务，而非仅重复视觉识别 |
 
 见 [P01–05](studies/P01-05-PROMOTION-MEANING-PROOF.md)；RILL 是独立原创虚构概念的控制变量实验，不以品牌研究页面作为资产或模板复制。未获真实受众、成交或人类审美证据。
+
+
+## Motion 实测补充（2026-12-28）
+
+| ID | 来源与范围 | 证据 | 作用 |
+|---|---|---|---|
+| S59 | Chrome DevTools [Performance features reference — Frames](https://developer.chrome.com/docs/devtools/performance/reference/#frames) 与 [Rendering performance](https://developer.chrome.com/docs/devtools/rendering/performance/) | A；实际官方文档正文，区分正常、部分呈现、丢弃帧，以及 FPS 估计；本项目尚未在实体显示器上独立核验。 | 区分动画回调、浏览器实际渲染状态及最终观看体验，不把 rAF 回调次数当作屏幕显示帧数。 |

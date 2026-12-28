@@ -67,10 +67,11 @@ try{
    assert.ok(pause.a.time>0&&pause.a.time<1.15);assert.equal(pause.a.frames,pause.b.frames);assert.equal(pause.a.time,pause.b.time);assert.equal(pause.b.playing,false);
    const scrub=await page.evalJS(`(async()=>{const b=id=>document.getElementById(id);b("play").click();await new Promise(r=>setTimeout(r,90));b("time").value=".61";b("time").dispatchEvent(new Event("input",{bubbles:true}));const a=lab.inspect();await new Promise(r=>setTimeout(r,180));return {a,b:lab.inspect()}})()`);
    assert.equal(scrub.a.time,.61);assert.equal(scrub.b.time,.61);assert.equal(scrub.a.frames,scrub.b.frames);assert.equal(scrub.b.playing,false);
-   // Characterization of the exact breakpoint playback behavior.
-   // This initial pass records, rather than presumes, what actually happens.
-   const resumeAtBreakpoint=await page.evalJS(`(async()=>{const b=id=>document.getElementById(id);b("interrupt").click();const before=lab.inspect().time;b("play").click();const immediate=lab.inspect().time;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const after=lab.inspect().time;b("pause").click();return {before,immediate,after}})()`);
-   assert.equal(resumeAtBreakpoint.before,.25);
+   // Regression for observed actual playback jumping from an explicitly selected breakpoint to 0.
+   const resumeAtBreakpoint=await page.evalJS(`(async()=>{const b=id=>document.getElementById(id);b("interrupt").click();const before=lab.inspect().time,label=b("play").textContent;b("play").click();const immediate=lab.inspect().time;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const after=lab.inspect().time;b("pause").click();return {before,immediate,after,label}})()`);
+   assert.equal(resumeAtBreakpoint.before,.25);assert.equal(resumeAtBreakpoint.immediate,.25,"Selected breakpoint must not restart at zero");assert.ok(resumeAtBreakpoint.after>.25);assert.equal(resumeAtBreakpoint.label,"从当前位置播放");
+   const controlWidths=await page.evalJS(`(()=>{const b=id=>document.getElementById(id),w=()=>b("play").getBoundingClientRect().width;b("reset").click();const a=w();b("interrupt").click();return [a,w()]})()`);
+   assert.ok(Math.abs(controlWidths[0]-controlWidths[1])<.1,"Playback label changes shift neighboring controls");
    const rankPause=await page.evalJS(`(async()=>{const b=id=>document.getElementById(id);b("rankTime").value="0";b("rankTime").dispatchEvent(new Event("input",{bubbles:true}));b("rankPlay").click();await new Promise(r=>setTimeout(r,300));b("rankPause").click();const a=lab.inspect();await new Promise(r=>setTimeout(r,160));return {a,b:lab.inspect()}})()`);
    assert.ok(rankPause.a.rankTime>0&&rankPause.a.rankTime<1);assert.equal(rankPause.a.rankFrames,rankPause.b.rankFrames);assert.deepEqual(rankPause.a.rank,rankPause.b.rank);
    // Separately capture actual browser surfaces during a live playback.
@@ -96,10 +97,35 @@ try{
    await seek(.245,0);const before=await page.evalJS(snapshot);expectPositions(before);assert.ok(Math.max(...before.knobs)-Math.min(...before.knobs)<.004);
    await page.screenshot(join(out,name+"-before.png"),{fullPage:true});
    await seek(.26,.5);const after=await page.evalJS(snapshot);expectPositions(after);assert.ok(after.knobs[2]-after.knobs[0]>.10,"old-target jump not visible");assert.ok(after.knobs[0]>after.knobs[1],"carry vs rest not resolved");
+   // Intercept actual Canvas plot drawing commands in a separate non-cadence
+   // pass. A line across one-sided event limits would invent positions.
+   const plotPath=await page.evalJS(`(()=>{
+    const proto=CanvasRenderingContext2D.prototype,methods=["beginPath","moveTo","lineTo","stroke"],old=Object.fromEntries(methods.map(m=>[m,proto[m]]));let path=[],orange=[];
+    try{
+     proto.beginPath=function(...a){if(this.canvas.id==="plot")path=[];return old.beginPath.apply(this,a)};
+     for(const m of ["moveTo","lineTo"])proto[m]=function(...a){if(this.canvas.id==="plot")path.push([m,...a]);return old[m].apply(this,a)};
+     proto.stroke=function(...a){if(this.canvas.id==="plot"&&this.strokeStyle==="#b85a36"&&path.length>100)orange=path.slice();return old.stroke.apply(this,a)};
+     const range=document.getElementById("time");range.dispatchEvent(new Event("input",{bubbles:true}));
+     const moves=orange.map((p,i)=>p[0]==="moveTo"?i:-1).filter(i=>i>=0),i=moves[1];
+     return {segments:moves.length,points:orange.length,prior:orange[i-1],next:orange[i],event:lab.inspect().curveEvent};
+    }finally{for(const m of methods)proto[m]=old[m]}
+   })()`);
+   assert.equal(plotPath.segments,2);assert.equal(plotPath.prior[0],"lineTo");assert.equal(plotPath.next[0],"moveTo");
+   assert.ok(Math.abs(plotPath.prior[1]-plotPath.next[1])<.001);assert.ok(Math.abs(plotPath.prior[2]-plotPath.next[2])>8);
+   assert.equal(plotPath.event.snap[0].t,.25);assert.equal(plotPath.event.snap[1].t,.25);
+   assert.ok(plotPath.event.snap[1].x-plotPath.event.snap[0].x>.1);
    await page.screenshot(join(out,name+"-retarget.png"),{fullPage:true});
    // Inspect apparent identity overlap using real geometry, without saying
    // whether a human could follow or compare the crossing.
-   const crossing=await page.evalJS(`Array.from(document.querySelectorAll(".rank"),e=>{const r=Array.from(e.querySelectorAll(".r"),d=>({id:d.dataset.id,y:d.getBoundingClientRect().y,height:d.getBoundingClientRect().height}));return {rows:r,overlap:r.some((a,i)=>r.slice(i+1).some(b=>Math.abs(a.y-b.y)<(a.height+b.height)/2))}})`);
+   const crossing=await page.evalJS(`Array.from(document.querySelectorAll(".rank"),e=>{const r=Array.from(e.querySelectorAll(".r"),d=>({id:d.dataset.id,y:d.getBoundingClientRect().y,height:d.getBoundingClientRect().height}));return {rows:r,overlap:r.some((a,i)=>r.slice(i+1).some(b=>Math.abs(a.y-b.y)<(a.height+b.height)/2)),label:e.querySelector("p").textContent,warning:e.querySelector("p").dataset.overlap}})`);
+   assert.deepEqual(crossing.map(x=>x.overlap),[true,false]);
+   assert.deepEqual(crossing.map(x=>x.warning),["true","false"]);
+   assert.ok(crossing[0].label.includes("遮挡"));
+   await seek(.26,.25);
+   const stagedCrossing=await page.evalJS(`Array.from(document.querySelectorAll(".rank"),e=>{const r=Array.from(e.querySelectorAll(".r"),d=>d.getBoundingClientRect());return {overlap:r.some((a,i)=>r.slice(i+1).some(b=>Math.abs(a.y-b.y)<(a.height+b.height)/2)),warning:e.querySelector("p").dataset.overlap}})`);
+   assert.deepEqual(stagedCrossing.map(x=>x.overlap),[true,true],"Both strategies can obscure identity at intermediate points");
+   assert.deepEqual(stagedCrossing.map(x=>x.warning),["true","true"]);
+   const laneGeometry=await page.evalJS(`(()=>{const a=Array.from(document.querySelectorAll(".lane"),e=>e.getBoundingClientRect());return {from:a[0].top,to:a.at(-1).bottom,span:a.at(-1).bottom-a[0].top}})()`);
    // Trigger actual browser preference change while two timelines run.
    await seek(0,0);await page.evalJS('document.getElementById("play").click();document.getElementById("rankPlay").click()');await wait(80);
    await page.setMedia({reducedMotion:true});
@@ -108,8 +134,8 @@ try{
    assert.equal(atReducedEnd.a.time,1.15);assert.equal(atReducedEnd.a.rankTime,1);assert.equal(atReducedEnd.a.frames,atReducedEnd.b.frames);assert.equal(atReducedEnd.a.rankFrames,atReducedEnd.b.rankFrames);
    await page.screenshot(join(out,name+"-reduced.png"),{fullPage:true});
    const errors=page.getErrors();assert.deepEqual(errors,{consoleErrors:[],pageExceptions:[]});
-   const summary={name,viewport:initial.viewport,motionElapsedMs:motion.finishedAt-motion.startedAt,motionCadence:stats(motion.samples),rankElapsedMs:ranking.finishedAt-ranking.startedAt,rankCadence:stats(ranking.samples),resumeAtBreakpoint,pausedTime:pause.a.time,scrubbedTime:scrub.b.time,rankPausedTime:rankPause.a.rankTime,beforeKnobs:before.knobs,afterKnobs:after.knobs,crossing:crossing.map(x=>x.overlap),liveCapture,reducedSettled:true,errors};
-   results.push({summary,motion,ranking,initial,end,rankEnd,pause,scrub,rankPause,before,after,crossing,reduced,atReducedEnd});console.log(JSON.stringify(summary));
+   const summary={name,viewport:initial.viewport,motionElapsedMs:motion.finishedAt-motion.startedAt,motionCadence:stats(motion.samples),rankElapsedMs:ranking.finishedAt-ranking.startedAt,rankCadence:stats(ranking.samples),resumeAtBreakpoint,controlWidths,pausedTime:pause.a.time,scrubbedTime:scrub.b.time,rankPausedTime:rankPause.a.rankTime,beforeKnobs:before.knobs,afterKnobs:after.knobs,crossing:crossing.map(x=>x.overlap),stagedCrossing:stagedCrossing.map(x=>x.overlap),plotPath,laneGeometry,liveCapture,reducedSettled:true,errors};
+   results.push({summary,motion,ranking,initial,end,rankEnd,pause,scrub,rankPause,before,after,crossing,stagedCrossing,plotPath,laneGeometry,reduced,atReducedEnd});console.log(JSON.stringify(summary));
   }finally{await page.close()}
  }
  writeFileSync(join(out,"results.json"),JSON.stringify({date:new Date().toISOString(),scope:"actual browser callback sequence; not display fps, hardware touch latency, scientific human study, or Skill uplift",results},null,2)+"\n");

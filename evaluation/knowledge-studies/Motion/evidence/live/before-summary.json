@@ -1,0 +1,196 @@
+{
+  "status": "observed actual real-time Chromium behavior on uncorrected motion study",
+  "scope": "rAF callback timings, not presentation/display frames, human tracking or taste",
+  "revision": "04135897c03238792d795dd4f6768365976bd897",
+  "run": 52258131891,
+  "job": 161605116364,
+  "artifact": {
+    "id": 18033873588,
+    "size": 11876857,
+    "sha256": "9caaa6ffeaff1092828c53dc9628a3f96e97306819636361b3068e0a394c122b",
+    "expires": "2027-01-04T08:38:44Z"
+  },
+  "summaries": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1440,
+        1050
+      ],
+      "motionElapsedMs": 1158.1000000000058,
+      "motionCadence": {
+        "callbackCount": 71,
+        "medianIntervalMs": 16.699999999999932,
+        "p95IntervalMs": 16.700000000000045,
+        "maxIntervalMs": 16.800000000000068,
+        "gapsOver50ms": 0
+      },
+      "rankElapsedMs": 1511.8999999999942,
+      "rankCadence": {
+        "callbackCount": 91,
+        "medianIntervalMs": 16.699999999999818,
+        "p95IntervalMs": 16.700000000000273,
+        "maxIntervalMs": 16.799999999999955,
+        "gapsOver50ms": 0
+      },
+      "resumeAtBreakpoint": {
+        "before": 0.25,
+        "immediate": 0,
+        "after": 0.008100000000005821
+      },
+      "pausedTime": 0.17880000000000018,
+      "scrubbedTime": 0.61,
+      "rankPausedTime": 0.19826666666667248,
+      "beforeKnobs": [
+        0.7916898148148148,
+        0.7916898148148148,
+        0.7916898148148148
+      ],
+      "afterKnobs": [
+        0.8128703703703704,
+        0.8004398148148149,
+        0.9994444444444445
+      ],
+      "crossing": [
+        true,
+        false
+      ],
+      "liveCapture": [
+        {
+          "filename": "desktop-live-012.png",
+          "requestedThreshold": 0.12,
+          "before": {
+            "time": 0.13430000000000292,
+            "now": 4407,
+            "playing": true
+          },
+          "after": {
+            "time": 0.2509000000000033,
+            "now": 4534.599999999991,
+            "playing": true
+          }
+        },
+        {
+          "filename": "desktop-live-026.png",
+          "requestedThreshold": 0.26,
+          "before": {
+            "time": 0.2676000000000031,
+            "now": 4540.5,
+            "playing": true
+          },
+          "after": {
+            "time": 0.3843000000000029,
+            "now": 4668.699999999997,
+            "playing": true
+          }
+        },
+        {
+          "filename": "desktop-live-048.png",
+          "requestedThreshold": 0.48,
+          "before": {
+            "time": 0.4843000000000029,
+            "now": 4756.699999999997,
+            "playing": true
+          },
+          "after": {
+            "time": 0.6009000000000033,
+            "now": 4884.399999999994,
+            "playing": true
+          }
+        },
+        {
+          "filename": "desktop-live-076.png",
+          "requestedThreshold": 0.76,
+          "before": {
+            "time": 0.7675000000000027,
+            "now": 5040.399999999994,
+            "playing": true
+          },
+          "after": {
+            "time": 0.8842000000000025,
+            "now": 5167.399999999994,
+            "playing": true
+          }
+        }
+      ],
+      "reducedSettled": true,
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    },
+    {
+      "name": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "motionElapsedMs": 1158.2999999999884,
+      "motionCadence": {
+        "callbackCount": 71,
+        "medianIntervalMs": 16.699999999999932,
+        "p95IntervalMs": 16.700000000000045,
+        "maxIntervalMs": 16.799999999999955,
+        "gapsOver50ms": 0
+      },
+      "rankElapsedMs": 1512.7000000000116,
+      "rankCadence": {
+        "callbackCount": 91,
+        "medianIntervalMs": 16.699999999999818,
+        "p95IntervalMs": 16.700000000000273,
+        "maxIntervalMs": 16.800000000000182,
+        "gapsOver50ms": 0
+      },
+      "resumeAtBreakpoint": {
+        "before": 0.25,
+        "immediate": 0,
+        "after": 0.009199999999999818
+      },
+      "pausedTime": 0.17879999999998836,
+      "scrubbedTime": 0.61,
+      "rankPausedTime": 0.198399999999996,
+      "beforeKnobs": [
+        0.7917018581081081,
+        0.7917018581081081,
+        0.7917018581081081
+      ],
+      "afterKnobs": [
+        0.8128695101351351,
+        0.8004117398648649,
+        0.9994193412162162
+      ],
+      "crossing": [
+        true,
+        false
+      ],
+      "liveCapture": [],
+      "reducedSettled": true,
+      "errors": {
+        "consoleErrors": [],
+        "pageExceptions": []
+      }
+    }
+  ],
+  "captures": [
+    {
+      "path": "evidence/live/before-desktop-retarget.jpg",
+      "sha256": "0744d36c181c74831cecd2ead73fe1966f1707930de6f6a9cf431c2aa975ce71",
+      "bytes": 283343
+    },
+    {
+      "path": "evidence/live/before-mobile-retarget.jpg",
+      "sha256": "f6db57c6f78b8cd86388e2c36582419f1c3e925993c8904e5bbc0842680e03ac",
+      "bytes": 207472
+    },
+    {
+      "path": "evidence/live/before-desktop-live-012.jpg",
+      "sha256": "f690a5e5926ee8b4117eef4691905bc11f7ba23e9984f146e697efa93d153d00",
+      "bytes": 171731
+    },
+    {
+      "path": "evidence/live/before-desktop-live-048.jpg",
+      "sha256": "6c05960d4ec59986b1c2b9acbb6afc6339d5dfb1cb0f209f116e17027ca0cb20",
+      "bytes": 173567
+    }
+  ]
+}

@@ -47,6 +47,10 @@ jobs:
             sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
           fi
           test -n "$(fc-list :lang=zh)"
+          if ! command -v magick && ! command -v convert; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends imagemagick
+          fi
           chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -x "$chrome"
           echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
@@ -101,6 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$ARTIFACT_DIR/review-transport"
+          convert_bin="$(command -v magick || command -v convert)"
           for rel in cdp/UI01/desktop.png cdp/UI01/mobile.png cdp/UI02/desktop.png cdp/UI02/mobile.png low-water/desktop-full.png low-water/mobile-full.png low-water/mobile-programme.png; do
             src="$ARTIFACT_DIR/$rel"
             if [[ ! -f "$src" ]]; then
@@ -112,7 +117,7 @@ jobs:
             dst="$ARTIFACT_DIR/review-transport/$label.jpg"
             # Conversion only: preserve actual dimensions, crop and pixels'
             # arrangement. PNG originals remain in the uploaded artifact.
-            ffmpeg -loglevel error -y -i "$src" -frames:v 1 -q:v 3 -pix_fmt yuvj444p "$dst"
+            "$convert_bin" "$src" -strip -sampling-factor 4:4:4 -quality 88 "$dst"
             printf 'ANYE_CAPTURE_BEGIN %s %s %s\n' "$label" "$(wc -c < "$dst")" "$(sha256sum "$dst" | cut -d ' ' -f 1)"
             base64 -w 4096 "$dst" | sed 's/^/ANYE_CAPTURE_DATA /'
             echo

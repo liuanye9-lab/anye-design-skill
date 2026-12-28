@@ -99,6 +99,12 @@ jobs:
         run: |
           set -o pipefail
           ANYE_EVIDENCE_OUT="$ARTIFACT_DIR" node evaluation/transfer-studies/low-water/site/verify.mjs 2>&1 | tee "$ARTIFACT_DIR/low-water.log"
+      - name: Motion real elapsed playback, interruption and controls
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -o pipefail
+          ANYE_EVIDENCE_OUT="$ARTIFACT_DIR" node evaluation/knowledge-studies/Motion/verify-live.mjs 2>&1 | tee "$ARTIFACT_DIR/motion-live.log"
       - name: Text transport of selected real captures for visual review
         if: always() && steps.environment.outcome == 'success'
         shell: bash
@@ -106,7 +112,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$ARTIFACT_DIR/review-transport"
           convert_bin="$(command -v magick || command -v convert)"
-          for rel in cdp/UI01/desktop.png cdp/UI01/mobile.png cdp/UI02/desktop.png cdp/UI02/mobile.png low-water/desktop-full.png low-water/mobile-full.png low-water/mobile-programme.png; do
+          for rel in cdp/UI01/desktop.png cdp/UI01/mobile.png cdp/UI02/desktop.png cdp/UI02/mobile.png low-water/desktop-full.png low-water/mobile-full.png low-water/mobile-programme.png Motion-live/desktop-retarget.png Motion-live/mobile-retarget.png Motion-live/desktop-live-012.png Motion-live/desktop-live-048.png; do
             src="$ARTIFACT_DIR/$rel"
             if [[ ! -f "$src" ]]; then
               echo "Missing selected actual capture: $rel"

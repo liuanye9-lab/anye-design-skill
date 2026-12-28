@@ -16,6 +16,8 @@ description: >-
 
 Understand the task, real content, user goal and what's worth seeing, doing or feeling. Decide what knowledge the current job actually needs. Don't load the entire skill, force two compositions, create session files, follow a standard layout or run unrelated checklists merely because this skill is active. Use the model's creative ability and appropriate tools freely. Preserve what already works.
 
+Reuse what already solves the problem. Prefer existing project components, native platform capabilities and suitable maintained open-source implementations over recreating generic mechanisms. [Open-source leverage](references/research/OPEN-SOURCE-LEVERAGE.md) distinguishes code reuse, pattern study and original design; verify fit, license and actual behavior, never impose a library or its visual defaults.
+
 If a difficult choice arises:
 - Retrieve only the relevant [first-principles knowledge](references/foundations/INDEX.md), authentic examples, or technical options. Use the mechanism and where it breaks, not a fixed style/value.
 - For aesthetic direction or costly technical choices not settled by the brief, use [Design Coach](references/co-creation/COACH.md): surface a useful term, explain materially distinct approaches and tradeoffs, ask one discriminating question when it changes the outcome. Execute confidently on the approved direction. For reversible or settled choices, act.

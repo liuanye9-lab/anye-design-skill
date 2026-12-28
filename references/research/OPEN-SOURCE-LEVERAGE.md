@@ -1,0 +1,21 @@
+# Open-source leverage: borrow mechanisms before inventing components
+
+The skill should expand the agent's effective capability, not turn it into a framework installer. Prefer an already maintained, interoperable implementation when it solves the actual technical problem. Separate visual quality from implementation maturity: a good component library cannot decide what the user should notice, believe, understand or accomplish.
+
+## Decision, not dependency list
+
+1. Identify the hard part: semantic interaction, state model, data comparison, optical geometry, typography, time/gesture, 3D fidelity, or art direction. Retrieve only the relevant source category and inspect its API, examples, limits and current license.
+2. Pick the lightest adequate layer. Native elements and existing project components first; then interoperable headless primitives, full components, specialist engines, or bespoke implementation when the existing solution cannot express the intent. When continuing an existing product, respect its stack and tested components.
+3. Distinguish **reuse code**, **study a documented pattern**, and **study art direction**. Only claim implementation reuse when the dependency/source is actually installed or vendored, versioned, licensed and exercised. Pattern inspiration is not code integration. Do not reproduce proprietary visual identities or mix design systems indiscriminately.
+4. Verify the installed behavior and the real experience, not the library's reputation: state identity, keyboard and touch, responsive content, actual font/asset loading, reduced motion, integration footprint, concrete user path and visual judgment. Keep license notices for redistributed assets, lock versions, and avoid unnecessary dependencies. A simpler native solution may beat a library.
+
+## Verified starting routes (not prescriptions)
+
+| Problem / boundary | Primary source and principle | Status |
+|---|---|---|
+| Multi-dimensional comparison, selection independent of filter/sort | [TanStack Table v8 row selection](https://tanstack.com/table/v8/docs/guide/row-selection), [API](https://tanstack.com/table/v8/docs/api/features/row-selection), [package v8.21.3](https://github.com/TanStack/table/blob/v8.21.3/packages/table-core/package.json). Stable domain identity over positional index; a headless model allows task-specific markup and visual hierarchy. | Actual installation and use in [Edition Desk](../../evaluation/transfer-studies/edition-desk/README.md); MIT. Not a spreadsheet, server authorization, or visual design system. |
+| Comparing many homogeneous entities; selection and batch operation | [IBM Carbon data table usage](https://v10.carbondesignsystem.com/components/data-table/usage/). Column alignment for comparison, optional filtering and batch actions according to task. | Pattern reference only. A table is not the default for narrative or imagery-first content; local editing/selection workflow can demand a different arrangement. |
+| Typography with project-specific voice | [IBM Plex](https://github.com/IBM/plex), [Newsreader](https://github.com/productiontype/Newsreader), [Fontsource](https://fontsource.org/). A display face can express editorial character, while dense data requires stable comparable figures and readable texture. | Actual installed self-hosted `@fontsource/ibm-plex-sans` and `@fontsource/newsreader` 6.0.1; both package manifests identify OFL-1.1. Version lock includes integrity. Not universal default typefaces. |
+| Animated spatial transition that must respect user preferences | [Motion reduced-motion guidance](https://motion.dev/docs/react-accessibility). Motion can preserve meaningful transitions while avoiding unnecessary spatial movement for users who prefer reduced motion. | Reference only here. CSS transition plus native `prefers-reduced-motion` suffices for a single progress indicator; use a specialist engine when interruption, sequencing or constraints actually justify the complexity. |
+
+This is an initial verified routing sample, not comprehensive coverage across design. Extend only in response to recurring practical problems or a controlled experiment. For any candidate, record: task, mechanism, scope reversal, license, pin, what was reused and observed evidence. Reuse expertise and infrastructure; preserve the agent's ability to choose a novel visual solution.

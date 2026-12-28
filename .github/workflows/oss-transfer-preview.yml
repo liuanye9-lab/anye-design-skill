@@ -1,0 +1,69 @@
+name: Open-source transfer evidence (preview)
+
+on:
+  push:
+    branches:
+      - design-harness-v2-preview
+    paths:
+      - '.github/workflows/oss-transfer-preview.yml'
+      - 'evaluation/transfer-studies/edition-desk/**'
+      - 'scripts/lib/cdp.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: oss-transfer-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  edition-desk:
+    if: github.ref == 'refs/heads/design-harness-v2-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Restore locked open-source packages
+        working-directory: evaluation/transfer-studies/edition-desk
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ls --depth=0
+          test -f node_modules/@tanstack/table-core/build/umd/index.production.js
+      - name: Browser and genuine interaction verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          export ANYE_EVIDENCE_OUT="$RUNNER_TEMP/oss-transfer"
+          mkdir -p "$ANYE_EVIDENCE_OUT"
+          printf 'commit: %s\n' "$(git rev-parse HEAD)" | tee "$ANYE_EVIDENCE_OUT/environment.txt"
+          "$CHROME_PATH" --version | tee -a "$ANYE_EVIDENCE_OUT/environment.txt"
+          node evaluation/transfer-studies/edition-desk/verify.mjs 2>&1 | tee "$ANYE_EVIDENCE_OUT/results.log"
+      - name: Review transport (actual captures)
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/oss-transfer/edition-desk"
+          test -d "$dir" || exit 0
+          if ! command -v magick && ! command -v convert; then sudo apt-get update && sudo apt-get install --yes --no-install-recommends imagemagick; fi
+          conv="$(command -v magick || command -v convert)"
+          for name in desktop-initial desktop-valid mobile-viewport mobile-valid; do
+            test -f "$dir/$name.png" || continue
+            "$conv" "$dir/$name.png" -strip -sampling-factor 4:4:4 -quality 84 "$dir/$name.jpg"
+            printf 'ANYE_CAPTURE_BEGIN %s %s\n' "$name" "$(sha256sum "$dir/$name.jpg" | cut -d' ' -f1)"
+            base64 -w 120 "$dir/$name.jpg"
+            printf 'ANYE_CAPTURE_END %s\n' "$name"
+          done
+          if test -f "$dir/results.json"; then cat "$dir/results.json"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: edition-desk-browser-evidence
+          path: ${{ runner.temp }}/oss-transfer
+          if-no-files-found: warn
+          retention-days: 14

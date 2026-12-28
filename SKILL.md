@@ -31,7 +31,7 @@ Choose only what improves THIS work. These are mechanisms and lenses, not a base
 
 | Challenge | Relevant knowledge |
 |---|---|
-| Product story / art direction | [Narrative](references/foundations/narrative.md), [Apple case](references/foundations/apple-study.md), [Apple/Flos comparison](references/research/BRAND-NARRATIVE-CASE.md) |
+| Product story / art direction | [Narrative](references/foundations/narrative.md), [Apple case](references/foundations/apple-study.md), [Apple/Flos comparison](references/research/BRAND-NARRATIVE-CASE.md), [case-to-craft transfer](references/research/CASE-TO-CRAFT.md) |
 | Layout / typography / grouping | [Perception](references/foundations/perception.md) |
 | Curves / capsules / optical alignment | [Geometry](references/foundations/geometry.md), [runnable specimens](kits/craft-studies/continuous-corners.html) |
 | UX / feedback / motion | [Interaction](references/foundations/interaction.md) |

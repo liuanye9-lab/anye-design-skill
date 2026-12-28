@@ -24,6 +24,7 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [Prompt refinement](references/co-creation/prompt-refinement.md)：自然表达 → 精确术语 → 可执行提示词 → 真实验证 → 反馈复用，提升人的判断力与 Agent 的设计能力。
 - [技术词汇与3D选择](references/co-creation/tech-vocabulary.md)：从想表达的效果反推真实技术（图片/预渲染/Three.js/Blender，而不盲选库）。
 - [研究计划](references/research/RESEARCH-PROGRAM.md) 与 [品牌产品叙事案例](references/research/BRAND-NARRATIVE-CASE.md)：真实观察、原理、迁移、反例、实验、人工验收。
+- [案例到创作的迁移](references/research/CASE-TO-CRAFT.md)：基于 Vitsœ、Legible London、DEMO 的设计机制，及 [LOW WATER 原创海报与邀请函](evaluation/transfer-studies/low-water/README.md) 的实际渲染与修订。它是应用样本，不是 Skill 增益证据。
 
 ## 第一性原理研究入口
 

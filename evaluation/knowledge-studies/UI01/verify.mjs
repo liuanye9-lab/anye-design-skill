@@ -5,7 +5,7 @@ import {dirname,join} from "node:path";
 import assert from "node:assert/strict";
 const dir=dirname(fileURLToPath(import.meta.url));
 const html=readFileSync(join(dir,"../../../kits/craft-studies/visual-hierarchy.html"),"utf8");
-const out=join(dir,"evidence");mkdirSync(out,{recursive:true});
+const out=process.env.ANYE_EVIDENCE_OUT?join(process.env.ANYE_EVIDENCE_OUT,"UI01"):join(dir,"evidence");mkdirSync(out,{recursive:true});
 const browser=await launchBrowser();const results=[];
 try{
  for(const [name,width,height] of [["desktop",1440,1050],["tablet",768,1024],["mobile",390,844]]){
@@ -31,6 +31,6 @@ try{
   const errors=page.getErrors();assert.deepEqual(errors,{consoleErrors:[],pageExceptions:[]});
   results.push({name,initial,controls,pilot:{count:12,conditionCounts:pilot.conditionCounts,source:"synthetic click-path only, not participant"},reset,errors});await page.close()
  }
- writeFileSync(join(out,"results.json"),JSON.stringify({date:"2026-12-27",status:"render and interactions verified; no participant data",results},null,2)+"\n");
+ writeFileSync(join(out,"results.json"),JSON.stringify({date:new Date().toISOString(),status:"render and interactions verified; no participant data",results},null,2)+"\n");
  console.log(JSON.stringify(results.map(r=>({name:r.name,viewport:r.initial.viewport,overflow:r.initial.overflow,pilot:r.pilot})),null,2))
 }finally{await browser.close()}

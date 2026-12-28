@@ -1,0 +1,98 @@
+name: Design render evidence (preview)
+
+on:
+  push:
+    branches:
+      - design-harness-v2-preview
+    paths:
+      - '.github/workflows/design-render-preview.yml'
+      - 'kits/craft-studies/**'
+      - 'evaluation/knowledge-studies/**/*.mjs'
+      - 'scripts/lib/**'
+      - 'tests/**'
+  workflow_dispatch:
+
+# Read-only validation of the preview branch. No deployment, account secrets,
+# writes to main, or publication of review ratings.
+permissions:
+  contents: read
+
+concurrency:
+  group: design-render-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/design-harness-v2-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Verify actual renderer and CJK font availability
+        id: environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ARTIFACT_DIR="$RUNNER_TEMP/anye-design-render"
+          echo "ARTIFACT_DIR=$ARTIFACT_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$ARTIFACT_DIR"
+          if [[ -z "$(fc-list :lang=zh)" ]]; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
+          fi
+          test -n "$(fc-list :lang=zh)"
+          chrome="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -x "$chrome"
+          echo "CHROME_PATH=$chrome" >> "$GITHUB_ENV"
+          {
+            date -u +"%Y-%m-%dT%H:%M:%SZ"
+            printf 'commit: '; git rev-parse HEAD
+            printf 'run: %s (%s)\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'runner: %s\n' "$RUNNER_OS"
+            printf 'node: '; node --version
+            printf 'browser: '; "$chrome" --version
+            printf 'Chinese fallback font: '; fc-match :lang=zh
+          } | tee "$ARTIFACT_DIR/environment.txt"
+      - name: Test program logic and browser-based audit
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/*.test.mjs 2>&1 | tee "$ARTIFACT_DIR/tests.log"
+      - name: UI01 true viewport and interaction checks
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -o pipefail
+          ANYE_EVIDENCE_OUT="$ARTIFACT_DIR/cdp" node evaluation/knowledge-studies/UI01/verify.mjs 2>&1 | tee "$ARTIFACT_DIR/UI01-cdp.log"
+      - name: UI02 true viewport and interaction checks
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -o pipefail
+          ANYE_EVIDENCE_OUT="$ARTIFACT_DIR/cdp" node evaluation/knowledge-studies/UI02/verify.mjs 2>&1 | tee "$ARTIFACT_DIR/UI02-cdp.log"
+      - name: UI01 independent Chromium CLI capture
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -o pipefail
+          ANYE_EVIDENCE_OUT="$ARTIFACT_DIR/direct" node evaluation/knowledge-studies/verify-direct.mjs UI01 2>&1 | tee "$ARTIFACT_DIR/UI01-direct.log"
+      - name: UI02 independent Chromium CLI capture
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -o pipefail
+          ANYE_EVIDENCE_OUT="$ARTIFACT_DIR/direct" node evaluation/knowledge-studies/verify-direct.mjs UI02 2>&1 | tee "$ARTIFACT_DIR/UI02-direct.log"
+      - name: Retain actual output even if a check failed
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: anye-preview-render-${{ github.sha }}
+          path: ${{ runner.temp }}/anye-design-render
+          if-no-files-found: warn
+          retention-days: 7

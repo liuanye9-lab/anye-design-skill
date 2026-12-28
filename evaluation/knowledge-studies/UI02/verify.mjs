@@ -5,7 +5,7 @@ import { dirname,join } from "node:path";
 import assert from "node:assert/strict";
 const dir=dirname(fileURLToPath(import.meta.url));
 const html=readFileSync(join(dir,"../../../kits/craft-studies/spatial-grouping.html"),"utf8");
-const out=join(dir,"evidence");mkdirSync(out,{recursive:true});
+const out=process.env.ANYE_EVIDENCE_OUT?join(process.env.ANYE_EVIDENCE_OUT,"UI02"):join(dir,"evidence");mkdirSync(out,{recursive:true});
 const browser=await launchBrowser();
 const results=[];
 try{
@@ -40,6 +40,6 @@ try{
   results.push({name,check,measurement:{measured:interaction.measured,visibleRulers:interaction.rulers},unchangedDotGeometry:true,commonRegionEnabled:interaction.common,density:{compact:interaction.compact,relaxed:interaction.relaxed},pilot:{trials:6,conditions:"two per condition",completed:true,restart:true,source:"synthetic click-path test, not a human result"},errors});
   await page.close();
  }
- writeFileSync(join(out,"results.json"),JSON.stringify({date:"2026-12-26",result:"rendered and interaction verified; no human observation collected",results},null,2)+"\n");
+ writeFileSync(join(out,"results.json"),JSON.stringify({date:new Date().toISOString(),result:"rendered and interaction verified; no human observation collected",results},null,2)+"\n");
  console.log(JSON.stringify(results.map(r=>({name:r.name,viewport:r.check.viewport,metrics:r.check.metrics,density:r.density,pilot:r.pilot})),null,2))
 }finally{await browser.close()}

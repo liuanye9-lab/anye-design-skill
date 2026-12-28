@@ -53,7 +53,7 @@ function launch(args,timeout=50000){
 }
 const choose=process.argv.slice(2);for(const [name,item] of Object.entries(cases)){
  if(choose.length&&!choose.includes(name))continue;
- const out=path.join(root,"evaluation/knowledge-studies",name,"evidence");fs.mkdirSync(out,{recursive:true});
+ const out=process.env.ANYE_EVIDENCE_OUT?path.resolve(process.env.ANYE_EVIDENCE_OUT,name):path.join(root,"evaluation/knowledge-studies",name,"evidence");fs.mkdirSync(out,{recursive:true});
  const real=path.join(root,"kits/craft-studies",item.file);let source=fs.readFileSync(real,"utf8");if(name==="Promotion"){const asset=fs.readFileSync(path.join(root,"kits/craft-studies/promotion-assets/rill-hero.jpg")).toString("base64");source=source.replaceAll("promotion-assets/rill-hero.jpg","data:image/jpeg;base64,"+asset)}
  const errors='<script>window.anyeErrors=[];addEventListener("error",e=>anyeErrors.push(e.message||"error"));addEventListener("unhandledrejection",e=>anyeErrors.push(String(e.reason)))</script>';
  const probe='<script>setTimeout(async()=>{try{const result=await(async()=>{'+item.probe+'})();const e=document.createElement("pre");e.id="anye-probe";e.textContent=JSON.stringify({result,errors:window.anyeErrors});document.body.append(e)}catch(e){const p=document.createElement("pre");p.id="anye-probe";p.textContent=JSON.stringify({error:String(e)});document.body.append(p)}},180)</script>';
@@ -83,6 +83,6 @@ const choose=process.argv.slice(2);for(const [name,item] of Object.entries(cases
   }
   results.push({label,requested:[width,height],image:[bytes.readUInt32BE(16),bytes.readUInt32BE(20)],fullImage:[fullBytes.readUInt32BE(16),fullBytes.readUInt32BE(20)],alternateFull,...data.result,errors:data.errors});console.log(name,label,JSON.stringify({viewport:data.result.initial.viewport,image:results.at(-1).image,docWidth:data.result.initial.docWidth}))
  }}finally{fs.unlinkSync(temp);fs.unlinkSync(wrapper);fs.unlinkSync(shotWrapper)}
- fs.writeFileSync(path.join(out,"direct-browser-results.json"),JSON.stringify({status:"pass",method:"Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",browser:path.basename(browser),results},null,2)+"\n");
+ fs.writeFileSync(path.join(out,"direct-browser-results.json"),JSON.stringify({status:"pass",date:new Date().toISOString(),method:"Chromium CLI dump-dom with control probe + separate default-state direct screenshots; narrow 390px same-origin iframe, not full mobile device emulation; browser stderr infrastructure warnings not audited; no human outcome/CLS",browser:path.basename(browser),results},null,2)+"\n");
 }
 

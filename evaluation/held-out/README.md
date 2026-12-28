@@ -14,3 +14,5 @@ node scripts/anye-qualification.mjs --dir .anye-held-out --candidate v2.2-dis
 ```
 
 Status: **planned; no completed independent candidates or human review**. A frozen brief is not quality evidence.
+
+Once actual screenshot pairs exist, run `node scripts/anye-review.mjs --dir .anye-held-out --out anonymous-review.html`, inspect the runnable anonymous outputs and applicable state evidence, and use the offline review form to record judgments. It does not export the private map. Before reviewers see it, inspect the actual images for variant-identifying labels. No HTML is produced for an empty plan.

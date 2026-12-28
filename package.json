@@ -27,7 +27,8 @@
     "session": "node scripts/anye-session.mjs",
     "benchmark:plan": "node scripts/anye-benchmark.mjs init",
     "benchmark:report": "node scripts/anye-benchmark.mjs report",
-    "benchmark:qualify": "node scripts/anye-qualification.mjs"
+    "benchmark:qualify": "node scripts/anye-qualification.mjs",
+    "benchmark:review": "node scripts/anye-review.mjs"
   },
   "keywords": [
     "design-system",

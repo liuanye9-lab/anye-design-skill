@@ -17,8 +17,9 @@
     "pending": 12,
     "invalid": 0,
     "qualification": "not-ready",
-    "testCount": 41,
-    "passingTests": 41
+    "testCount": 43,
+    "passingTests": 43,
+    "anonymousReviewEmptyPlan": "refuses missing screenshot pairs"
   },
   "scope": "Real CLI planning and non-browser tests only. No independent outputs, human observations, or new visual evidence. UI01/UI02 direct rerun blocked by missing Chromium binary."
 }

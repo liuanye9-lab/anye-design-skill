@@ -25,7 +25,7 @@
 
 - UI04：新的 [曲线与内容槽实验](../../evaluation/knowledge-studies/UI04/README.md)，具体曲线的法向偏移与同形缩小存在数值差异；实际 Edge 交互和全页截图已核实。
 - UI05：新的 [量值编码与裁剪实验](../../evaluation/knowledge-studies/UI05/README.md)，数学面积比及真实旧容器测量数据反推裁剪，实际 Edge 交互与全页截图；不能推导人类估计值或美学改进。
-- 新 [直接浏览器验证工具](../../evaluation/knowledge-studies/verify-direct.mjs) 解决本轮 CDP Page.enable 超时障碍，仅覆盖定向 DOM 交互和截图。原一般 CDP E2E 审计仍失败；非浏览器测试 41/41 通过（包含知识索引、共享素材完整性、盲测绝对验收和独立性记录验证）。不能宣称整个工程审核均通过。
+- 新 [直接浏览器验证工具](../../evaluation/knowledge-studies/verify-direct.mjs) 解决本轮 CDP Page.enable 超时障碍，仅覆盖定向 DOM 交互和截图。原一般 CDP E2E 审计仍失败；非浏览器测试 43/43 通过（包含知识索引、共享素材完整性、盲测绝对验收和独立性记录验证）。不能宣称整个工程审核均通过。
 
 ## 最小实验计划（四个分支均有原始教具；真人试验与迁移待验）
 

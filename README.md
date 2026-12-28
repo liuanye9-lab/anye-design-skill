@@ -94,7 +94,7 @@ node --test tests/*.test.mjs
 
 ## 独立迁移候选验证（2026-12-28）
 
-[冻结的双任务盲测材料、共享资产与验收方式](evaluation/held-out/README.md)。当前 41 项非浏览器测试通过；12 个待生成作品/12 组待比较，真实偏好和绝对质量结论尚未测量。实验工具不作为普通设计工作强制流程。
+[冻结的双任务盲测材料、共享资产与验收方式](evaluation/held-out/README.md)。当前 43 项非浏览器测试通过；12 个待生成作品/12 组待比较，真实偏好和绝对质量结论尚未测量。实验工具不作为普通设计工作强制流程。
 
 ```sh
 node scripts/anye-benchmark.mjs init --tasks evaluation/held-out/tasks.json --out .anye-held-out --runs 2 --variants baseline,v2.1,v2.2-dis

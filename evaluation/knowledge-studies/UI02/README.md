@@ -37,3 +37,7 @@ node evaluation/knowledge-studies/verify-direct.mjs UI02
 ```
 
 The current Linux Chromium wrapper failed with exit 127 (missing executable), so new real-browser evidence remains pending. The UI01 geometry check allows a 0.05px subpixel tolerance, while text, IDs and fonts remain strict. This is not human evidence.
+
+## Actual preview CI recovery (2026-12-28)
+
+The [real Chromium CI run](../CI-RENDER-EVIDENCE.md) subsequently completed true desktop/tablet/mobile CDP tests and separate direct CLI viewport/iframe checks; the references to blocked local rendering above are the earlier historical attempts. Real screenshots are in the GitHub run artifact; the coordinator has not yet downloaded and inspected the images. This is actual technical evidence, not human participant data or a claim of aesthetic preference.

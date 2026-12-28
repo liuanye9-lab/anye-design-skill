@@ -8,6 +8,7 @@ on:
       - '.github/workflows/design-render-preview.yml'
       - 'kits/craft-studies/**'
       - 'evaluation/knowledge-studies/**/*.mjs'
+      - 'evaluation/transfer-studies/low-water/site/**'
       - 'scripts/lib/**'
       - 'tests/**'
   workflow_dispatch:
@@ -88,6 +89,35 @@ jobs:
         run: |
           set -o pipefail
           ANYE_EVIDENCE_OUT="$ARTIFACT_DIR/direct" node evaluation/knowledge-studies/verify-direct.mjs UI02 2>&1 | tee "$ARTIFACT_DIR/UI02-direct.log"
+      - name: LOW WATER original website real viewport and state checks
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -o pipefail
+          ANYE_EVIDENCE_OUT="$ARTIFACT_DIR" node evaluation/transfer-studies/low-water/site/verify.mjs 2>&1 | tee "$ARTIFACT_DIR/low-water.log"
+      - name: Text transport of selected real captures for visual review
+        if: always() && steps.environment.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$ARTIFACT_DIR/review-transport"
+          for rel in cdp/UI01/desktop.png cdp/UI01/mobile.png cdp/UI02/desktop.png cdp/UI02/mobile.png low-water/desktop-full.png low-water/mobile-full.png low-water/mobile-programme.png; do
+            src="$ARTIFACT_DIR/$rel"
+            if [[ ! -f "$src" ]]; then
+              echo "Missing selected actual capture: $rel"
+              continue
+            fi
+            label="${rel//\//-}"
+            label="${label%.png}"
+            dst="$ARTIFACT_DIR/review-transport/$label.jpg"
+            # Conversion only: preserve actual dimensions, crop and pixels'
+            # arrangement. PNG originals remain in the uploaded artifact.
+            ffmpeg -loglevel error -y -i "$src" -frames:v 1 -q:v 3 -pix_fmt yuvj444p "$dst"
+            printf 'ANYE_CAPTURE_BEGIN %s %s %s\n' "$label" "$(wc -c < "$dst")" "$(sha256sum "$dst" | cut -d ' ' -f 1)"
+            base64 -w 4096 "$dst" | sed 's/^/ANYE_CAPTURE_DATA /'
+            echo
+            printf 'ANYE_CAPTURE_END %s\n' "$label"
+          done
       - name: Retain actual output even if a check failed
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

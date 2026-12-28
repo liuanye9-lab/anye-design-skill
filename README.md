@@ -35,8 +35,8 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 - [曲率、胶囊与间距互动研究](kits/craft-studies/continuous-corners.html)：原始、可运行的数学及视觉样本；[实际桌面/手机验证证据](evaluation/CRAFT-STUDY.md)，不是苹果私有曲线或质量认证。
 - [Studio protocol](references/foundations/studio.md)：把机制变成原创视觉与可追溯评审，人工审美决定独立于工程通过。
 
-- [UI01 深读与任务相关视觉焦点实验](references/knowledge-core/studies/UI01-VISUAL-HIERARCHY.md)：视觉搜索研究、图底、两个任务与三种显著性条件（实屏与人工验收待完成）。
-- [UI02 深读与间距关系实验](references/knowledge-core/studies/UI02-SPATIAL-GROUPING.md)：从原始研究、Apple 和其他正式设计资源到可运行控制变量实验（实屏与人工验收待完成）。
+- [UI01 深读与任务相关视觉焦点实验](references/knowledge-core/studies/UI01-VISUAL-HIERARCHY.md)：视觉搜索研究、图底、两个任务与三种显著性条件（CI 实际桌面/平板/手机布局及交互测试通过，截图视觉复核与人工验收待完成）。
+- [UI02 深读与间距关系实验](references/knowledge-core/studies/UI02-SPATIAL-GROUPING.md)：从原始研究、Apple 和其他正式设计资源到可运行控制变量实验（CI 实际桌面/平板/手机布局及交互测试通过，截图视觉复核与人工验收待完成）。
 
 - [UI03 深读与光学排版实验](references/knowledge-core/studies/UI03-TYPOGRAPHY-OPTICS.md)：Apple optical sizing、真实 OpenType 度量和中文混排；[真实字体文件几何证据](evaluation/knowledge-studies/UI03/README.md)，桌面及 390px iframe 实际布局/控件验证通过，人工阅读待验。
 
@@ -95,7 +95,7 @@ node --test tests/*.test.mjs
 
 ## 独立迁移候选验证（2026-12-28）
 
-[冻结的双任务盲测材料、共享资产与验收方式](evaluation/held-out/README.md)。当前 50 项非浏览器测试通过；12 份已核验独立任务输入（未运行 Agent）；12 个待生成作品/12 组待比较，真实偏好和绝对质量结论尚未测量。两个 Skill 版本已锁定真实提交并验证运行文件哈希。查看 [准备证据](evaluation/held-out/packet-preparation-evidence.json)。实验工具不作为普通设计工作强制流程。
+[冻结的双任务盲测材料、共享资产与验收方式](evaluation/held-out/README.md)。当前 50 项非浏览器测试与 [CI 全套 53 项含浏览器测试](evaluation/knowledge-studies/CI-RENDER-EVIDENCE.md) 通过；12 份已核验独立任务输入（未运行 Agent）；12 个待生成作品/12 组待比较，真实偏好和绝对质量结论尚未测量。两个 Skill 版本已锁定真实提交并验证运行文件哈希。查看 [准备证据](evaluation/held-out/packet-preparation-evidence.json)。实验工具不作为普通设计工作强制流程。
 
 ```sh
 node scripts/anye-benchmark.mjs init --tasks evaluation/held-out/tasks.json --out .anye-held-out --runs 2 --variants baseline,v2.1,v2.2-dis

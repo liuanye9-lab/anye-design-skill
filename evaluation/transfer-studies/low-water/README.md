@@ -44,3 +44,7 @@ SHA-256 for the checked artifacts:
 ## How a human can judge this artifact
 
 Given the two final images, first say in your own words what they communicate. On the poster, does the visual character belong to the particular subject, or merely feel like generic tasteful editorial design? On the invite, what are the session/time/place, and how easy are they to find? Which decisions would you preserve or remove? Is the artwork independently good enough, regardless of the study's rationale? The answers are hypotheses to collect, not fabricated feedback. The specimen does not qualify the Skill; qualification requires the separate frozen repeated comparisons.
+
+## Responsive web transfer
+
+A [runnable original website](site/index.html) extends the same identity across an exhibition landing area and an interactive programme; [design and verification notes](site/README.md). It is a self-authored transfer specimen, not part of the blinded trial. Actual browser/visual verification is pending.

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Low Water — A field exhibition</title>
+<link rel="preload" href="fonts/barlow-condensed-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="programme.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap">
+<a class="wordmark" href="#main" aria-label="Low Water home"><span>LOW</span> <span>WATER</span></a>
+<nav aria-label="Main navigation"><a href="#exhibition">Exhibition</a><a href="#programme">Programme</a><a href="#visit">Visit</a></nav>
+</header>
+<main id="main">
+<section class="hero wrap" id="exhibition" aria-labelledby="title">
+  <div class="hero-copy">
+    <p class="eyebrow">A FICTIONAL FIELD EXHIBITION</p>
+    <h1 id="title" aria-label="Low Water"><span>LOW</span><span>WATER</span></h1>
+    <div class="hero-description">
+      <p class="thesis">The changing edge<br class="wide-break"> of land and sea.</p>
+      <p class="lede">Three days of listening, observation and conversation about a landscape shaped by the tide.</p>
+    </div>
+    <div class="hero-visit">
+      <p><strong>17–19 October 2026</strong><br>Harbour Field Station</p>
+      <a class="text-link" href="#programme">View programme <span aria-hidden="true">↘</span></a>
+    </div>
+  </div>
+  <figure class="hero-image">
+    <img src="../assets/estuary.jpg" alt="A figure in an ochre coat looks across curving water and exposed tidal mud. An imagined estuary." width="1122" height="1402" fetchpriority="high">
+    <figcaption>Imagined estuary · generated concept photograph</figcaption>
+  </figure>
+</section>
+
+<section id="programme" class="programme" aria-labelledby="programme-title">
+  <div class="wrap programme-inner">
+    <div class="programme-heading">
+      <div><p class="eyebrow">17–19 OCTOBER</p><h2 id="programme-title">Programme</h2></div>
+      <p>Guided walks, conversations and quiet exhibition sessions. Free entry in this fictional programme.</p>
+    </div>
+    <div class="filter-wrap">
+      <div class="filters" role="group" aria-label="Filter programme by day">
+        <button type="button" aria-pressed="true" data-day="all">All days</button>
+        <button type="button" aria-pressed="false" data-day="sat">Sat 17</button>
+        <button type="button" aria-pressed="false" data-day="sun">Sun 18</button>
+        <button type="button" aria-pressed="false" data-day="mon">Mon 19</button>
+        <span class="waterline" aria-hidden="true"></span>
+      </div>
+      <p class="count" id="count" aria-live="polite">5 sessions</p>
+    </div>
+    <div id="sessions">
+      <details class="session" data-day="sat" data-session="walk">
+        <summary>
+          <span class="session-time"><strong>10:30–11:30</strong><small>Saturday 17 October</small></span>
+          <span class="session-title">Shoreline listening walk</span>
+          <span class="session-type">Guided walk</span>
+          <span class="expand-symbol" aria-hidden="true"></span>
+        </summary>
+        <div class="session-details"><p>Explore an estuary through sound and observation with a guide. A shared hour of attentive listening.</p><p><strong>Meeting point</strong><br>Harbour Field Station</p></div>
+      </details>
+      <details class="session" data-day="sat" data-session="reading">
+        <summary>
+          <span class="session-time"><strong>14:00–15:00</strong><small>Saturday 17 October</small></span>
+          <span class="session-title">Reading the changing edge</span>
+          <span class="session-type">Conversation</span>
+          <span class="expand-symbol" aria-hidden="true"></span>
+        </summary>
+        <div class="session-details"><p>Look at imagined shoreline images and discuss how the boundary between land and water can change the way a place is understood.</p><p><strong>Meeting point</strong><br>Harbour Field Station</p></div>
+      </details>
+      <details class="session" data-day="sun" data-session="field">
+        <summary>
+          <span class="session-time"><strong>11:00–12:00</strong><small>Sunday 18 October</small></span>
+          <span class="session-title">Field notes</span>
+          <span class="session-type">Workshop</span>
+          <span class="expand-symbol" aria-hidden="true"></span>
+        </summary>
+        <div class="session-details"><p>Use a notebook to record textures, boundaries and small observations. No previous drawing experience is assumed.</p><p><strong>Meeting point</strong><br>Harbour Field Station</p></div>
+      </details>
+      <details class="session" data-day="sun" data-session="still">
+        <summary>
+          <span class="session-time"><strong>15:00–16:00</strong><small>Sunday 18 October</small></span>
+          <span class="session-title">A still hour</span>
+          <span class="session-type">Exhibition</span>
+          <span class="expand-symbol" aria-hidden="true"></span>
+        </summary>
+        <div class="session-details"><p>A quiet viewing session for projected images and reflective notes on the estuary.</p><p><strong>Meeting point</strong><br>Harbour Field Station</p></div>
+      </details>
+      <details class="session" data-day="mon" data-session="closing">
+        <summary>
+          <span class="session-time"><strong>16:00–17:00</strong><small>Monday 19 October</small></span>
+          <span class="session-title">What remains</span>
+          <span class="session-type">Closing conversation</span>
+          <span class="expand-symbol" aria-hidden="true"></span>
+        </summary>
+        <div class="session-details"><p>Share observations from the exhibition and consider what the experience changes about how we notice a landscape.</p><p><strong>Meeting point</strong><br>Harbour Field Station</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="visit" class="visit wrap" aria-labelledby="visit-title">
+  <h2 id="visit-title">Visit</h2>
+  <div><p class="visit-location">Harbour Field Station<br>17–19 October 2026</p><p>This is a fictional exhibition concept. The venue, sessions and dates are illustrative; there is no live event, booking or travel service.</p></div>
+  <a href="#exhibition" class="text-link">Back to exhibition <span aria-hidden="true">↑</span></a>
+</section>
+</main>
+<footer class="footer wrap"><span>LOW WATER</span><span>Original fictional design study</span></footer>
+</body>
+</html>

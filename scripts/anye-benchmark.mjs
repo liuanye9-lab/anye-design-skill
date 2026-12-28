@@ -20,7 +20,7 @@ export function initBenchmark(dir, tasks, runs = 2, variants = DEFAULT_VARIANTS)
   const assignments = [], reviews = [], metrics = [];
   for (const task of tasks) for (let run = 1; run <= runs; run++) {
     const ids = variants.map(variant => ({ id: randomBytes(8).toString("hex"), variant }));
-    for (const a of ids) metrics.push({ task: task.id, run, artifact: a.id, variant: a.variant, model: "", promptVersion: "", timeSeconds: null, iterations: null, engineering: "not-tested", ux: "not-tested", evidence: "", contextId: "", independentContext: false, briefHash: "", assetsHash: "", toolsHash: "", budget: "", actualTaskEvidence: "", visualEvidence: [], motionEvidence: "" });
+    for (const a of ids) metrics.push({ task: task.id, run, artifact: a.id, variant: a.variant, model: "", promptVersion: "", timeSeconds: null, iterations: null, engineering: "not-tested", ux: "not-tested", evidence: "", contextId: "", independentContext: false, briefHash: "", assetsHash: "", skillProjectionHash: "", toolsHash: "", budget: "", actualTaskEvidence: "", visualEvidence: [], motionEvidence: "" });
     for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
       const pair = [ids[i], ids[j]];
       if (randomInt(2)) pair.reverse();

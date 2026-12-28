@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "status": "prepared-only",
+  "evidenceDate": "2026-12-28",
+  "actualPreparedBaselinePackets": 4,
+  "actualPreflightInventoryVerified": 12,
+  "actualAgentRuns": 0,
+  "actualIndependentContexts": 0,
+  "actualCandidatePackets": 8,
+  "actualHumanComparisons": 0,
+  "taskInputs": [
+    {
+      "task": "sill-architectural-brand",
+      "preparedAttempts": 6,
+      "briefHash": "dd504ef472c6c5ac11c1b868da633cf2af32cf62e2be788ba4228189d920fa34",
+      "assetsHash": "731c24f0c27c8f6780fc7533362785168705eeb93aea166638c7a76192429aaa",
+      "commonFilesPerPacket": 2
+    },
+    {
+      "task": "studio-inspection",
+      "preparedAttempts": 6,
+      "briefHash": "b769829479098f5097effc5cf9bae26649f1cddf1316483c13620b25f66ee0dc",
+      "assetsHash": "none",
+      "commonFilesPerPacket": 1
+    }
+  ],
+  "notes": "Actual coordinator-side preparation and byte inventory verification of all 12 packets, from the frozen brief files and two non-truncated GitHub commit trees. Each projected runtime blob was verified against its Git blob SHA and byte size. v2.1 is the historical commit explicitly titled 2.1 preview, not assumed to be the exact prompt used by the previously rejected brand prototype. v2.2-dis is pinned to the most recent content-changing skill commit before this preparation stage. Common input hashes matched for all six attempts per task; skill projection hashes matched within each arm. Receipts and generator bundles remain private in this workspace. No generator launched, no independent context attested, no actual model/tool/budget/result or aesthetic inference. If the temporary workspace is lost, reconstruct inputs from the checked manifest and pinned commits with a fresh private plan.",
+  "arms": [
+    {
+      "arm": "baseline",
+      "prepared": 4,
+      "preflightVerified": 4,
+      "promptRevision": "no-skill",
+      "skillProjectionHash": "none"
+    },
+    {
+      "arm": "v2.1",
+      "prepared": 4,
+      "preflightVerified": 4,
+      "promptRevision": "55223c54dcd61152eab3cbed8c2a313639d38e4a",
+      "gitTree": "1d98eeb759e70eaad407aaf22517cc29c0b72ae7",
+      "runtimeFiles": 59,
+      "skillProjectionHash": "4eec30deccc7a61bc9e15c28e62b7838319d0b9e9d6e1f74714c50d5e29d6560"
+    },
+    {
+      "arm": "v2.2-dis",
+      "prepared": 4,
+      "preflightVerified": 4,
+      "promptRevision": "f4a0a22c8f4d9c6295b67f610ecbc2d125e09e27",
+      "gitTree": "ea3e9081bac19f62040d423afb56ecc61c00d6dc",
+      "runtimeFiles": 98,
+      "skillProjectionHash": "613bd4663bb9ce36e7406c30a1b7b06335be4fd6976e93bf0e66d9624c58a619"
+    }
+  ]
+}

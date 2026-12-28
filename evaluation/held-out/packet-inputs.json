@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "sill-architectural-brand",
+      "briefFile": "sill/brief.md",
+      "briefSha256": "dd504ef472c6c5ac11c1b868da633cf2af32cf62e2be788ba4228189d920fa34",
+      "assets": [
+        {
+          "source": "sill/assets/sill-hero.jpg",
+          "destination": "assets/sill-hero.jpg",
+          "sha256": "9b828dacf03f1c1b1e8686cff8f99a07267159d0f6e9246fd815114ef12c6bba"
+        }
+      ]
+    },
+    {
+      "id": "studio-inspection",
+      "briefFromTasks": true,
+      "briefSha256": "b769829479098f5097effc5cf9bae26649f1cddf1316483c13620b25f66ee0dc",
+      "assets": []
+    }
+  ]
+}

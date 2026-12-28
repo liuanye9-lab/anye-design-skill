@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {mkdtempSync,readFileSync,writeFileSync,rmSync} from "node:fs";
+import {mkdtempSync,mkdirSync,readFileSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {resolve} from "node:path";
 import {initBenchmark,aggregate} from "../scripts/anye-benchmark.mjs";
@@ -29,3 +29,16 @@ test("empty plan never qualifies or generates a win rate",()=>scenario(o=>{const
 test("relative winner can be absolutely rejected",()=>scenario(o=>{fakeReady(o);const {dir,a,r,m}=o;r[0].absoluteCraft={left:"rejected",right:"rejected"};const g=aggregate(a,r).groups[0];assert.equal(g.wins[candidate],4);assert.equal(g.bothRejected,1);assert.ok(qualify(dir,a,r,m).issues.some(x=>x.includes("Candidate rejected")))}));
 test("eligibility is not release; duplicated context and altered tools block",()=>scenario(o=>{fakeReady(o);const {dir,a,r,m}=o;assert.equal(qualify(dir,a,r,m).status,"eligible-for-human-release-review");m[1].contextId=m[0].contextId;m[1].toolsHash="c".repeat(64);const result=qualify(dir,a,r,m);assert.equal(result.status,"not-ready");assert.ok(result.issues.some(x=>x.includes("Context reused")));assert.ok(result.issues.some(x=>x.includes("Mismatched common conditions")))}));
 test("self-review and missing files cannot qualify",()=>scenario(o=>{fakeReady(o);const {dir,a,r,m}=o;r[0].reviewerMode="self-review";m[0].evidence="../outside.html";const v=qualify(dir,a,r,m);assert.equal(v.status,"not-ready");assert.ok(v.issues.some(x=>x.includes("Missing valid human")));assert.ok(v.issues.some(x=>x.includes("Missing runnable")))}));
+
+test("held-out qualification requires prepared input receipts that match actual declared execution",()=>scenario(o=>{
+ fakeReady(o);const {dir,a,r,m}=o;
+ assert.ok(qualify(dir,a,r,m,candidate,true).issues.some(x=>x.includes("prepared input receipt")));
+ const receipts=resolve(dir,"packets.private");mkdirSync(receipts);
+ for(const v of m){
+  v.skillProjectionHash=v.variant==="baseline"?"none":"d".repeat(64);
+  writeFileSync(resolve(receipts,v.artifact+".json"),JSON.stringify({receiptStatus:"prepared-only",assignment:{id:v.artifact,task:v.task,run:v.run,variant:v.variant},promptRevision:v.promptVersion,briefHash:v.briefHash,assetsHash:v.assetsHash,skillProjectionHash:v.skillProjectionHash}));
+ }
+ assert.equal(qualify(dir,a,r,m,candidate,true).status,"eligible-for-human-release-review");
+ m.find(v=>v.variant===candidate).skillProjectionHash="e".repeat(64);
+ assert.ok(qualify(dir,a,r,m,candidate,true).issues.some(x=>x.includes("prepared input receipt")));
+}));

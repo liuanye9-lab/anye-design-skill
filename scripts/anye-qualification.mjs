@@ -11,7 +11,7 @@ function validFile(root,p){
  if(!nonempty(p)||isAbsolute(p))return false;
  try{const target=realpathSync(resolve(root,p)),rel=relative(realpathSync(root),target);return !!rel&&!rel.startsWith("..")&&!isAbsolute(rel)&&statSync(target).isFile()&&statSync(target).size>0}catch{return false}
 }
-export function qualify(dir,assignments,reviews,metrics,candidate="v2.2-dis"){
+export function qualify(dir,assignments,reviews,metrics,candidate="v2.2-dis",requirePackets=false){
  const issues=[],expected=new Map(),actual=new Map(),contexts=new Set(),conditions=new Map(),revisions=new Map(),byReview=new Map();
  const runs=new Map(),stats=new Map();
  for(const a of assignments)for(const side of ["left","right"]){
@@ -24,6 +24,17 @@ export function qualify(dir,assignments,reviews,metrics,candidate="v2.2-dis"){
  for(const [id,e] of expected){
   const m=actual.get(id);if(!m){issues.push("Missing record "+id);continue}
   if(m.task!==e.task||m.run!==e.run||m.variant!==e.variant)issues.push("Wrong assignment "+id);
+  if(requirePackets){
+   try{
+    if(!/^[0-9a-f]{16}$/.test(id))throw Error("Invalid artifact ID");
+    const receipt=read(resolve(dir,"packets.private",id+".json")),a=receipt.assignment;
+    if(receipt.receiptStatus!=="prepared-only"||a?.id!==id||a.task!==e.task||a.run!==e.run||a.variant!==e.variant||
+      receipt.briefHash!==m.briefHash||receipt.assetsHash!==m.assetsHash||receipt.promptRevision!==m.promptVersion||
+      receipt.skillProjectionHash!==m.skillProjectionHash||
+      (e.variant==="baseline"?receipt.skillProjectionHash!=="none":!digest(receipt.skillProjectionHash)))throw Error("Mismatch");
+   }catch{issues.push("Missing or mismatched prepared input receipt "+id)}
+  }
+
   if(m.independentContext!==true||!nonempty(m.contextId))issues.push("Fresh independent context not attested "+id);
   else if(contexts.has(m.contextId))issues.push("Context reused "+id);else contexts.add(m.contextId);
   if(!nonempty(m.model)||!nonempty(m.promptVersion)||!nonempty(m.budget)||!digest(m.briefHash)||!digest(m.toolsHash)||!(digest(m.assetsHash)||m.assetsHash==="none"))issues.push("Unpinned conditions or variant revision "+id);
@@ -70,7 +81,7 @@ export function qualify(dir,assignments,reviews,metrics,candidate="v2.2-dis"){
 function main(){
  const option=(key,fallback)=>{const i=process.argv.indexOf(key);return i<0?fallback:process.argv[i+1]};
  const dir=resolve(option("--dir",".anye-held-out")),candidate=option("--candidate","v2.2-dis");
- const result=qualify(dir,read(resolve(dir,"assignments.private.json")).assignments,read(resolve(dir,"reviews.json")).reviews,read(resolve(dir,"run-metrics.json")).metrics,candidate);
+ const result=qualify(dir,read(resolve(dir,"assignments.private.json")).assignments,read(resolve(dir,"reviews.json")).reviews,read(resolve(dir,"run-metrics.json")).metrics,candidate,process.argv.includes("--require-packets"));
  writeFileSync(resolve(dir,"qualification-report.json"),JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result,null,2));if(result.status==="not-ready")process.exitCode=1;
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve(fileURLToPath(import.meta.url))){try{main()}catch(e){console.error(e.message);process.exitCode=2}}

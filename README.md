@@ -4,15 +4,17 @@
 
 v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被真实用户明确否定其视觉质量。2.1 不再把增加规则/分数当作设计进步：从产品叙事、视觉认知、光学排版、几何、空间、交互和动效第一性原理反推实现，默认追求 Apple 级精度而非套皮。首次品牌对照中两份作品均被人工拒绝，初次匿名评审相对偏好无 Skill 的 B，后续选择 A 作为讨论对象。这不是有增益的证据。当前预览采用更轻量的按需知识路由，避免把 Skill 变成限制 Agent 创造力的流程；新的对照验证尚未完成。
 
-## 设计工作流
+## Skill 调用逻辑：Design Coach × 双钻模型
 
-1. **Define**：明确用户、任务结果、品牌内核、内容与约束。
-2. **Explore**：在关键且尚未明确的方向上探索真正不同的视觉/交互方案；不强制数量，局部优化保留有效设计。
-3. **Implement**：以项目设计系统为先；从 Precision、Editorial、Technical、Industrial 等语言中有理由地选择、组合。Apple Precision 仍可用，但不是默认皮肤。以具体任务和底层关系为先。
-4. **Verify**：按任务选择必要检查，实际任务路径、真实视觉与独立审美反馈优先。
-5. **Learn**：把反馈提炼成有证据、适用条件和反例的知识，品味与不变量分离。
+从用户的初始意图出发，先解决正确的问题，再把正确的方案做好。双钻结构改编自 [Design Council 的 Double Diamond](https://www.designcouncil.org.uk/resources/the-double-diamond/)。
 
-工作流是工具箱，不是强制步骤。证据合同、多个方案及审计仅在能提升结果时启用。
+1. **Discover（发散问题）**：读取现有项目/素材，理解受众、目的、主题、核心诉求、真实内容与期望视觉体验；只追问影响设计结果的未知项。
+2. **Define（聚焦问题）**：收敛为可执行 brief：主信息、次信息、第一视觉焦点/关键任务、约束、验收证据。明确事实、假设及已确认选择。
+3. **Develop（发散方案）**：根据 brief 按需检索 UI / UX / Motion / Promotion 最小知识集、官方体系和开源实现；有价值时探索结构真正不同的方向，以可视化对照、专业术语、原理、边界与建议帮助人判断。
+4. **Deliver（聚焦方案）**：执行选定方向，以真实内容、实屏、行为及人工判断验证；局部问题局部修订，核心问题回到早期阶段。
+5. **Learn（复用）**：沉淀已确认的反馈、可复用提示词、证据、适用条件和反例。
+
+并非所有任务都需要四个交互阶段。局部修改或已明确方向直接完成；新项目和重大不确定性启用 Coach 共创；用户授权自主设计时，以可逆探索推进并披露假设。原则是每次只问一个真正能改变结果的问题。可视方案、证据合同和审计均按需启用。
 
 - [Skill 增益研究 / 反束缚](references/research/SKILL-LEVERAGE.md)
 - [实际主体与表现精度](references/foundations/visual-evidence.md)
@@ -20,7 +22,7 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 
 ## 人与 Agent 共创
 
-- [Design Coach](references/co-creation/COACH.md)：关键决策时主动补充专业术语、原理、方案和边界，人选择，Agent 执行。
+- [Design Coach](references/co-creation/COACH.md)：双钻引导、按风险选择共创程度、关键问题逐项收敛、过程反馈再学习。人判断，Agent 研究和执行。[Coach 行为与注意力成本验证计划](evaluation/coach/README.md)（待真实运行）。
 - [Prompt refinement](references/co-creation/prompt-refinement.md)：自然表达 → 精确术语 → 可执行提示词 → 真实验证 → 反馈复用，提升人的判断力与 Agent 的设计能力。
 - [技术词汇与3D选择](references/co-creation/tech-vocabulary.md)：从想表达的效果反推真实技术（图片/预渲染/Three.js/Blender，而不盲选库）。
 - [研究计划](references/research/RESEARCH-PROGRAM.md) 与 [品牌产品叙事案例](references/research/BRAND-NARRATIVE-CASE.md)：真实观察、原理、迁移、反例、实验、人工验收。

@@ -1,0 +1,718 @@
+{
+  "scope": "Four authored normal-text placements on solid sRGB surfaces, not a system certification or aesthetic score. Native Apple HIG is reference only, not an installed web theme.",
+  "standard": "WCAG 2.2 SC 1.4.3, 4.5:1 for normal text",
+  "rows": [
+    {
+      "system": "Material 3",
+      "mode": "light",
+      "variant": "generated brand",
+      "source": "SchemeTonalSpot with seed #356a53; onSurfaceVariant on surface is our chosen text placement",
+      "tokens": {
+        "canvas": "#f5fbf5",
+        "body": "#171d1a",
+        "secondary": "#404943",
+        "action": "#1f6a4e",
+        "onAction": "#ffffff",
+        "error": "#ba1a1a"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#171d1a",
+          "bg": "#f5fbf5",
+          "ratio": 16.2986,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#404943",
+          "bg": "#f5fbf5",
+          "ratio": 8.8807,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#ffffff",
+          "bg": "#1f6a4e",
+          "ratio": 6.5018,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#ba1a1a",
+          "bg": "#f5fbf5",
+          "ratio": 6.1529,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Material 3",
+      "mode": "dark",
+      "variant": "generated brand",
+      "source": "SchemeTonalSpot with seed #356a53; onSurfaceVariant on surface is our chosen text placement",
+      "tokens": {
+        "canvas": "#0f1512",
+        "body": "#dee4de",
+        "secondary": "#bfc9c2",
+        "action": "#8dd5b3",
+        "onAction": "#003826",
+        "error": "#ffb4ab"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#dee4de",
+          "bg": "#0f1512",
+          "ratio": 14.3077,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#bfc9c2",
+          "bg": "#0f1512",
+          "ratio": 10.8676,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#003826",
+          "bg": "#8dd5b3",
+          "ratio": 7.7188,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#ffb4ab",
+          "bg": "#0f1512",
+          "ratio": 10.8848,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Fluent 2",
+      "mode": "light",
+      "variant": "upstream theme",
+      "source": "Fluent v9 web themes; Teams high-contrast sample separately",
+      "tokens": {
+        "canvas": "#ffffff",
+        "body": "#242424",
+        "secondary": "#424242",
+        "action": "#0f6cbd",
+        "onAction": "#ffffff",
+        "error": "#b10e1c"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#242424",
+          "bg": "#ffffff",
+          "ratio": 15.5229,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#424242",
+          "bg": "#ffffff",
+          "ratio": 10.0497,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#ffffff",
+          "bg": "#0f6cbd",
+          "ratio": 5.3844,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#b10e1c",
+          "bg": "#ffffff",
+          "ratio": 7.121,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Fluent 2",
+      "mode": "dark",
+      "variant": "upstream theme",
+      "source": "Fluent v9 web themes; Teams high-contrast sample separately",
+      "tokens": {
+        "canvas": "#292929",
+        "body": "#ffffff",
+        "secondary": "#d6d6d6",
+        "action": "#115ea3",
+        "onAction": "#ffffff",
+        "error": "#dc626d"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#ffffff",
+          "bg": "#292929",
+          "ratio": 14.5482,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#d6d6d6",
+          "bg": "#292929",
+          "ratio": 10.0098,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#ffffff",
+          "bg": "#115ea3",
+          "ratio": 6.6587,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#dc626d",
+          "bg": "#292929",
+          "ratio": 4.1643,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "system": "Fluent 2",
+      "mode": "high contrast",
+      "variant": "upstream theme",
+      "source": "Fluent v9 web themes; Teams high-contrast sample separately",
+      "tokens": {
+        "canvas": "#000000",
+        "body": "#ffffff",
+        "secondary": "#ffffff",
+        "action": "#ffffff",
+        "onAction": "#000000",
+        "error": "#ffffff"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#ffffff",
+          "bg": "#000000",
+          "ratio": 21,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#ffffff",
+          "bg": "#000000",
+          "ratio": 21,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#000000",
+          "bg": "#ffffff",
+          "ratio": 21,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#ffffff",
+          "bg": "#000000",
+          "ratio": 21,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Carbon",
+      "mode": "light",
+      "variant": "upstream theme",
+      "source": "Carbon core themes + actual primary-button component token",
+      "tokens": {
+        "canvas": "#ffffff",
+        "body": "#161616",
+        "secondary": "#525252",
+        "action": "#0f62fe",
+        "onAction": "#ffffff",
+        "error": "#da1e28"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#161616",
+          "bg": "#ffffff",
+          "ratio": 18.0962,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#525252",
+          "bg": "#ffffff",
+          "ratio": 7.8139,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#ffffff",
+          "bg": "#0f62fe",
+          "ratio": 5.0017,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#da1e28",
+          "bg": "#ffffff",
+          "ratio": 5.0031,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Carbon",
+      "mode": "dark",
+      "variant": "upstream theme",
+      "source": "Carbon core themes + actual primary-button component token",
+      "tokens": {
+        "canvas": "#161616",
+        "body": "#f4f4f4",
+        "secondary": "#c6c6c6",
+        "action": "#0f62fe",
+        "onAction": "#ffffff",
+        "error": "#ff8389"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#f4f4f4",
+          "bg": "#161616",
+          "ratio": 16.4531,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#c6c6c6",
+          "bg": "#161616",
+          "ratio": 10.5942,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#ffffff",
+          "bg": "#0f62fe",
+          "ratio": 5.0017,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#ff8389",
+          "bg": "#161616",
+          "ratio": 7.6347,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Spectrum",
+      "mode": "light",
+      "variant": "upstream aliases",
+      "source": "Spectrum generated compatibility tokens, recursive mode-aware aliases",
+      "tokens": {
+        "canvas": "rgb(255, 255, 255)",
+        "body": "rgb(41, 41, 41)",
+        "secondary": "rgb(80, 80, 80)",
+        "action": "rgb(59, 99, 251)",
+        "onAction": "rgb(255, 255, 255)",
+        "error": "rgb(215, 50, 32)"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "rgb(41, 41, 41)",
+          "bg": "rgb(255, 255, 255)",
+          "ratio": 14.5482,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "rgb(80, 80, 80)",
+          "bg": "rgb(255, 255, 255)",
+          "ratio": 8.0633,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(59, 99, 251)",
+          "ratio": 4.8124,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "rgb(215, 50, 32)",
+          "bg": "rgb(255, 255, 255)",
+          "ratio": 4.8093,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Spectrum",
+      "mode": "dark",
+      "variant": "upstream aliases",
+      "source": "Spectrum generated compatibility tokens, recursive mode-aware aliases",
+      "tokens": {
+        "canvas": "rgb(17, 17, 17)",
+        "body": "rgb(219, 219, 219)",
+        "secondary": "rgb(175, 175, 175)",
+        "action": "rgb(64, 105, 253)",
+        "onAction": "rgb(255, 255, 255)",
+        "error": "rgb(252, 67, 46)"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "rgb(219, 219, 219)",
+          "bg": "rgb(17, 17, 17)",
+          "ratio": 13.6385,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "rgb(175, 175, 175)",
+          "bg": "rgb(17, 17, 17)",
+          "ratio": 8.6087,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(64, 105, 253)",
+          "ratio": 4.5093,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "rgb(252, 67, 46)",
+          "bg": "rgb(17, 17, 17)",
+          "ratio": 5.3784,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Ant Design",
+      "mode": "light",
+      "variant": "upstream theme",
+      "source": "Ant getDesignToken; authored custom button and error placements, not full Ant component styles",
+      "tokens": {
+        "canvas": "#ffffff",
+        "body": "rgba(0,0,0,0.88)",
+        "secondary": "rgba(0,0,0,0.65)",
+        "action": "#1677ff",
+        "onAction": "#fff",
+        "error": "#ff4d4f"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "rgba(0,0,0,0.88)",
+          "bg": "#ffffff",
+          "ratio": 16.5584,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "rgba(0,0,0,0.65)",
+          "bg": "#ffffff",
+          "ratio": 6.9776,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#fff",
+          "bg": "#1677ff",
+          "ratio": 4.1041,
+          "pass": false
+        },
+        {
+          "role": "error message",
+          "fg": "#ff4d4f",
+          "bg": "#ffffff",
+          "ratio": 3.2677,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "system": "Ant Design",
+      "mode": "dark",
+      "variant": "upstream theme",
+      "source": "Ant getDesignToken; authored custom button and error placements, not full Ant component styles",
+      "tokens": {
+        "canvas": "#141414",
+        "body": "rgba(255,255,255,0.85)",
+        "secondary": "rgba(255,255,255,0.65)",
+        "action": "#1668dc",
+        "onAction": "#fff",
+        "error": "#dc4446"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "rgba(255,255,255,0.85)",
+          "bg": "#141414",
+          "ratio": 13.4021,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "rgba(255,255,255,0.65)",
+          "bg": "#141414",
+          "ratio": 8.1857,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#fff",
+          "bg": "#1668dc",
+          "ratio": 5.1881,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#dc4446",
+          "bg": "#141414",
+          "ratio": 4.3498,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "system": "Material 3",
+      "mode": "light",
+      "variant": "higher contrast",
+      "source": "SchemeTonalSpot with seed #356a53; onSurfaceVariant on surface is our chosen text placement",
+      "tokens": {
+        "canvas": "#f5fbf5",
+        "body": "#000000",
+        "secondary": "#000000",
+        "action": "#003322",
+        "onAction": "#ffffff",
+        "error": "#600004"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#000000",
+          "bg": "#f5fbf5",
+          "ratio": 19.9999,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#000000",
+          "bg": "#f5fbf5",
+          "ratio": 19.9999,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#ffffff",
+          "bg": "#003322",
+          "ratio": 14.0315,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#600004",
+          "bg": "#f5fbf5",
+          "ratio": 13.3411,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Material 3",
+      "mode": "dark",
+      "variant": "higher contrast",
+      "source": "SchemeTonalSpot with seed #356a53; onSurfaceVariant on surface is our chosen text placement",
+      "tokens": {
+        "canvas": "#0f1512",
+        "body": "#ffffff",
+        "secondary": "#ffffff",
+        "action": "#b9ffdc",
+        "onAction": "#000000",
+        "error": "#ffece9"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#ffffff",
+          "bg": "#0f1512",
+          "ratio": 18.4808,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#ffffff",
+          "bg": "#0f1512",
+          "ratio": 18.4808,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#000000",
+          "bg": "#b9ffdc",
+          "ratio": 18.4003,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#ffece9",
+          "bg": "#0f1512",
+          "ratio": 16.2163,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Fluent 2",
+      "mode": "dark",
+      "variant": "paired status surface",
+      "source": "Authored alternate placement with Fluent danger foreground and danger background aliases",
+      "tokens": {
+        "canvas": "#292929",
+        "body": "#ffffff",
+        "secondary": "#d6d6d6",
+        "action": "#115ea3",
+        "onAction": "#ffffff",
+        "error": "#dc626d",
+        "errorSurface": "#3b0509"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "#ffffff",
+          "bg": "#292929",
+          "ratio": 14.5482,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "#d6d6d6",
+          "bg": "#292929",
+          "ratio": 10.0098,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#ffffff",
+          "bg": "#115ea3",
+          "ratio": 6.6587,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#dc626d",
+          "bg": "#3b0509",
+          "ratio": 4.9612,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Ant Design",
+      "mode": "light",
+      "variant": "task-specific seed",
+      "source": "Ant getDesignToken; authored custom button and error placements, not full Ant component styles",
+      "tokens": {
+        "canvas": "#ffffff",
+        "body": "rgba(0,0,0,0.88)",
+        "secondary": "rgba(0,0,0,0.65)",
+        "action": "#2457a7",
+        "onAction": "#fff",
+        "error": "#a51f22"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "rgba(0,0,0,0.88)",
+          "bg": "#ffffff",
+          "ratio": 16.5584,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "rgba(0,0,0,0.65)",
+          "bg": "#ffffff",
+          "ratio": 6.9776,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#fff",
+          "bg": "#2457a7",
+          "ratio": 7.0087,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#a51f22",
+          "bg": "#ffffff",
+          "ratio": 7.4496,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "system": "Ant Design",
+      "mode": "dark",
+      "variant": "task-specific seed",
+      "source": "Ant getDesignToken; authored custom button and error placements, not full Ant component styles",
+      "tokens": {
+        "canvas": "#141414",
+        "body": "rgba(255,255,255,0.85)",
+        "secondary": "rgba(255,255,255,0.65)",
+        "action": "#1f5094",
+        "onAction": "#fff",
+        "error": "#c75e5e"
+      },
+      "pairs": [
+        {
+          "role": "reading text",
+          "fg": "rgba(255,255,255,0.85)",
+          "bg": "#141414",
+          "ratio": 13.4021,
+          "pass": true
+        },
+        {
+          "role": "secondary text",
+          "fg": "rgba(255,255,255,0.65)",
+          "bg": "#141414",
+          "ratio": 8.1857,
+          "pass": true
+        },
+        {
+          "role": "action label",
+          "fg": "#fff",
+          "bg": "#1f5094",
+          "ratio": 7.9746,
+          "pass": true
+        },
+        {
+          "role": "error message",
+          "fg": "#c75e5e",
+          "bg": "#141414",
+          "ratio": 4.554,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "negativeControl": {
+    "description": "Material light onPrimary copied onto the dark primary background (role is not transferable independently)",
+    "fg": "#ffffff",
+    "bg": "#8dd5b3",
+    "ratio": 1.7072,
+    "pass": false
+  }
+}

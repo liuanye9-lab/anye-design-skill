@@ -4,6 +4,8 @@ The skill should expand the agent's effective capability, not turn it into a fra
 
 ## Decision, not dependency list
 
+When the decision involves a design system, [six mature system routes](DESIGN-SYSTEMS.md) connects each official guide to a task, mechanism, boundary and usable code path. The [real package role-pair experiment](../../evaluation/knowledge-studies/UI05/design-system-roles/README.md) exercises five package implementations and Apple guidance without treating runtime dependency count or default visual appearance as quality.
+
 1. Identify the hard part: semantic interaction, state model, data comparison, optical geometry, typography, time/gesture, 3D fidelity, or art direction. Retrieve only the relevant source category and inspect its API, examples, limits and current license.
 2. Pick the lightest adequate layer. Native elements and existing project components first; then interoperable headless primitives, full components, specialist engines, or bespoke implementation when the existing solution cannot express the intent. When continuing an existing product, respect its stack and tested components.
 3. Distinguish **reuse code**, **study a documented pattern**, and **study art direction**. Only claim implementation reuse when the dependency/source is actually installed or vendored, versioned, licensed and exercised. Pattern inspiration is not code integration. Do not reproduce proprietary visual identities or mix design systems indiscriminately.

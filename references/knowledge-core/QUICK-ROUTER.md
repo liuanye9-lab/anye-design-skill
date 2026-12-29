@@ -1,6 +1,6 @@
 # Decision router · 问题 → 机制 → 判断
 
-Start from what the work needs, not from these twenty rows. Retrieve a relevant branch/unit or study only if it improves the decision. The rows are a map for discovery, not twenty mandatory checks, not prohibited styles, and not a scoring rubric. Human goal and a stronger alternative may override any pattern. Mechanism-level evidence is not proof of a preferred aesthetic.
+For an existing or new design system, use the [six-system task-to-mechanism router](../research/DESIGN-SYSTEMS.md) if the issue concerns density, color roles, platform/input, workflows, or mature components; keep the selected system coherent. Start from what the work needs, not from these twenty rows. Retrieve a relevant branch/unit or study only if it improves the decision. The rows are a map for discovery, not twenty mandatory checks, not prohibited styles, and not a scoring rubric. Human goal and a stronger alternative may override any pattern. Mechanism-level evidence is not proof of a preferred aesthetic.
 
 | When you observe… | Concept to retrieve | Ask / test the discriminating relationship |
 |---|---|---|

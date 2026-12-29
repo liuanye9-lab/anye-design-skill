@@ -1,0 +1,1 @@
+{"name":"anye-design-system-role-study","version":"1.0.0","private":true,"type":"module","dependencies":{"@adobe/spectrum-tokens":"15.9.1","@carbon/themes":"11.88.0","@fluentui/react-theme":"9.2.3","@material/material-color-utilities":"0.3.0","antd":"6.7.5"}}

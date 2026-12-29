@@ -18,6 +18,7 @@ try{for(const [name,width,height] of [['desktop',1440,1000],['mobile',390,844],[
  check('no sample clipped',await page.evalJS("Array.from(document.querySelectorAll('.preview,.name,.reading')).every(el=>el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1)"),true);
  check('correct layout column count',await page.evalJS("getComputedStyle(document.querySelector('.test-row')).gridTemplateColumns.split(' ').length"),width>760?5:2);
  check('both color-control specimens rendered',await page.evalJS("Array.from(document.querySelectorAll('.contrast-surface')).every(el=>el.getBoundingClientRect().height>60)"),true);
+ check('comparison surfaces align',await page.evalJS("(()=>{const [a,b]=document.querySelectorAll('.contrast-surface');const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();return Math.abs(ar.top-br.top)<=1&&Math.abs(ar.bottom-br.bottom)<=1})()"),true);
  check('no browser exceptions',page.getErrors().pageExceptions,[]);
  await page.screenshot(join(out,name+'.png'));
  if(name==='desktop')await page.screenshot(join(out,'desktop-full.png'),{fullPage:true});

@@ -53,3 +53,4 @@ UI 不是组件皮肤，而是把关系、信息与行为入口编码成可感�
 已有深层资料：[perception](../foundations/perception.md)、[geometry](../foundations/geometry.md)、[visual evidence](../foundations/visual-evidence.md)。上述概念不是统一视觉风格或强制规范。下一步对原书相关章精读并补充具体经验研究。
 
 深入学习：[UI05 视觉编码、图表感知、主体裁剪与表现精度](studies/UI05-VISUAL-ENCODING.md)。结合实际品牌错误、数学反例与浏览器实验；未进行真实人类认知/审美对照。
+选择颜色前先判断语义角色、表面、模式和状态，而不是独立寻找 hex；[五套真实主题令牌的跨模式反例](../../evaluation/knowledge-studies/UI05/design-system-roles/README.md) 可帮助定位出错关系，而非规定某套视觉风格。

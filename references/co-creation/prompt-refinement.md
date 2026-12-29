@@ -3,6 +3,8 @@
 A good design prompt is a living decision record, not a long magic-incantation prompt. The Agent may discover better vocabulary, a technical route, a missed state or tradeoff; present it to the human when consequential and use it in the build. Never turn prompt improvement into silently overriding user intent, or into self-confirming claims of quality.
 
 ## Compile a design instruction with four layers
+
+Use the [Design Coach / Double Diamond](COACH.md) to discover and define the intent before compiling. A short decision note can be sufficient; mark user-confirmed choices, inferred assumptions and unresolved issues distinctly. Revise only the decision delta after a turn, not a growing prompt transcript. Keep accepted constraints and reopen the brief only with evidence or a changed goal.
 - **Outcome and human priority:** user job, cultural/brand meaning, scene; what the work must communicate and why.
 - **Chosen direction:** what user approved, first focal object, relative hierarchy, rhythm, exact content/assets, relevant terms; routes not chosen and why. Prior user decisions are stronger than generic taste defaults.
 - **Implementation and constraints:** appropriate technology (and alternative with boundary), behaviors/states, responsive/accessibility/performance constraint, honest source and actual assets.

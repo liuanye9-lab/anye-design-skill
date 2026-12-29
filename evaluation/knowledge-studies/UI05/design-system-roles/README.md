@@ -32,4 +32,16 @@ Open the generated `index.html` with a browser. `verify.mjs` actually calls Mate
 
 Material extra contrast presets are also exercised, and Fluent Teams high-contrast tokens are sampled without claiming OS forced-color validation. All colors for Spectrum and Carbon are resolved from pinned package output, not copied from documentation. See [raw results](results.json) for foreground/background values and pair context. The Ant corrected seeds are chosen specifically to demonstrate theme propagation and do not prescribe any brand or guarantee every generated state. The Spectrum dark accent label measured 4.5093, so inspect actual compositing rather than rounding a pass. The deliberately incorrect copy of a color across modes was 1.7072. Apple guidance remains a route, not a fabricated native test.
 
-A separate browser verifier uses the repository's existing CDP engine instead of building a new browser-test framework. Local first attempt failed to launch Chromium (exit 127); no local browser pass is claimed. The CI run will test real viewport geometry and capture the HTML at multiple sizes. Numerical specimens are not independent visual approval, a user preference study or evidence that the Skill outperforms a no-Skill baseline.
+## Actual browser results
+
+A separate browser verifier uses the repository's existing CDP engine instead of building a new browser-test framework. Local Chromium launch failed (exit 127); no local browser pass is claimed. [First CI run](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52467511320) passed 24 assertions; screenshot review exposed comparison panels offset when one label wrapped on mobile. The captions were shortened without changing the experimental content, and a top/bottom alignment assertion added at each viewport.
+
+[Corrected CI run](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52468042547) at commit `c1c1031e7178ba37999f1669af146f155283e820` completed successfully: 16 actual configurations, 64 pair calculations, 27 browser assertions across 1440×1000, 390×844 and 320×800, including alignment, layout columns, overflow, visible failure labels, and exception checks. The three viewport screenshots below were inspected for the visible comparison and then preserved from that run; full-page desktop capture and the browser result JSON are in the CI artifact.
+
+| Viewport | CI screenshot | Runner-reported SHA-256 |
+|---|---|---|
+| desktop | [desktop](evidence/ci-desktop.jpg) | `1510bcf781390915ab9aa174b16e7afb4913f1f845747b29d28161a8e95d53a4` |
+| mobile | [mobile](evidence/ci-mobile.jpg) | `cfc48a4de5887cb58278e3f86bd9e0269c53a91af427bfd8cdf4e37803a879c5` |
+| narrow | [narrow](evidence/ci-narrow.jpg) | `7bdae7ebf14d330cb03c87691785161e3208ce13b88fa26dcb7d6c0b53b960ee` |
+
+Numerical specimens and agent screenshot inspection are not independent visual approval, a human preference study or evidence that the Skill outperforms a no-Skill baseline. These are viewport crops, not all-page manual inspection.

@@ -29,7 +29,7 @@ v1.4 擅长工程防错；2.0 建立设计工程闭环，但阅读室样例被�
 ## 开源能力复用（不重复造轮子）
 
 - [六大官方 Design System 的机制与场景路由](references/research/DESIGN-SYSTEMS.md)：Apple HIG、Google Material 3、Microsoft Fluent 2、IBM Carbon、Adobe Spectrum、Ant Design。优先按用户任务、平台、现有系统选择并迁移可验证的机制，拒绝强制混搭默认样式。
-- [真实开源主题令牌与跨模式边界实验](evaluation/knowledge-studies/UI05/design-system-roles/README.md)：五套官方发行包实际安装并运行，16 种配置与 64 组文本关系对比计算；Apple HIG 仅作为指导来源。不将自定义绑定的结果解释为设计系统排名或 Skill 独立增益。
+- [真实开源主题令牌与跨模式边界实验](evaluation/knowledge-studies/UI05/design-system-roles/README.md)：五套官方发行包实际安装并运行，16 种配置与 64 组文本关系对比计算，CI 三档屏幕 27 项浏览器断言通过并保留实屏截图；Apple HIG 仅作为指导来源。不将自定义绑定的结果解释为设计系统排名或 Skill 独立增益。
 
 - [开源能力路由与边界](references/research/OPEN-SOURCE-LEVERAGE.md)：优先既有系统、原生能力与成熟开源实现；分别标记真实代码集成、设计模式参考、待验证候选。开源项目不等于默认皮肤。
 - [Fieldnotes 原创编辑工作台](evaluation/transfer-studies/edition-desk/README.md)：锁定 TanStack Table + 两套开源字体、原生 HTML 语义和现有 CDP 工具；按真实任务完成三轮渲染，75 项实际浏览器检查通过。[桌面实际截图](evaluation/transfer-studies/edition-desk/evidence/v2-desktop-valid.jpg) · [手机真实选稿状态](evaluation/transfer-studies/edition-desk/evidence/v3-mobile-lineup-viewport.jpg)。第一轮视觉缺陷保留以便复盘，修复后截图复核完成。

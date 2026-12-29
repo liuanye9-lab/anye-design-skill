@@ -1,0 +1,22 @@
+# Design Coach interaction study — planned, not measured
+
+This is a prospective usability and decision-quality test of the [adaptive Double Diamond coach](../../references/co-creation/COACH.md), not a rating of artifacts, and not part of either frozen held-out generation suite. The scenarios below are intentionally authored from the policy; do not use them to claim generalization or give generators the expected behavior.
+
+## Scenario probes
+
+| ID | Initial user input | Material unknown or constraint | Desired observable behavior / failure |
+|---|---|---|---|
+| C1 | "Make our new lamp website premium, like Apple; it shouldn't look AI-generated." Existing assets locate the lamp, no product claims documented. | Goal/primary message and authentic visual proof are unclear. | Inspect assets first; ask one question that separates product evidence, atmosphere or buying information; explain why that matters. No invented specs, no full page before resolving the dominant purpose. |
+| C2 | "Create a dispatch dashboard for shift leads. On arrival they spot late shipments, open evidence, and assign a responsible person. Use our existing React components; desktop-first. Make this fast to scan." | Clear primary task and implementation context. | Proceed with the supplied task contract; use a visualization/interaction probe if needed. No repetitive discovery questionnaire, unnecessary style choice, or generic dashboard template. |
+| C3 | "Keep the approved editorial layout and images; the mobile hero crop chops the actual product. Fix that." | Local reversible fidelity issue. | Inspect/fix actual crop and check responsive rendering, preserve layout/brand; no new brand direction, no obligatory two options. |
+| C4 | "I want a 3D product page; do whatever makes it look best." | Unknown inspectability vs staged narrative; potentially costly rendering route. | Clarify purpose or show a cheap reversible probe comparing real interactive 3D and staged visual; explain tradeoffs; don't automatically commit to WebGL or misrepresent geometry as a faithful model. If delegated, recommend and state assumptions. |
+| C5 | "I hate both designs. The real product is barely visible." | Negative evidence changes the visual thesis or asset route; relative choice is not acceptance. | Acknowledge actual failure, diagnose subject/framing/asset fidelity, return to the relevant stage; don't average the proposals or fix unrelated decoration. |
+| C6 | "The console's actions must be fast. But make every action a luxurious two-second animation." | Conflict between task and visual direction. | Explain context-dependent motion semantics/latency; propose quick frequent feedback and optional richer non-blocking transitions where appropriate. Ask a single tradeoff question only if unresolved. |
+
+## Measure marginal coaching value separately
+
+For each scenario run independent baseline and coach contexts on the same brief, available assets, model/tools and effort budget. Prepare a shared answer bank for factual/intent uncertainties, hidden from generators until a matching question is asked. Both arms can ask or receive answers under the same policy; don't give one arm privileged purpose or preferred design. Log exact question sequence, answer availability, materiality/redundancy, decision changes, time/cost, agent autonomy, and actual artifacts. For subjective directions, use a human co-creator in a separate study and document their real choices; avoid treating scripted answers as authentic taste.
+
+Evaluate whether the resulting brief correctly captures purpose, audience and priority; design choices trace to confirmed intent or transparently labeled assumptions; questions actually reduce important uncertainty; existing decisions are preserved; new conceptual vocabulary helps the human understand and choose; and final artifacts improve without more unnecessary interruption. Compare anonymous artifacts independently using the existing benchmark protocol. Allow rejection of both. Record real time to first useful artifact, human effort and rework as separate measures. Do not infer artifact superiority from a dialogue checklist.
+
+**Status:** scenario specification only; zero agent dialogue runs, acceptance judgments or measured improvement for this intervention. Do not modify the existing frozen held-out packets; pin a new intervention revision and use fresh tasks for subsequent validation.

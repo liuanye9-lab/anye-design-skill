@@ -18,6 +18,8 @@
 npx skills@1.13.0 add "liuanye9-lab/anye-design-skill#design-harness-v2-preview" --skill anye-design
 ```
 
+**包装校验：** [GitHub CI 实测安装成功](https://github.com/liuanye9-lab/anye-design-skill/actions/runs/52490001902)。使用固定版本 Skills CLI 在干净项目中从实际仓库 checkout 安装到 Codex / Claude Code 目标目录，并逐字节核对 SKILL.md 和八个核心资源；这验证的是包装可安装性，不是 Agent 的模型调用或审美增益。
+
 安装时选择实际使用的 Agent（例如 Codex、Claude Code）。也可以先用同一命令加 `--list` 检查是否识别 `anye-design`，或将完整仓库下载到宿主的 skills 目录下的 `anye-design/`。以宿主的 Agent Skills 兼容机制为准；仅使用知识与 Coach 无需安装项目 npm 依赖。可选浏览器审计工具需要 Node.js 22+ 与可用 Chrome/Chromium/Edge。
 
 若要复现特定实验，固定该实验的**完整提交 SHA**（CLI 来源支持 `owner/repo@full-commit-sha`）；不要把日常滚动预览当成冻结版本。安装命令不会自动给一个正在运行的上下文注入 Skill，重新加载宿主并确认实际读取了 [SKILL.md](SKILL.md) 即可开始。

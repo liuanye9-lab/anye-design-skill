@@ -1,6 +1,6 @@
 # Design Director — decide before drawing
 
-Use this short decision pass for each substantial UI task. It is not a request for a long strategy document. A short intent is sufficient when the decision is clear.
+Use this decision aid for substantial UI work when the [Design Coach / Double Diamond](co-creation/COACH.md) identifies a consequential unresolved direction. It is not a separate approval gate, a request for a long strategy document, or a mandatory checklist. A short intent is sufficient when the decision is clear.
 
 ## 1. Establish what's at stake
 
@@ -13,12 +13,12 @@ Use this short decision pass for each substantial UI task. It is not a request f
 
 Ask a question only when uncertainty would materially change design or workflow. When the brief is sufficient, state assumptions and proceed.
 
-## 2. Produce real alternatives (new/major redesign)
+## 2. Explore real alternatives when the direction is uncertain
 
-Explore at least two options that differ on their **organizing idea**:
+When a different organizing idea could materially improve a new or major redesign, compare meaningful options; otherwise preserve the chosen direction and proceed.
 - One option may emphasize a single immersive hero or editorial narrative; another may emphasize information structure, interaction, or a compact workspace.
 - Make each alternative concrete: one-sentence visual thesis, section/region order, first viewport focal point, visual treatment, user pathway.
-- Use actual content in neutral visual sketches or reference boards for materially new art direction; inspect two different structures at comparable scale; if only a concept is requested, stop at a purposeful visual comparison.
+- Use actual content in visual sketches, references or small prototypes when useful for materially new art direction; compare at equivalent fidelity. If only a concept is requested, stop at a purposeful visual comparison.
 - Evaluate each against user outcome, brand fit, distinctive character, cognitive effort, feasibility and constraints.
 - Choose one. Record the tradeoff and a preserve list. Do not average incompatible ideas.
 
@@ -43,4 +43,4 @@ Prefer existing authentic product screenshots, local previews, real photography/
 
 ## 5. Deliverable
 
-Use the session's intent.json as the compact, project-specific decision artifact; it is input to implementation and later review. Record unresolved assumptions and follow up on them only where they change the experience. A complete intent is necessary, not proof of a good idea. Add the actual visual priority map and relevant craft decisions (mechanism, actual implementation, boundary, observable check). Do not turn the template into a generic page or fill it instead of designing. Record owner feedback explicitly.
+Use a compact project-specific decision note as input to implementation and review. The optional legacy evidence session's intent.json can be used for complex multi-option comparisons; its stricter schema is not a required workflow for all tasks. Record unresolved assumptions and follow up on them only where they change the experience. A complete intent is necessary, not proof of a good idea. Add the actual visual priority map and relevant craft decisions (mechanism, actual implementation, boundary, observable check). Do not turn the template into a generic page or fill it instead of designing. Record owner feedback explicitly.

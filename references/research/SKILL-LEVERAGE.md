@@ -5,6 +5,20 @@ In Brand study 01 the owner rejected both candidates, relatively preferred basel
 
 This evidence demonstrates missed defects and dissatisfaction, not which individual instruction caused them. The initial comparison was one matched brief with uncontrolled execution effort; the later preference is not blind. Do not claim overall model/skill effect.
 
+## Failure signal 02 — live co-creation pilot (2026-12-29)
+
+At preview revision `1e99d337e24e194faf3e2185e27bdaa9500d4548` a personalized brand/portfolio website was produced in the existing designer context. The owner explicitly found the result ordinary, not surprising, and considered it possible to achieve equal or better quality without the skill. **Absolute craft verdict: rejected; independent causal comparison: not performed.** The actual artifact and private source material are not redistributed in this public repository. The pilot passed 26 authored rendering/interaction checks; those checks were unrelated to proving originality or preference.
+
+Observed process: the brief and cultural premise were available; a consequential first-screen direction question was raised but had not been answered before the designer created a complete reversible prototype. The artifact used a familiar editorial two-column hero, an original but comparatively simple parametric graphic, text-led sections and a conceptual diagram. The output was polished for responsiveness rather than demonstrating a non-obvious visual idea and its high-fidelity execution. These are coordinator observations, not independent reviewer explanations. The owner did not identify a precise visual mechanism, so do not turn “ordinary” into a universal ban on minimalism, editorial grids, line art, or serene design. Do not equate using first-principles vocabulary with adding first-principles creative capability.
+
+Hypotheses to investigate (not new mandatory instructions):
+- **Marginal knowledge:** general design guidance may repeat the base model's existing knowledge. Target intervention should add a concrete transferable mechanism, a well-inspected reference or a usable technical capability that changes the actual result.
+- **Creative divergence:** tying a plausible graphic to a brand metaphor is not a sufficient creative proposition. When stakes warrant, compare small high-fidelity visual experiments, with real material and credible references, before investing in full-page execution. A generic or replaceable organizing idea is a diagnostic, not an aesthetic metric.
+- **Art direction fidelity:** the key visual can determine the ceiling of the work; selecting an easy implementation is not a substitute for the appropriate visual/technical craft. Consider image, typography, material, motion and composition together; no requirement to use 3D or cinematic assets for all tasks.
+- **Co-creation timing:** if a consequential decision is awaiting the human, use reversible visual probes to support it (or proceed on explicitly delegated intent), rather than silently treating an unanswered question as a confirmed direction.
+
+Decision: retain the exact rejected revision as a reproducible experimental arm. Do not claim a new improvement by editing the documentation or retroactively reclassifying this pilot. Compare fresh isolated same-brief attempts against no-Skill before deciding which runtime instructions survive. Evaluate absolute visual quality and marginal preference separately, including ties/reject-all. No new rule becomes permanent on the basis of this one rejection.
+
 ## Design the intervention for marginal value
 - Baseline creative ability belongs to the Agent. A skill should supply *additional* domain knowledge, reliable examples, overlooked alternatives, technical vocabulary, evidence and critique. It should not replace useful capabilities with rote steps.
 - Put immutable requirements only where necessary (human intent, truthful representation, actual usability requirements, relevant accessibility). Treat aesthetics, layout patterns, tooling, numeric values and process options as contextual, defeasible choices. An expressive exception can be right.

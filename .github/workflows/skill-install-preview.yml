@@ -1,0 +1,58 @@
+name: Skill installation (preview)
+
+on:
+  push:
+    branches:
+      - design-harness-v2-preview
+    paths:
+      - '.github/workflows/skill-install-preview.yml'
+      - 'SKILL.md'
+      - 'references/**'
+      - 'README.md'
+      - 'RESEARCH.md'
+      - 'kits/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skill-install-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    if: github.ref == 'refs/heads/design-harness-v2-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Discover and install actual checked-out skill through Skills CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/anye-install-probe"
+          cd "$RUNNER_TEMP/anye-install-probe"
+          npx --yes skills@1.13.0 add "$GITHUB_WORKSPACE" --list --no-telemetry --no-config
+          npx --yes skills@1.13.0 add "$GITHUB_WORKSPACE" --skill anye-design --agent codex claude-code --project --copy --yes --no-telemetry --no-config --no-gitignore
+          npx --yes skills@1.13.0 list --json
+          found=0
+          while IFS= read -r -d '' entry; do
+            root="$(dirname "$entry")"
+            cmp "$GITHUB_WORKSPACE/SKILL.md" "$entry"
+            for file in references/co-creation/COACH.md references/co-creation/prompt-refinement.md references/knowledge-core/README.md references/knowledge-core/QUICK-ROUTER.md references/research/DESIGN-SYSTEMS.md references/audit/verification-protocol.md scripts/anye-audit.mjs kits/craft-studies/continuous-corners.html; do
+              test -f "$root/$file"
+              cmp "$GITHUB_WORKSPACE/$file" "$root/$file"
+            done
+            printf 'Verified installed entry: %s\n' "$entry"
+            du -sh "$root"
+            found=$((found + 1))
+          done < <(find . -type f -path '*/anye-design/SKILL.md' -print0)
+          test "$found" -ge 1
+          printf 'Verified %s actual installed skill directories and eight core linked resources; no model or design quality claim.\n' "$found"

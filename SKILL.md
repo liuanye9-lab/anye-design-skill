@@ -20,6 +20,12 @@ Reuse what already solves the problem. Prefer existing project components, nativ
 
 For design-system decisions, consult the [six official system routes](references/research/DESIGN-SYSTEMS.md) (Apple HIG, Material 3, Fluent 2, Carbon, Spectrum, Ant Design) only when relevant. Transfer task-specific mechanisms and semantic relationships, not default skins. Keep a coherent existing system; verify mode/state/placement and actual rendered behavior instead of mixing token values or automatically installing dependencies.
 
+### Start with intent; use the Double Diamond proportionally
+
+For new or uncertain work, activate the [Design Coach / Double Diamond](references/co-creation/COACH.md) before selecting a visual language: start from the user's initial focus, **Discover** the actual problem, **Define** a prioritized purpose and content contract, **Develop** materially different possibilities when valuable, and **Deliver** a tested result. These are thinking moves, not four mandatory chat turns or formats. Reopen an earlier decision if evidence changes it.
+
+Read the brief, existing work, assets and decisions first. Identify the audience/context, intended outcome, core message or task, actual content/proof, desired visual/experiential character and constraints. Resolve only uncertainties that materially change the result. Ask one discriminating question at a time with the reason and useful alternatives; recommend a path. For an already-defined brief or small refinement, skip unnecessary discovery and options, preserve what works, disclose meaningful assumptions, and build. If a user delegates or cannot answer, offer a bounded reversible prototype rather than demanding answers or inventing approval. Stop exploring when the goal, priority, direction and acceptance evidence are actionable.
+
 If a difficult choice arises:
 - Retrieve only the relevant [first-principles knowledge](references/foundations/INDEX.md), authentic examples, or technical options. Use the mechanism and where it breaks, not a fixed style/value.
 - For aesthetic direction or costly technical choices not settled by the brief, use [Design Coach](references/co-creation/COACH.md): surface a useful term, explain materially distinct approaches and tradeoffs, ask one discriminating question when it changes the outcome. Execute confidently on the approved direction. For reversible or settled choices, act.

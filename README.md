@@ -1,11 +1,15 @@
 # Anye Design Skill (`anye-design` · v1.4)
 
+> **最新共创预览（Design Intelligence System）**：本页及默认分支为历史 v1.4。新版本增加第一性原理最小知识集、六套成熟设计体系的按需路由、Design Coach × 双钻模型及实证验证。请查看 [最新预览 README](https://github.com/liuanye9-lab/anye-design-skill/blob/design-harness-v2-preview/README.md)。
+>
+> 试用最新预览：`npx skills@1.13.0 add "liuanye9-lab/anye-design-skill#design-harness-v2-preview" --skill anye-design`。不指定分支会安装旧版。新版本尚未通过独立视觉增益验收，因此未合并到 main，不承诺稳定提升效果。下面历史 v1.4 的能力描述不代表已证实的稳定审美优势。
+
 **从第一性原理到可复制高质感零件、设计熵量化、自动压力测试与外部校准的完整 UI / UX / Motion AI Design Skill。**  
 *A first-principles UI, UX, and Motion design system & zero-dependency Chrome CDP verification skill — featuring copy-ready Apple Precision primitives, self-hosted fonts, Design Entropy telemetry, 4-scenario stress testing, external site calibration, independent pairwise review, and governed Know-How self-evolution.*
 
 ---
 
-## 为什么 v1.4 能稳定产出好视觉（而不只是“防丑”）？
+## v1.4 的视觉与工程保障设计（历史）
 
 | 痛点 | Anye v1.4 的工程解法 |
 | --- | --- |

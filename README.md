@@ -94,6 +94,7 @@ flowchart LR
 - [Fieldnotes 编辑工作台](evaluation/transfer-studies/edition-desk/README.md) · [实屏截图](evaluation/transfer-studies/edition-desk/evidence/v2-desktop-valid.jpg)：真实任务、开源表格与原生语义、实屏及行为验证。
 - [跨设计体系色彩实验](evaluation/knowledge-studies/UI05/design-system-roles/README.md) · [CI 实屏](evaluation/knowledge-studies/UI05/design-system-roles/evidence/ci-desktop.jpg)：五套实际主题实现、64 组颜色关系、27 项浏览器断言。
 - [失败与负向反馈](evaluation/brand-study/README.md)：初轮作品均未获人工认可，无 Skill 的 B 在第一次匿名比较中相对更受偏好。
+- [第二次负向反馈：共创个人品牌试用](references/research/SKILL-LEVERAGE.md#failure-signal-02--live-co-creation-pilot-2026-12-29)：真实用户认为产出普通、没有惊喜，未通过绝对审美验收；26 项工程检查通过，不能证明创意增益。保留失败版本，下一步以独立同条件对照检验是否值得继续保留该机制。
 - [冻结迁移任务](evaluation/held-out/README.md) 与 [独立 Motion 补充场景](evaluation/held-out-motion/README.md)：已准备 18 份独立输入，未完成真实隔离生成及人工盲评。
 - [Coach 行为验证计划](evaluation/coach/README.md)：评估明确目的、关键问题、注意力成本与决策质量；尚未真实独立执行。
 
